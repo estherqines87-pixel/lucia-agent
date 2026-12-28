@@ -1,0 +1,15 @@
+{
+  "url": "/v1/approvals",
+  "method": "POST",
+  "body": {
+    "title": "{{parameters.title}}",
+    "detail": "{{parameters.detail}}",
+    "reason": "{{parameters.reason}}",
+    "amount": "{{parameters.amount}}",
+    "currency": "{{parameters.currency}}",
+    "external_ref": "{{parameters.external_ref}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

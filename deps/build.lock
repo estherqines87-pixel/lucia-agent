@@ -1,0 +1,10 @@
+# 由 scripts/pin_requirements.py 按 deps/build.txt 生成——勿手改（改版本请改 deps/build.txt 再运行 lock）。
+# 安装：pip install --require-hashes --no-deps --only-binary=:all: -r <本文件>
+Cython==3.2.5 \
+    --hash=sha256:4d00e2c976ee96da4deff50506c7882ccebb4a932fc178ef27eb42bfde959839 \
+    --hash=sha256:c80e1e5cba5b4b9890364e9360939fc298c474f25754bb4bb861270d24bda6d6 \
+    --hash=sha256:dc1c8cebb7df5bce37f5f8dc1e5bf04313272a5973d50a55c0ec76c83812911b
+    # ↑ 架构：x86_64 aarch64
+wheel==0.48.0 \
+    --hash=sha256:3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab
+    # ↑ 架构：x86_64 aarch64

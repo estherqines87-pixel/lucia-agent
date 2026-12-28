@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucia</title>
+<style>
+  :root { --ink:#18171d; --ink2:#55535f; --ink3:#8d8a99; --bd:#ebe9f1; --acc:#6d28d9; --ok:#15803d; --warn:#c2410c; --bg:#f4f3f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:13.5px/1.6 "Inter",-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { padding:12px; display:flex; flex-direction:column; gap:12px; }
+  .card { background:#fff; border-radius:16px; padding:14px; box-shadow:0 1px 2px rgba(24,23,29,.05), 0 6px 18px rgba(24,23,29,.05); }
+  h2 { margin:0 0 8px; font-size:14px; font-weight:600; }
+  .muted { color:var(--ink3); font-size:12.5px; }
+  .warn { color:var(--warn); }
+  .ok { color:var(--ok); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  input, textarea { width:100%; border:1px solid var(--bd); border-radius:10px; background:#faf9fc; padding:7px 10px; font:inherit; color:var(--ink); }
+  textarea { min-height:70px; resize:vertical; }
+  button { height:30px; padding:0 12px; border-radius:9px; border:1px solid #d9d5e3; background:#fff; color:#2a2733; font:inherit; cursor:pointer; }
+  button.pri { background:var(--acc); border-color:var(--acc); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .item { border-top:1px solid var(--bd); padding:8px 0; }
+  .item:first-child { border-top:none; }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; }
+  .kv span:nth-child(odd) { color:var(--ink3); }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0; font:inherit; background:#faf9fc; border-radius:10px; padding:8px 10px; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="st"><span class="muted" data-t="loading"></span></div>
+  <div class="card hide" id="cust"></div>
+  <div class="card hide" id="sug">
+    <h2 data-t="sugTitle"></h2>
+    <textarea id="q" data-ph="sugPh"></textarea>
+    <div class="row" style="margin-top:8px"><button class="pri" id="sugBtn" data-t="sugBtn"></button></div>
+    <div id="sugOut"></div>
+  </div>
+  <div class="card hide" id="quo">
+    <h2 data-t="quoTitle"></h2>
+    <div id="quoRows"></div>
+    <div class="row" style="margin-top:8px"><button id="addRow" data-t="addRow"></button><button class="pri" id="quoBtn" data-t="quoBtn"></button></div>
+    <div id="quoOut"></div>
+  </div>
+</div>
+<script src="https://res.wx.qq.com/open/js/jweixin-1.2.0.js" referrerpolicy="origin"></script>
+<script src="https://open.work.weixin.qq.com/wwopen/js/jwxwork-1.0.0.js" referrerpolicy="origin"></script>
+<script nonce="{{NONCE}}">
+(function () {
+  "use strict";
+  // 三语固定文字（企业微信里的员工多数是中文；英文 / 马来语按系统语言）。后端回的固定提示也在这里对照翻译。
+  var L = (navigator.language || "zh").toLowerCase();
+  var lang = L.indexOf("zh") === 0 ? "zh" : (L.indexOf("ms") === 0 || L.indexOf("id") === 0 ? "ms" : "en");
+  var T = {
+    zh: { loading: "正在打开…", sugTitle: "推荐回复", sugPh: "把客户刚问的话贴进来", sugBtn: "生成推荐回复", quoTitle: "报价", addRow: "加一行",
+      quoBtn: "算报价", product: "产品名称或编号", qty: "数量", send: "发到聊天", copy: "复制", copied: "已复制", needApproval: "这条碰到需要审批的内容，先走审批再发",
+      notLinked: "这位客户还没有关联到客户档案", search: "搜客户名", link: "关联", linked: "已关联", noContact: "请在和客户的聊天里打开侧边栏",
+      tier: "等级", province: "地区", lastContact: "最近联系", orders: "近期订单", total: "合计", compliance: "需走资质核验，不报价", notFound: "没找到这个产品",
+      ambiguous: "有多个同名产品，请写全名：", offShelf: "已下架，暂不报价", noPrice: "没有价格", sendText: "可发给客户的报价", vip: "VIP", failed: "没有成功，请稍后再试", hello: "你好，" },
+    en: { loading: "Opening…", sugTitle: "Suggested replies", sugPh: "Paste what the customer just asked", sugBtn: "Suggest replies", quoTitle: "Quote", addRow: "Add a row",
+      quoBtn: "Calculate quote", product: "Product name or code", qty: "Qty", send: "Send to chat", copy: "Copy", copied: "Copied", needApproval: "This one needs approval before it can be sent",
+      notLinked: "This customer isn't linked to a customer record yet", search: "Search customer name", link: "Link", linked: "Linked", noContact: "Open the sidebar in a chat with a customer",
+      tier: "Tier", province: "Region", lastContact: "Last contact", orders: "Recent orders", total: "Total", compliance: "Needs a qualification check — no price given", notFound: "Product not found",
+      ambiguous: "Several products share this name — please use the full name:", offShelf: "Off the shelf — no quote for now", noPrice: "No price", sendText: "Quote you can send to the customer", vip: "VIP", failed: "That didn't work — please try again later", hello: "Hi, " },
+    ms: { loading: "Sedang dibuka…", sugTitle: "Cadangan balasan", sugPh: "Tampal apa yang baru ditanya oleh pelanggan", sugBtn: "Jana cadangan balasan", quoTitle: "Sebut harga", addRow: "Tambah baris",
+      quoBtn: "Kira sebut harga", product: "Nama atau kod produk", qty: "Kuantiti", send: "Hantar ke sembang", copy: "Salin", copied: "Disalin", needApproval: "Yang ini memerlukan kelulusan sebelum boleh dihantar",
+      notLinked: "Pelanggan ini belum dipautkan kepada rekod pelanggan", search: "Cari nama pelanggan", link: "Pautkan", linked: "Dipautkan", noContact: "Buka bar sisi dalam sembang dengan pelanggan",
+      tier: "Tahap", province: "Wilayah", lastContact: "Hubungan terakhir", orders: "Pesanan terkini", total: "Jumlah", compliance: "Perlu semakan kelayakan — tiada harga diberikan", notFound: "Produk tidak ditemui",
+      ambiguous: "Beberapa produk berkongsi nama ini — sila gunakan nama penuh:", offShelf: "Tiada di pasaran — tiada sebut harga buat masa ini", noPrice: "Tiada harga", sendText: "Sebut harga yang boleh dihantar kepada pelanggan", vip: "VIP", failed: "Tidak berjaya — sila cuba lagi kemudian", hello: "Hai, " }
+  };
+  var MSG = { // 后端固定提示 → 英 / 马（与 wecom/sidebar.py 的 MSG 一一对应）
+    "侧边栏还没开通：需要先接好企业微信应用": ["The sidebar isn't set up yet: the WeCom app needs to be connected first", "Bar sisi belum disediakan: aplikasi WeCom perlu disambungkan dahulu"],
+    "没有拿到企业微信的身份，请从企业微信聊天工具栏里打开": ["Couldn't get your WeCom identity — please open this from the WeCom chat toolbar", "Tidak dapat identiti WeCom anda — sila buka dari bar alat sembang WeCom"],
+    "只有本企业成员能使用侧边栏": ["Only members of this company can use the sidebar", "Hanya ahli syarikat ini boleh menggunakan bar sisi"],
+    "你的企业微信还没有绑定账号：请先在企业微信里给 AI 同事发送「绑定 认领码」（认领码在中控台「员工管理」）": ["Your WeCom isn't linked to an account yet: send \"bind <claim code>\" to an AI colleague in WeCom first (get the code in Staff management)", "WeCom anda belum dipautkan kepada akaun: hantar \"bind <kod tuntutan>\" kepada rakan sekerja AI dalam WeCom dahulu (dapatkan kod dalam Pengurusan kakitangan)"],
+    "你的账号已停用，不能使用侧边栏": ["Your account is disabled and can't use the sidebar", "Akaun anda dinyahdayakan dan tidak boleh menggunakan bar sisi"],
+    "你的账号还在等老板审批，审批通过后就能用了": ["Your account is still awaiting the owner's approval; you can use it once approved", "Akaun anda masih menunggu kelulusan pemilik; anda boleh menggunakannya selepas diluluskan"],
+    "侧边栏登录已过期，请关掉侧边栏重新打开": ["Your sidebar sign-in has expired — close and reopen the sidebar", "Log masuk bar sisi telah tamat tempoh — tutup dan buka semula bar sisi"],
+    "页面地址不对，请从企业微信聊天工具栏里重新打开": ["Wrong page address — please reopen this from the WeCom chat toolbar", "Alamat halaman salah — sila buka semula dari bar alat sembang WeCom"],
+    "你没有这项权限，请联系老板开通": ["You don't have this permission — ask the owner to grant it", "Anda tiada kebenaran ini — minta pemilik memberikannya"],
+    "没有找到这个客户": ["Customer not found", "Pelanggan tidak ditemui"],
+    "本企业 AI 积分已用尽，请联系管理员充值后再用推荐回复": ["This company's AI points are used up — ask an admin to top up before using suggested replies", "Mata AI syarikat ini telah habis — minta pentadbir menambah nilai sebelum menggunakan cadangan balasan"],
+    "推荐回复暂时生成不了，请稍后再试": ["Suggested replies can't be generated right now — please try again later", "Cadangan balasan tidak dapat dijana buat masa ini — sila cuba lagi kemudian"],
+    "请先把客户刚问的话贴进来": ["Paste what the customer just asked first", "Tampal apa yang baru ditanya oleh pelanggan dahulu"],
+    "已关联：以后在这个客户的聊天里打开侧边栏会自动带出资料": ["Linked: from now on, opening the sidebar in this customer's chat shows their details automatically", "Dipautkan: mulai sekarang, membuka bar sisi dalam sembang pelanggan ini akan memaparkan butirannya secara automatik"],
+    "请先关联客户再报价": ["Link the customer first, then quote", "Pautkan pelanggan dahulu, kemudian buat sebut harga"],
+    "请至少填一个产品和数量": ["Enter at least one product and quantity", "Masukkan sekurang-kurangnya satu produk dan kuantiti"],
+    "本企业的服务已暂停或授权已到期，暂时不能使用侧边栏，请联系管理员": ["This company's service is paused or its licence has expired, so the sidebar can't be used for now — please contact your administrator", "Perkhidmatan syarikat ini dijeda atau lesennya telah tamat, jadi bar sisi tidak boleh digunakan buat masa ini — sila hubungi pentadbir anda"],
+    "系统已临时锁定，请联系老板。": ["The system is temporarily locked. Please contact the owner.", "Sistem dikunci buat sementara. Sila hubungi pemilik."],
+    "打开得太频繁了，请稍等一分钟再试": ["Opened too often — please wait a minute and try again", "Dibuka terlalu kerap — sila tunggu seminit dan cuba lagi"]
+  };
+  function tt(k) { return (T[lang] && T[lang][k]) || T.zh[k] || k; }
+  function tm(s) { var m = MSG[s]; return lang === "zh" || !m ? s : (lang === "en" ? m[0] : m[1]); }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in (attrs || {})) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (n) { n.textContent = tt(n.getAttribute("data-t")); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ph]"), function (n) { n.setAttribute("placeholder", tt(n.getAttribute("data-ph"))); });
+
+  var token = "", ext = "", cust = null;
+  function api(path, body, method) {
+    return fetch(path, { method: method || (body ? "POST" : "GET"), headers: { "Content-Type": "application/json", "X-Sidebar-Token": token },
+      body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error("http"); e.detail = d && typeof d.detail === "string" ? d.detail : ""; throw e; } return d; });
+    });
+  }
+  function fail(box, e) { box.textContent = e && e.detail ? tm(e.detail) : tt("failed"); box.className = (box.className || "") + " warn"; }
+  function sendToChat(text) {
+    if (!window.wx || !wx.invoke) return;
+    wx.invoke("sendChatMessage", { msgtype: "text", text: { content: text } }, function () {});
+  }
+  function copy(text, btn) {
+    try { navigator.clipboard.writeText(text).then(function () { btn.textContent = tt("copied"); }); } catch (e) { /* 忽略 */ }
+  }
+
+  function renderCustomer(ctx) {
+    var box = $("cust"); box.innerHTML = ""; box.classList.remove("hide");
+    if (ctx && ctx.linked && ctx.customer) {
+      cust = ctx.customer;
+      box.appendChild(el("h2", null, (cust.name || "") + (cust.is_vip ? " · " + tt("vip") : "")));
+      var kv = el("div", { "class": "kv" });
+      [["tier", cust.tier], ["province", cust.province], ["lastContact", cust.last_contact]].forEach(function (p) {
+        if (p[1]) { kv.appendChild(el("span", null, tt(p[0]))); kv.appendChild(el("span", null, String(p[1]))); }
+      });
+      box.appendChild(kv);
+      var prof = cust.profile || {};
+      Object.keys(prof).forEach(function (k) { box.appendChild(el("div", { "class": "muted" }, String(prof[k]))); });
+      if (Array.isArray(cust.orders) && cust.orders.length) {
+        box.appendChild(el("div", { "class": "muted", style: "margin-top:6px" }, tt("orders")));
+        cust.orders.forEach(function (o) { box.appendChild(el("div", null, o.date + " · ¥" + Number(o.amount).toFixed(2) + " · " + (o.status || ""))); });
+      }
+      $("sug").classList.remove("hide");
+      if (ctx.can_quote) { $("quo").classList.remove("hide"); if (!$("quoRows").children.length) addRow(); }
+      return;
+    }
+    cust = null;
+    box.appendChild(el("div", { "class": "muted" }, tt("notLinked")));
+    $("sug").classList.remove("hide");
+    if (!ctx || !ctx.can_link) return;
+    var q = el("input", { placeholder: tt("search") }); box.appendChild(q);
+    var res = el("div"); box.appendChild(res);
+    var timer = 0;
+    q.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        api("/api/wecom/sidebar/customers?q=" + encodeURIComponent(q.value.trim())).then(function (d) {
+          res.innerHTML = "";
+          (d.items || []).forEach(function (c) {
+            var it = el("div", { "class": "item row" }); it.appendChild(el("span", { style: "flex:1" }, c.name + (c.province ? " · " + c.province : "")));
+            var b = el("button", null, tt("link"));
+            b.addEventListener("click", function () {
+              api("/api/wecom/sidebar/link", { external_userid: ext, customer_id: c.customer_id }).then(function () { loadContext(); }).catch(function (e) { fail(res, e); });
+            });
+            it.appendChild(b); res.appendChild(it);
+          });
+        }).catch(function (e) { fail(res, e); });
+      }, 300);
+    });
+  }
+  function loadContext() {
+    if (!ext) { $("cust").classList.remove("hide"); $("cust").textContent = tt("noContact"); $("sug").classList.remove("hide"); return; }
+    api("/api/wecom/sidebar/context", { external_userid: ext }).then(renderCustomer).catch(function (e) { $("cust").classList.remove("hide"); fail($("cust"), e); });
+  }
+
+  $("sugBtn").addEventListener("click", function () {
+    var out = $("sugOut"); out.innerHTML = ""; out.className = "";
+    var btn = $("sugBtn"); btn.disabled = true;
+    api("/api/wecom/sidebar/suggest", { customer_id: cust ? String(cust.customer_id || "") : "", question: $("q").value }).then(function (d) {
+      (d.suggestions || []).forEach(function (s) {
+        var it = el("div", { "class": "item" }); it.appendChild(el("pre", null, s.text));
+        var row = el("div", { "class": "row" });
+        if (s.needs_approval) { row.appendChild(el("span", { "class": "warn" }, tt("needApproval"))); }
+        else { var b1 = el("button", { "class": "pri" }, tt("send")); b1.addEventListener("click", function () { sendToChat(s.text); }); row.appendChild(b1); }
+        var b2 = el("button", null, tt("copy")); b2.addEventListener("click", function () { copy(s.text, b2); }); row.appendChild(b2);
+        it.appendChild(row); out.appendChild(it);
+      });
+    }).catch(function (e) { fail(out, e); }).then(function () { btn.disabled = false; });
+  });
+
+  function addRow() {
+    var r = el("div", { "class": "row", style: "margin-bottom:6px" });
+    r.appendChild(el("input", { placeholder: tt("product"), style: "flex:3", "data-k": "p" }));
+    r.appendChild(el("input", { placeholder: tt("qty"), style: "flex:1", type: "number", min: "1", "data-k": "n" }));
+    $("quoRows").appendChild(r);
+  }
+  $("addRow").addEventListener("click", addRow);
+  $("quoBtn").addEventListener("click", function () {
+    var out = $("quoOut"); out.innerHTML = ""; out.className = "";
+    var items = [];
+    Array.prototype.forEach.call($("quoRows").children, function (r) {
+      var p = r.querySelector("[data-k=p]").value.trim(), n = parseInt(r.querySelector("[data-k=n]").value, 10);
+      if (p && n > 0) items.push({ product: p, qty: n });
+    });
+    api("/api/wecom/sidebar/quote", { customer_id: cust ? String(cust.customer_id || "") : "", items: items }).then(function (d) {
+      (d.lines || []).forEach(function (x) {
+        var line = x.product + " × " + x.qty + "：";
+        if (x.status === "ok") line += "¥" + x.price + " → ¥" + x.subtotal;
+        else if (x.status === "compliance") line += tt("compliance");
+        else if (x.status === "ambiguous") line += tt("ambiguous") + " " + (x.candidates || []).join(" / ");
+        else if (x.status === "off_shelf") line += tt("offShelf");
+        else if (x.status === "not_found") line += tt("notFound");
+        else line += tt("noPrice");
+        out.appendChild(el("div", { "class": x.status === "ok" ? "" : "muted" }, line));
+      });
+      if (d.total) out.appendChild(el("div", { style: "font-weight:600;margin-top:4px" }, tt("total") + " ¥" + d.total));
+      if (d.send_text) {
+        out.appendChild(el("div", { "class": "muted", style: "margin-top:8px" }, tt("sendText")));
+        out.appendChild(el("pre", null, d.send_text));
+        var row = el("div", { "class": "row" });
+        var b1 = el("button", { "class": "pri" }, tt("send")); b1.addEventListener("click", function () { sendToChat(d.send_text); }); row.appendChild(b1);
+        var b2 = el("button", null, tt("copy")); b2.addEventListener("click", function () { copy(d.send_text, b2); }); row.appendChild(b2);
+        out.appendChild(row);
+      }
+    }).catch(function (e) { fail(out, e); });
+  });
+
+  function initSdk() {
+    return api("/api/wecom/sidebar/jsconfig", { url: location.href.split("#")[0] }).then(function (c) {
+      return new Promise(function (resolve) {
+        if (!window.wx) { resolve(); return; }
+        wx.config({ beta: true, debug: false, appId: c.corpid, timestamp: c.timestamp, nonceStr: c.nonceStr, signature: c.signature, jsApiList: [] });
+        wx.ready(function () {
+          wx.agentConfig({ corpid: c.corpid, agentid: c.agentid, timestamp: c.timestamp, nonceStr: c.nonceStr, signature: c.agentSignature,
+            jsApiList: ["getCurExternalContact", "sendChatMessage", "getContext"],
+            success: function () {
+              wx.invoke("getCurExternalContact", {}, function (res) { if (res && res.err_msg === "getCurExternalContact:ok") ext = res.userId || ""; resolve(); });
+            },
+            fail: function () { resolve(); } });
+        });
+        wx.error(function () { resolve(); });
+      });
+    });
+  }
+
+  var code = new URLSearchParams(location.search).get("code") || "";
+  api("/api/wecom/sidebar/session", { code: code }).then(function (d) {
+    token = d.token;
+    $("st").textContent = tt("hello") + (d.name || "");
+    return initSdk().catch(function () {});
+  }).then(function () { if (token) loadContext(); }).catch(function (e) { fail($("st"), e); });
+})();
+</script>
+</body>
+</html>

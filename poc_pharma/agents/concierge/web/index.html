@@ -1,0 +1,242 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Ann · AI 客服</title><style>
+/* 外观：浅色为主、留白足；紫色只给发送按钮、链接与头像亮格。不引任何外部字体 / 资源（系统字体栈）。
+   ?embed=1：嵌进官网右下角浮窗时用——去掉外层留白与卡片外框，高度铺满。窄屏（≤640px）同样铺满。 */
+:root{color-scheme:light;--ink:#0f0e14;--ink-2:#54515e;--ink-3:#8a8794;--line:rgba(15,14,20,.09);--edge:rgba(15,14,20,.14);
+--paper:#fff;--mist:#f6f5f9;--accent:#6d28d9;--accent-hover:#5b21b6;--px-off:#e7e4ef;--ok:#1f7a4d;
+--f:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:400 14px/1.6 var(--f);color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+height:100vh;height:100dvh;padding:24px 16px;display:flex;justify-content:center;overflow:hidden}
+.app{width:100%;max-width:760px;height:100%;display:flex;flex-direction:column;background:var(--paper);border-radius:20px;overflow:hidden;
+box-shadow:0 0 0 1px var(--line),0 20px 40px -24px rgba(15,14,20,.3)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 顶部一行：像素头像 + 名字 + 在线状态（不做大标题区） */
+header{flex:none;display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--paper)}
+.hdav{display:inline-flex;flex:none;line-height:0}
+.who{flex:1;min-width:0}
+.who .nm{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.3;letter-spacing:-.01em}
+.who .nm b{font-weight:600}
+.tag{font-size:11.5px;font-weight:500;letter-spacing:0;padding:1px 8px;border-radius:999px;background:var(--mist);color:var(--ink-2);white-space:nowrap}
+.st{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--ink-3);min-width:0}
+.st span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{flex:none;width:6px;height:6px;border-radius:1px;background:var(--ok)}
+/* Ann 像素头像：9×9 方格·暗格常显·亮格紫·约五分之一亮格慢呼吸（只变明暗，不变色 / 不发光 / 不位移） */
+.px{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;overflow:hidden;
+background:linear-gradient(145deg,#fff,#f0eef6);border:1px solid rgba(15,14,20,.06);box-shadow:0 1px 2px rgba(15,14,20,.05)}
+.px.sm{box-shadow:none}
+.px svg{display:block;flex:none}
+.px .off{fill:var(--px-off)}.px .on{fill:var(--accent)}.px .on2{fill:#8b5cf6}
+.px .tw{animation:pxb var(--d,5s) ease-in-out var(--l,0s) infinite}
+@keyframes pxb{0%,100%{opacity:1}50%{opacity:var(--a,.58)}}
+#log{flex:1;overflow-y:auto;padding:22px 20px 12px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:rgba(15,14,20,.14) transparent}
+.row{display:flex;gap:10px;align-items:flex-start}.row.me{justify-content:flex-end}
+.row .px{margin-top:1px}
+.bubble{max-width:78%;padding:9px 14px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:var(--ink)}
+.row.me .bubble{background:var(--mist);border-radius:16px 16px 4px 16px}
+.row.bot .bubble{max-width:86%;background:var(--paper);border:1px solid var(--line);border-radius:16px 16px 16px 4px}
+.typing{display:inline-flex;gap:5px;padding:7px 2px;vertical-align:middle}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);opacity:.3;animation:b 1.4s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,60%,100%{opacity:.25}30%{opacity:.85}}
+#chips{flex:none;display:flex;gap:8px;padding:4px 20px 12px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;line-height:1.4;padding:6px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--edge);color:var(--ink-2);cursor:pointer;transition:border-color .2s,color .2s}
+@media (hover:hover){.chip:hover{border-color:var(--ink);color:var(--ink)}}
+footer{flex:none;padding:0 20px 16px}
+.inputbar{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--edge);border-radius:999px;padding:5px 5px 5px 18px;transition:border-color .2s}
+.inputbar:focus-within{border-color:#b49bfb}
+input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:14.5px;color:var(--ink);padding:8px 0}
+input::placeholder{color:var(--ink-3)}
+.inputbar input:focus,.inputbar input:focus-visible{outline:none}/* 聚焦只看外框变色，不再叠一层方框 */
+#send{flex:none;padding:9px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:14px;font-weight:500;line-height:1.4;cursor:pointer;
+box-shadow:0 1px 2px rgba(91,33,182,.3),inset 0 1px 0 rgba(255,255,255,.18);transition:background .2s,transform .2s}
+#send:hover{background:var(--accent-hover)}#send:active{transform:scale(.97)}
+#send:disabled{opacity:.45;cursor:default;background:var(--accent);transform:none}
+.note{text-align:center;font-size:11.5px;line-height:1.55;color:var(--ink-3);padding-top:8px}
+/* 「由 AI 回答，可能有误」声明：紧贴输入框下面一行，下面原有提示往上靠；
+   英 / 马两句各包一个 inline-block（.s），手机上放不下时在句与句之间换行，不在半句中间断开 */
+.note.ai{text-wrap:balance}.note.ai .s{display:inline-block}.note.ai+.note{padding-top:3px}
+/* 「了解更多」：同色下划线；点开同页的访客说明（不外链·访客口径·不提内部功能） */
+.note.ai a{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;cursor:pointer}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,14,20,.32)}
+.sheet[hidden]{display:none}
+.sheet .card{width:100%;max-width:520px;max-height:85vh;max-height:85dvh;overflow-y:auto;background:var(--paper);border-radius:20px;padding:20px 22px 22px;
+box-shadow:0 0 0 1px var(--line),0 30px 60px -24px rgba(15,14,20,.4);color:var(--ink-2)}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet .hd b{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.sheet .x{flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:transparent;color:var(--ink-3);font:inherit;font-size:20px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.sheet .x:hover{background:var(--mist);color:var(--ink)}
+.sheet p{font-size:13.5px;line-height:1.7;margin-top:14px}
+.sheet p b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+/* 富卡片渲染（对齐飞书 card_render：表格/色块/脚注/加粗/链接）*/
+.bubble.rich{white-space:normal;padding:11px 15px}
+.bubble.rich .p{margin:0 0 8px}.bubble.rich .p:last-child{margin-bottom:0}
+.bubble.rich strong{font-weight:600;color:var(--ink)}
+.bubble.rich a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(109,40,217,.3)}
+.bubble.rich a:hover{border-bottom-color:var(--accent)}
+.bubble.rich hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.bubble.rich .foot{color:var(--ink-3);font-size:12px;margin-top:8px}
+.bubble.rich ul.lst{margin:6px 0;padding-left:20px}
+.bubble.rich ul.lst li{margin:3px 0;line-height:1.6}
+.callout{border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13.5px;line-height:1.62;border:1px solid var(--line)}
+.callout.red{background:#fcf3f3;border-color:#f1d6d6}
+.callout.yellow{background:#fbf7ec;border-color:#eee0bd}
+.callout.green{background:#eef6f1;border-color:#cfe5d8}
+.callout.blue{background:var(--mist);border-color:var(--line)}
+.tablewrap{overflow-x:auto;margin:8px 0;border-radius:10px;border:1px solid var(--line)}
+.bubble.rich table{border-collapse:collapse;width:100%;font-size:13px;background:var(--paper)}
+.bubble.rich th,.bubble.rich td{border-bottom:1px solid rgba(15,14,20,.06);border-right:1px solid rgba(15,14,20,.06);padding:8px 11px;text-align:left;white-space:nowrap}
+.bubble.rich th:last-child,.bubble.rich td:last-child{border-right:0}
+.bubble.rich tbody tr:last-child td{border-bottom:0}
+.bubble.rich th{background:var(--mist);color:var(--ink-2);font-weight:600}
+.bubble.rich tbody tr:nth-child(even) td{background:#fbfbfd}
+/* 窄屏与嵌入浮窗：铺满、去外框、收紧边距 */
+@media (max-width:640px){
+body{padding:0;background:var(--paper)}.app{border-radius:0;box-shadow:none}
+header{padding:12px 16px}#log{padding:16px 14px 10px}#chips{padding:2px 14px 10px}footer{padding:0 14px 12px}}
+html.embed body{padding:0;background:var(--paper)}
+html.embed .app{max-width:none;border-radius:0;box-shadow:none}
+html.embed header{padding:12px 16px}html.embed #log{padding:16px 14px 10px}html.embed #chips{padding:2px 14px 10px}html.embed footer{padding:0 14px 12px}
+@media (prefers-reduced-motion:reduce){
+.px .tw{animation:none;opacity:1}.typing i{animation:none;opacity:.5}
+.chip,#send,.inputbar,.sheet .x{transition:none}#send:active{transform:none}}
+</style>
+<script>try{if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.className+=' embed'}catch(e){}</script>
+</head><body><div class="app">
+<header><span class="hdav" id="hdpx"></span><div class="who">
+<div class="nm"><b>Ann</b><span class="tag" id="hdrole">AI 客服</span></div>
+<div class="st"><i class="dot" aria-hidden="true"></i><span id="hdsub">在线 · 产品咨询 / 价格查询 / 采购合作</span></div></div></header>
+<div id="log" role="log" aria-live="polite"></div>
+<div id="chips">
+<button type="button" class="chip">你们有哪些主打产品？</button>
+<button type="button" class="chip">这款产品怎么卖？</button>
+<button type="button" class="chip">想了解采购合作流程</button>
+</div>
+<footer><div class="inputbar"><input id="box" placeholder="请输入您的问题…" autocomplete="off" maxlength="500"><button id="send">发送</button></div>
+<div class="note ai" id="ainote"><span id="aitx">由 AI 回答，可能有误，重要事项以人工确认为准。</span> <a href="#" id="aimore" role="button" aria-controls="aihelp">了解更多</a></div>
+<div class="note">涉受管制品类依规由人工顾问对接 · 回复仅供参考，以正式合同为准</div></footer>
+<div class="sheet" id="aihelp" hidden role="dialog" aria-modal="true" aria-labelledby="aihelp-t"><div class="card"><div class="hd"><b id="aihelp-t">关于 AI 客服的回答</b><button type="button" class="x" id="aiclose" aria-label="关闭">×</button></div><div id="aihelp-b"></div></div></div>
+</div><script>
+const log=document.getElementById('log'),box=document.getElementById('box'),btn=document.getElementById('send'),chips=document.getElementById('chips');
+let sid='';try{sid=localStorage.getItem('an_sid')||''}catch(e){sid=''}/* 会话号由服务端签发（回包里的 session_id），页面只负责存下来下次带上 */
+/* ── 富卡片渲染：把 Ann 回复的 markdown 文本确定性转成卡片 HTML（口径对齐飞书 card_render.py）──
+   先转义防 XSS，再按块解析：GFM 表格 / 段首 🔴⚠️✅💡 色块 / 「——」灰字脚注 / --- 分割线，行内 **粗** 与 [名](链接)。*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inl(s){return esc(s)
+  .replace(/\*\*([^*]+?)\*\*/g,'<strong>$1</strong>')
+  .replace(/\[([^\]]+?)\]\((https?:\/\/[^)\s]+?)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
+const SEP=/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/,HR=/^\s*-{3,}\s*$/;
+const CO=[['🔴','red'],['🚨','red'],['⚠','yellow'],['🟡','yellow'],['✅','green'],['🟢','green'],['💡','blue'],['📌','blue']];
+function isTbl(l){const s=l.trim();return s.startsWith('|')&&(s.match(/\|/g)||[]).length>=2}
+function cells(l){return l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim())}
+function coColor(p){const h=p.replace(/^\s+/,'');for(const[m,c]of CO){if(h.startsWith(m))return c}return null}
+function isList(l){return /^\s*[-•]\s+/.test(l)&&!HR.test(l)}
+function render(text){
+  const L=(text||'').replace(/\r/g,'').split('\n');let out='',i=0;const n=L.length;
+  while(i<n){const line=L[i];
+    if(isTbl(line)&&i+1<n&&SEP.test(L[i+1])){
+      const hd=cells(line);i+=2;const rows=[];
+      while(i<n&&isTbl(L[i])){rows.push(cells(L[i]));i++}
+      let t='<div class="tablewrap"><table><thead><tr>'+hd.map(h=>'<th>'+inl(h)+'</th>').join('')+'</tr></thead><tbody>';
+      for(const r of rows){t+='<tr>'+hd.map((_,k)=>'<td>'+inl(r[k]||'')+'</td>').join('')+'</tr>'}
+      out+=t+'</tbody></table></div>';continue}
+    if(HR.test(line)){out+='<hr>';i++;continue}
+    if(isList(line)){const items=[];
+      while(i<n&&isList(L[i])){items.push(L[i].replace(/^\s*[-•]\s+/,''));i++}
+      out+='<ul class="lst">'+items.map(it=>'<li>'+inl(it)+'</li>').join('')+'</ul>';continue}
+    if(line.trim()){const pl=[line];let j=i+1;
+      while(j<n&&L[j].trim()&&!isTbl(L[j])&&!HR.test(L[j])&&!isList(L[j])){pl.push(L[j]);j++}
+      const par=pl.join('\n'),col=coColor(par),html=pl.map(inl).join('<br>');
+      if(col){out+='<div class="callout '+col+'">'+html+'</div>'}
+      else if(par.replace(/^\s+/,'').startsWith('——')){out+='<div class="foot">'+html+'</div>'}
+      else{out+='<div class="p">'+html+'</div>'}
+      i=j;continue}
+    i++}
+  return out||('<div class="p">'+inl(text||'')+'</div>')}
+function fill(b,text,me){if(me){b.textContent=text}else{b.classList.add('rich');b.innerHTML=render(text)}}
+/* ── Ann 像素头像：9×9 定稿网格（与应用里的同事头像逐格一致·# 亮格 / . 暗格）──
+   每第 5 个亮格换浅一档紫做层次；亮格里约五分之一各自 4~6 秒慢呼吸、相位按全局时钟错开（新头像接上同一节拍）；
+   方格边长与缝按设备像素取整（小尺寸不发虚）；全部用 DOM 接口生成，不拼 HTML。系统「减少动态效果」= 静止（见样式）。 */
+const ANN_PX=['..#####..','.#.....#.','#.......#','#.#...#.#','#.......#','#.#...#.#','#..###..#','.#.....#.','..#####..'];
+function pxHash(s,k){let x=k*374761393|0;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),668265263);
+  x=Math.imul(x^(x>>>13),1274126177);return((x^(x>>>16))>>>0)/4294967296}
+const PX_CELLS=(function(){const c=[];let lit=0;
+  ANN_PX.forEach((r,y)=>r.split('').forEach((ch,x)=>{const on=ch==='#';c.push({x:x,y:y,on:on,two:on&&lit%5===4});if(on)lit++}));
+  const L=c.filter(e=>e.on),n=Math.max(1,Math.round(L.length/5));
+  L.slice().sort((a,b)=>pxHash('Ann',a.y*9+a.x)-pxHash('Ann',b.y*9+b.x)).slice(0,n).forEach((e,i)=>{const k=e.y*9+e.x;
+    e.tw={d:4+pxHash('Ann',k+101)*2,o:(i/n)*6+pxHash('Ann',k+211)*1.5,a:.55+pxHash('Ann',k+307)*.1}});
+  return c})();
+function pxGeo(size,compact){let k=1;try{k=window.devicePixelRatio||1}catch(e){k=1}
+  const room=size*k*(compact?.8:.64),cap=size*k*(compact?.86:.76),sq=p=>p<=2?p:Math.round(p*2/3),gr=p=>9*p-(p-sq(p));
+  let pitch=2;for(let p=3;gr(p)<=cap;p++){if(Math.abs(gr(p)-room)<Math.abs(gr(pitch)-room))pitch=p}
+  return{pitch:pitch,sq:sq(pitch),grid:gr(pitch),css:gr(pitch)/k}}
+function annPx(size){const NS='http://www.w3.org/2000/svg',compact=size<=28,g=pxGeo(size,compact),s=document.createElement('span');
+  s.className='px'+(compact?' sm':'');s.setAttribute('aria-hidden','true');s.style.width=size+'px';s.style.height=size+'px';
+  s.style.borderRadius=Math.round(size*(compact?.27:.3))+'px';
+  const v=document.createElementNS(NS,'svg');v.setAttribute('width',String(g.css));v.setAttribute('height',String(g.css));
+  v.setAttribute('viewBox','0 0 '+g.grid+' '+g.grid);v.setAttribute('shape-rendering','crispEdges');v.setAttribute('focusable','false');
+  const now=((window.performance&&performance.now)?performance.now():Date.now())/1000;
+  PX_CELLS.forEach(c=>{const r=document.createElementNS(NS,'rect');
+    r.setAttribute('x',String(c.x*g.pitch));r.setAttribute('y',String(c.y*g.pitch));r.setAttribute('width',String(g.sq));r.setAttribute('height',String(g.sq));
+    let cls=c.on?(c.two?'on on2':'on'):'off';
+    if(c.tw){cls+=' tw';r.style.setProperty('--d',c.tw.d.toFixed(2)+'s');r.style.setProperty('--l',(-((now+c.tw.o)%c.tw.d)).toFixed(2)+'s');r.style.setProperty('--a',c.tw.a.toFixed(2))}
+    r.setAttribute('class',cls);v.appendChild(r)});
+  s.appendChild(v);return s}
+document.getElementById('hdpx').appendChild(annPx(32));
+function row(t,me,typing){const r=document.createElement('div');r.className='row '+(me?'me':'bot');
+if(!me)r.appendChild(annPx(26));/* 访客自己那边不放头像（右侧浅底气泡） */
+const b=document.createElement('div');b.className='bubble';
+if(typing){b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>'}else{fill(b,t,me)}
+r.appendChild(b);log.appendChild(r);log.scrollTop=log.scrollHeight;return b}
+/* 欢迎语与界面固定文字按访客浏览器语言出中 / 英 / 马（只换显示文字；发给客服的内容照访客原话） */
+const UL=((navigator.languages&&navigator.languages[0])||navigator.language||'zh').toLowerCase();
+const LG=UL.startsWith('zh')?'zh':(UL.startsWith('ms')||UL.startsWith('id')?'ms':'en');
+const TX={zh:{hi:'您好，我是 AI 客服 Ann 😊\n产品资料、价格咨询、采购合作都可以问我～',ph:'请输入您的问题…',send:'发送',err:'抱歉，请稍后再试。',net:'网络异常，请稍后再试 🙏',
+ti:'Ann · AI 客服',role:'AI 客服',sub:'在线 · 产品咨询 / 价格查询 / 采购合作',
+chips:['你们有哪些主打产品？','这款产品怎么卖？','想了解采购合作流程'],note:'涉受管制品类依规由人工顾问对接 · 回复仅供参考，以正式合同为准',
+ai:'由 AI 回答，可能有误，重要事项以人工确认为准。',more:'了解更多',ht:'关于 AI 客服的回答',close:'关闭',
+hs:[['为什么可能说错','AI 客服根据我们提供的资料回答。资料里没有的、或者最近刚变的情况，它可能说不准；它的语气总是很肯定，但这不代表一定对；问题比较含糊时，它也可能理解偏。'],
+['怎么核对','价格、库存、交期、合同条款、资质证明等重要事项，请以工作人员的确认和正式报价、合同为准。'],
+['发现说错了怎么办','可以在对话里直接指出（例如“不对，应该是……”），或者发送“转人工”，我们的工作人员会联系您。']]},
+en:{hi:"Hi, I'm Ann, your AI customer service assistant 😊\nAsk me about products, prices or purchasing.",ph:'Type your question…',send:'Send',err:'Sorry, please try again later.',net:'Network error — please try again later 🙏',
+ti:'Ann · AI assistant',role:'AI assistant',sub:'Online · Products / Pricing / Purchasing',
+chips:['What are your main products?','How much does this product cost?','How does purchasing work?'],note:'Regulated products are handled by our advisors · Replies are for reference; the formal contract prevails',
+ai:'Answered by AI and may contain errors. Please confirm important matters with our staff.',more:'Learn more',ht:'About our AI assistant’s answers',close:'Close',
+hs:[['Why it can be wrong','Our AI assistant answers from the information we have given it. It may not be accurate about things that are not covered or that changed recently; it always sounds confident, but that does not mean it is always right; and it may misread a question that is ambiguous.'],
+['How to check','For important matters such as prices, stock, delivery times, contract terms and certifications, please rely on confirmation from our staff and on the formal quotation or contract.'],
+['If it got something wrong','Tell it directly in the chat (for example, “That is not right, it should be …”), or type “talk to a human” and a member of our team will get back to you.']]},
+ms:{hi:'Hai, saya Ann, pembantu khidmat pelanggan AI 😊\nTanya saya tentang produk, harga atau pembelian.',ph:'Taip soalan anda…',send:'Hantar',err:'Maaf, sila cuba sebentar lagi.',net:'Ralat rangkaian — sila cuba sebentar lagi 🙏',
+ti:'Ann · Pembantu AI',role:'Pembantu AI',sub:'Dalam talian · Produk / Harga / Pembelian',
+chips:['Apakah produk utama anda?','Berapa harga produk ini?','Bagaimana proses pembelian?'],note:'Produk terkawal dikendalikan oleh penasihat kami · Jawapan untuk rujukan; kontrak rasmi diguna pakai',
+ai:'Dijawab oleh AI dan mungkin terdapat kesilapan. Sila sahkan perkara penting dengan kakitangan kami.',more:'Ketahui lebih lanjut',ht:'Tentang jawapan pembantu AI kami',close:'Tutup',
+hs:[['Mengapa ia boleh tersilap','Pembantu AI kami menjawab berdasarkan maklumat yang kami berikan. Ia mungkin tidak tepat tentang perkara yang tiada dalam maklumat itu atau yang baru berubah; nadanya sentiasa yakin, tetapi itu tidak bermakna ia sentiasa betul; dan ia mungkin tersalah faham soalan yang kurang jelas.'],
+['Cara menyemak','Untuk perkara penting seperti harga, stok, tempoh penghantaran, terma kontrak dan pensijilan, sila rujuk pengesahan kakitangan kami serta sebut harga atau kontrak rasmi.'],
+['Jika ia tersilap','Beritahu terus dalam perbualan (contohnya, “Itu tidak betul, sepatutnya …”), atau taip “cakap dengan kakitangan” dan kakitangan kami akan menghubungi anda.']]}}[LG];
+if(LG!=='zh'){document.documentElement.lang=LG;box.placeholder=TX.ph;btn.textContent=TX.send;
+document.title=TX.ti;document.getElementById('hdrole').textContent=TX.role;document.getElementById('hdsub').textContent=TX.sub;
+const cs=chips.querySelectorAll('.chip');cs.forEach((c,i)=>{if(TX.chips[i])c.textContent=TX.chips[i]});
+const nt=document.querySelector('.note:not(.ai)');if(nt)nt.textContent=TX.note;
+const an=document.getElementById('ainote'),ax=document.getElementById('aitx');if(an&&ax){ax.textContent='';/* 按句拆（不用后行断言：老 Safari 不认会让整页脚本报错）；只换 #aitx，后面的「了解更多」留着 */
+TX.ai.replace(/([.!?])\s+/g,'$1\n').split('\n').forEach((p,i)=>{if(i)ax.appendChild(document.createTextNode(' '));
+const s=document.createElement('span');s.className='s';s.textContent=p;ax.appendChild(s)})}
+document.getElementById('aimore').textContent=TX.more;document.getElementById('aihelp-t').textContent=TX.ht;
+document.getElementById('aiclose').setAttribute('aria-label',TX.close)}
+/* 「了解更多」→ 访客说明（内容全由页面自带的固定文字生成·textContent 不拼 HTML）；点叉 / 点外面 / Esc 关 */
+const hp=document.getElementById('aihelp'),hb=document.getElementById('aihelp-b');
+TX.hs.forEach(([h,d])=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=h;p.appendChild(b);p.appendChild(document.createTextNode(d));hb.appendChild(p)});
+function hideHelp(){hp.hidden=true;document.getElementById('aimore').focus()}
+document.getElementById('aimore').addEventListener('click',e=>{e.preventDefault();hp.hidden=false;document.getElementById('aiclose').focus()});
+document.getElementById('aiclose').addEventListener('click',hideHelp);
+hp.addEventListener('click',e=>{if(e.target===hp)hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hp.hidden)hideHelp()});
+row(TX.hi,false);
+async function go(text){const t=(text||box.value).trim();if(!t||btn.disabled)return;box.value='';row(t,true);
+btn.disabled=true;const w=row('',false,true);
+try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t,session_id:sid})});
+const d=await r.json();if(d&&d.session_id){sid=d.session_id;try{localStorage.setItem('an_sid',sid)}catch(e){}}fill(w,d.reply||TX.err,false)}catch(e){w.textContent=TX.net}
+btn.disabled=false;box.focus();log.scrollTop=log.scrollHeight}
+btn.onclick=()=>go();box.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+chips.addEventListener('click',e=>{if(e.target.classList.contains('chip'))go(e.target.textContent)});
+</script></body></html>

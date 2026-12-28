@@ -1,0 +1,17 @@
+# 密钥扫描：默认规则 + 已核实的假值白名单（只放「看着像、其实不是」的，每条写原因）
+[extend]
+useDefault = true
+
+[allowlist]
+regexTarget = "match"
+regexes = [
+  '''(?i)(app[_]?token)\s*[=:]\s*"?[A-Za-z0-9]{20,32}"?''',   # 飞书多维表格编号，不是凭据
+  '''keyutils.{0,8}LGPL''',                                      # 软件包名
+  '''lk_YOUR_KEY''',                                             # 文档里的占位钥匙
+]
+paths = [
+  '''.*mock_data/.*''',
+  '''.*\.example$''',
+  '''poc_pharma/tests/unit/test_.*\.py''',                       # 单测里的假钥匙（验证「钥匙会被抹掉」等）
+]
+stopwords = ["keyutils", "sgamut3", "LGPL"]

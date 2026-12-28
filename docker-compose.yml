@@ -1,0 +1,202 @@
+# Lucia 社区版编排。用法见 README「快速开始」。
+#   docker compose up -d                                   数据库 + 缓存 + 主服务 + 各位同事
+#   docker compose --profile recognition up -d             再加本机识别容器（认字 / 看图 / 语音）
+#   docker compose --profile compute up -d                 再加计算容器（先 bash scripts/compute_tag.sh ensure 构建）
+# 端口只绑本机 127.0.0.1；对外提供服务请在前面放一层带 HTTPS 的反向代理。
+
+x-env: &env
+  TZ: ${TZ:-Asia/Kuala_Lumpur}
+  POC_DB_NAME: ${DB_NAME:-lucia}
+  POC_POSTGRES_DSN: postgresql://${DB_USER:-lucia}:${POSTGRES_PASSWORD:?请在 .env 里填 POSTGRES_PASSWORD}@postgres:5432/${DB_NAME:-lucia}
+  REDIS_URL: redis://redis:6379/0
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?请在 .env 里填 ANTHROPIC_API_KEY}
+  CONVO_ENC_KEY: ${CONVO_ENC_KEY:?请在 .env 里填 CONVO_ENC_KEY}
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  ORCHESTRATOR_URL: http://orchestrator:8000/ask
+  SALES_URL: http://sales:8000/ask
+  CLIENT_URL: http://client:8000/ask
+  COCKPIT_URL: http://cockpit:8000/ask
+  CONCIERGE_URL: http://concierge:8000/ask
+  SECRETARY_AGENT_URL: http://secretary:8000/ask
+  CONSTANT_AGENT_URL: http://constant:8000
+
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "50m", max-file: "3"}
+
+x-agent: &agent
+  image: lucia:local
+  env_file: [.env]
+  environment: *env
+  logging: *logging
+  mem_limit: 1500m
+  pids_limit: 1024
+  read_only: true
+  tmpfs:
+    - /tmp
+    - /app/poc_pharma/generated_outputs:uid=10001,gid=10001,mode=0770
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  volumes:
+    - embed_cache:/root/.cache/embed
+    - kbv_models:/models:ro
+  networks: [lucia]
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-lucia}
+      POSTGRES_USER: ${DB_USER:-lucia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 .env 里填 POSTGRES_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./poc_pharma/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-lucia} -d ${DB_NAME:-lucia}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    logging: *logging
+    restart: unless-stopped
+    networks: [lucia]
+
+  redis:
+    image: valkey/valkey:9.1.2-alpine
+    command: ["valkey-server", "--appendonly", "yes", "--maxmemory", "400mb", "--maxmemory-policy", "volatile-lru"]
+    volumes: ["valkey_data:/data"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    logging: *logging
+    restart: unless-stopped
+    networks: [lucia]
+
+  orchestrator:
+    <<: *agent
+    build: &build
+      context: .
+      target: runtime
+      args:
+        LUCIA_FFMPEG_IMAGE: ${LUCIA_FFMPEG_IMAGE:?先运行 scripts/render_tag.sh，见 README「快速开始」}
+        BAKE_MULTILINGUAL: ${BAKE_MULTILINGUAL:-0}
+        APP_VERSION: "1.3.75"
+    command: ["uvicorn", "poc_pharma.agents.orchestrator.service:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+
+  sales:
+    <<: *agent
+    command: ["uvicorn", "poc_pharma.agents.sales.service:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+
+  client:
+    <<: *agent
+    command: ["uvicorn", "poc_pharma.agents.client.service:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+
+  cockpit:
+    <<: *agent
+    command: ["uvicorn", "poc_pharma.agents.cockpit.service:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+
+  concierge:
+    <<: *agent
+    command: ["uvicorn", "poc_pharma.agents.concierge.service:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+    ports: ["127.0.0.1:8106:8000"]    # 官网客服窗口
+
+  secretary:
+    <<: *agent
+    command: ["uvicorn", "poc_pharma.agents.secretary.service:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+
+  constant:
+    <<: *agent
+    command: ["uvicorn", "poc_pharma.agents.constant.service:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+
+  main:
+    <<: *agent
+    mem_limit: 3500m
+    pids_limit: 2048
+    command: ["uvicorn", "poc_pharma.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+    environment:
+      <<: *env
+      KB_MEDIA_SPILL_DIR: /var/spool/qk
+      TMPDIR: /var/spool/qk
+      LUCIA_COMPUTE_SOCK: ${LUCIA_COMPUTE_SOCK:-}
+    volumes:
+      - media_spool:/var/spool/qk
+      - upload_vault:/var/lib/qk/upload_vault
+      - kbv_models:/models
+      - embed_cache:/root/.cache/embed
+      - compute_sock:/run/qk/compute
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [lucia, kbnet]
+
+  # 本机识别：不能出网，只有主服务连得到；不起它时上传的扫描件 / 音视频读不出来，其它照常
+  kbvision:
+    image: lucia-kbvision:local
+    build:
+      context: .
+      target: kbvision
+      args:
+        LUCIA_FFMPEG_IMAGE: ${LUCIA_FFMPEG_IMAGE:?先运行 scripts/render_tag.sh，见 README「快速开始」}
+    profiles: ["recognition"]
+    command: ["uvicorn", "poc_pharma.shared.kb_vision_server:app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+    environment:
+      LUCIA_RENDER_SANDBOX: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    logging: *logging
+    mem_limit: ${KB_VISION_MEM:-8g}
+    read_only: true
+    tmpfs: ["/tmp:size=512m,uid=10001,gid=10001,mode=0700"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    volumes: ["kbv_models:/models:ro"]
+    networks: [kbnet]
+
+  # 计算容器：没有网络、没有钥匙、碰不到数据库，一次作业一个容器；开了要在 .env 写 LUCIA_COMPUTE_SOCK=/run/qk/compute/agent.sock
+  compute:
+    image: ${COMPUTE_IMAGE:-lucia-compute:local-sep}
+    profiles: ["compute"]
+    network_mode: none
+    user: "0:0"
+    read_only: true
+    tmpfs:
+      - /work:size=512m,uid=20001,gid=20001,mode=0700
+      - /tmp:size=16m,uid=20001,gid=20001,mode=0700
+    ipc: private
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    pids_limit: 128
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    environment:
+      COMPUTE_AGENT_SOCK: /run/qk/compute/agent.sock
+      COMPUTE_RECYCLE: job
+    volumes: ["compute_sock:/run/qk/compute"]
+    logging: *logging
+    restart: always
+
+volumes:
+  pg_data:
+  valkey_data:
+  embed_cache:
+  kbv_models:
+  media_spool:
+  upload_vault:
+  compute_sock:
+    driver: local
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=1m,uid=20001,gid=20001,mode=0755"}
+
+networks:
+  lucia:
+  kbnet: {internal: true}

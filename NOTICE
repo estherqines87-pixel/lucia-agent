@@ -1,0 +1,28 @@
+Lucia
+Copyright (C) 2026 Aiden Xinyi Li
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License, version 3 only (AGPL-3.0-only), as published by the Free
+Software Foundation. It is distributed WITHOUT ANY WARRANTY. See the LICENSE file.
+
+本程序是自由软件：你可以按自由软件基金会发布的 GNU Affero 通用公共许可证第 3 版（仅此版本，AGPL-3.0-only）
+再分发或修改它。本程序不带任何担保。全文见 LICENSE（以英文原文为准）。
+
+Commercial licences are available / 另可取得商业授权: aiden0225richaiden@gmail.com
+
+The "Lucia" name and logo are not covered by the licence above. See TRADEMARKS.md.
+「Lucia」名称与标志不在上述许可范围内，见 TRADEMARKS.md。
+
+Third-party components / 第三方组件
+-----------------------------------
+This product includes third-party open-source components under their own licences.
+The full list and licence texts are in docs/legal/ and frontend/public/legal/.
+Notable items / 需要特别留意的：
+  - FFmpeg (built from source by deploy/render/) — GPL-2.0-or-later or LGPL, depending on the build flavour
+  - GNU LibreDWG (separate process) — GPL-3.0-or-later
+  - ExifTool (separate process) — Artistic-1.0-Perl OR GPL-1.0-or-later
+  - LibreOffice (recognition image, separate process) — MPL-2.0 and others
+  - Google Noto Animated Emoji (preset avatars) — CC BY 4.0, (c) Google LLC; resized and re-encoded
+  - GeoNames data inside ExifTool — CC BY 4.0
+Model weights are not part of this repository; each model is subject to its own licence.
+模型权重不在本仓库里，各模型按其自己的许可使用。

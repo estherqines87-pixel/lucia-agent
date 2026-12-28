@@ -1,0 +1,18 @@
+{
+  "url": "/v1/doc/extract",
+  "method": "POST",
+  "type": "multipart/form-data",
+  "body": {
+    "doc_type": "{{parameters.doc_type}}",
+    "mode": "{{if(length(parameters.data) > 5242880, 'async', 'sync')}}",
+    "file": {
+      "value": "{{parameters.data}}",
+      "options": {
+        "filename": "{{parameters.fileName}}"
+      }
+    }
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

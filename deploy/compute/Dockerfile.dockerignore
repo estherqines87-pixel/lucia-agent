@@ -1,0 +1,11 @@
+# 计算镜像的构建上下文只放这几样（白名单）：业务代码、密钥、.env、文档一律进不了这个镜像的任何一层。
+*
+!deploy/compute/Dockerfile
+!deps/compute.lock
+!poc_pharma/shared/compute_agent.py
+!poc_pharma/compute_sandbox/boot.py
+!poc_pharma/compute_sandbox/lucia.py
+!poc_pharma/compute_sandbox/lucia_kit.py
+!poc_pharma/compute_sandbox/trusted/extract.py
+!poc_pharma/compute_sandbox/trusted/render_chart.py
+!poc_pharma/compute_sandbox/trusted/render_plan.py

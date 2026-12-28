@@ -1,0 +1,20 @@
+[
+  {
+    "name": "event",
+    "type": "text",
+    "label": "Event",
+    "required": false
+  },
+  {
+    "name": "ticket_id",
+    "type": "text",
+    "label": "Approval Decided ID",
+    "required": false
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status",
+    "required": false
+  }
+]

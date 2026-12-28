@@ -1,0 +1,201 @@
+{
+  "fileVersion": 1,
+  "generalCodeFiles": {
+    "base": "general/base.imljson",
+    "common": null,
+    "readme": "README.md"
+  },
+  "components": {
+    "connection": {
+      "lucia_key": {
+        "label": "Lucia API key",
+        "connectionType": "basic",
+        "codeFiles": {
+          "api": "connections/lucia_key/api.imljson",
+          "parameters": "connections/lucia_key/parameters.imljson"
+        }
+      }
+    },
+    "module": {
+      "ask": {
+        "label": "Ask an AI Colleague",
+        "description": "Hand a request to an AI colleague in your Lucia, just like the chat hub.",
+        "moduleType": "action",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/ask/api.imljson",
+          "parameters": "modules/ask/parameters.imljson",
+          "expect": "modules/ask/expect.imljson",
+          "interface": "modules/ask/interface.imljson",
+          "samples": "modules/ask/samples.imljson"
+        }
+      },
+      "kb_search": {
+        "label": "Search Knowledge Base",
+        "description": "Search your company knowledge base (confidential files never appear).",
+        "moduleType": "search",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/kb_search/api.imljson",
+          "parameters": "modules/kb_search/parameters.imljson",
+          "expect": "modules/kb_search/expect.imljson",
+          "interface": "modules/kb_search/interface.imljson"
+        }
+      },
+      "doc_extract": {
+        "label": "Recognise Document",
+        "description": "Turn a photo or scan into fields (saved for review in Lucia; files over 5 MB run as a job).",
+        "moduleType": "action",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/doc_extract/api.imljson",
+          "parameters": "modules/doc_extract/parameters.imljson",
+          "expect": "modules/doc_extract/expect.imljson",
+          "interface": "modules/doc_extract/interface.imljson"
+        }
+      },
+      "translate": {
+        "label": "Translate Text",
+        "description": "Translate between Chinese and English / Malay.",
+        "moduleType": "action",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/translate/api.imljson",
+          "parameters": "modules/translate/parameters.imljson",
+          "expect": "modules/translate/expect.imljson",
+          "interface": "modules/translate/interface.imljson"
+        }
+      },
+      "approval_create": {
+        "label": "Create Approval Request",
+        "description": "Submit an approval request; only people can approve it, inside Lucia.",
+        "moduleType": "action",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/approval_create/api.imljson",
+          "parameters": "modules/approval_create/parameters.imljson",
+          "expect": "modules/approval_create/expect.imljson",
+          "interface": "modules/approval_create/interface.imljson"
+        }
+      },
+      "content_check": {
+        "label": "Check Content Before Publishing",
+        "description": "Check outgoing text for restricted-product prices, internal terms and absolute claims.",
+        "moduleType": "action",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/content_check/api.imljson",
+          "parameters": "modules/content_check/parameters.imljson",
+          "expect": "modules/content_check/expect.imljson",
+          "interface": "modules/content_check/interface.imljson"
+        }
+      },
+      "price_lookup": {
+        "label": "Look Up Price",
+        "description": "Look up price tiers by product ID (restricted products never show a price).",
+        "moduleType": "action",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/price_lookup/api.imljson",
+          "parameters": "modules/price_lookup/parameters.imljson",
+          "expect": "modules/price_lookup/expect.imljson",
+          "interface": "modules/price_lookup/interface.imljson"
+        }
+      },
+      "find_approval": {
+        "label": "Find Approval Request",
+        "description": "Check the result of an approval request created by this key.",
+        "moduleType": "search",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/find_approval/api.imljson",
+          "parameters": "modules/find_approval/parameters.imljson",
+          "expect": "modules/find_approval/expect.imljson",
+          "interface": "modules/find_approval/interface.imljson"
+        }
+      },
+      "find_job": {
+        "label": "Find Job",
+        "description": "Check an async job (transcription, large document, async ask).",
+        "moduleType": "search",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "modules/find_job/api.imljson",
+          "parameters": "modules/find_job/parameters.imljson",
+          "expect": "modules/find_job/expect.imljson",
+          "interface": "modules/find_job/interface.imljson"
+        }
+      },
+      "watch_job_finished": {
+        "label": "Watch Job Finished",
+        "description": "Instant trigger: job finished (event job.finished).",
+        "moduleType": "instant_trigger",
+        "connection": "lucia_key",
+        "webhook": "job_finished",
+        "codeFiles": {
+          "parameters": "modules/watch_job_finished/parameters.imljson",
+          "interface": "modules/watch_job_finished/interface.imljson"
+        }
+      },
+      "watch_approval_decided": {
+        "label": "Watch Approval Decided",
+        "description": "Instant trigger: approval decided (event approval.decided).",
+        "moduleType": "instant_trigger",
+        "connection": "lucia_key",
+        "webhook": "approval_decided",
+        "codeFiles": {
+          "parameters": "modules/watch_approval_decided/parameters.imljson",
+          "interface": "modules/watch_approval_decided/interface.imljson"
+        }
+      },
+      "watch_inquiry_created": {
+        "label": "Watch New Inquiry",
+        "description": "Instant trigger: new inquiry (event inquiry.created).",
+        "moduleType": "instant_trigger",
+        "connection": "lucia_key",
+        "webhook": "inquiry_created",
+        "codeFiles": {
+          "parameters": "modules/watch_inquiry_created/parameters.imljson",
+          "interface": "modules/watch_inquiry_created/interface.imljson"
+        }
+      }
+    },
+    "webhook": {
+      "job_finished": {
+        "label": "Job Finished",
+        "webhookType": "web",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "webhooks/job_finished/api.imljson",
+          "parameters": "webhooks/job_finished/parameters.imljson",
+          "attach": "webhooks/job_finished/attach.imljson",
+          "detach": "webhooks/job_finished/detach.imljson"
+        }
+      },
+      "approval_decided": {
+        "label": "Approval Decided",
+        "webhookType": "web",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "webhooks/approval_decided/api.imljson",
+          "parameters": "webhooks/approval_decided/parameters.imljson",
+          "attach": "webhooks/approval_decided/attach.imljson",
+          "detach": "webhooks/approval_decided/detach.imljson"
+        }
+      },
+      "inquiry_created": {
+        "label": "New Inquiry",
+        "webhookType": "web",
+        "connection": "lucia_key",
+        "codeFiles": {
+          "api": "webhooks/inquiry_created/api.imljson",
+          "parameters": "webhooks/inquiry_created/parameters.imljson",
+          "attach": "webhooks/inquiry_created/attach.imljson",
+          "detach": "webhooks/inquiry_created/detach.imljson"
+        }
+      }
+    },
+    "rpc": {},
+    "function": {}
+  }
+}

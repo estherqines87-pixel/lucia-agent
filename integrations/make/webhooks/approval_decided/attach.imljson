@@ -1,0 +1,13 @@
+{
+  "url": "/v1/hooks",
+  "method": "POST",
+  "body": {
+    "event": "approval.decided",
+    "url": "{{webhook.url}}"
+  },
+  "response": {
+    "data": {
+      "hook_id": "{{body.hook_id}}"
+    }
+  }
+}

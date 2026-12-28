@@ -1,0 +1,165 @@
+/* 瓷面质感（发来风电看板概念稿录屏「看一下这个视频的质感，从中找灵感借鉴…整体改一下我看看」）。借的是「舒服」：雾灰底 +
+   瓷面卡（极淡上亮下暗 + 一圈细白高光 + 柔散投影）+ 细体大数字 + 刻度/渐变图表 + 显影式入场。不借的：颗粒噪点/玻璃光
+   斑/3D 倾斜/吉祥物；紫只给主按钮与当前位置；动效说明状态。全部挂在 .qk-calm（浅色外壳）下——深色暖金老版零影响；颜色
+   走变量，回滚=删本文件的 import。 */
+
+.qk-calm {
+  /* 卡片质感照概念稿实测：
+     ① 面不是纯白，是带一丝暖调的浅灰，左上亮→右下暗的斜向渐变（实测 225→214 / 255 的比例）；
+     ② 一圈 1px 亮边（上沿最亮），像瓷面边缘反光；③ 卡里的内容区（表盘/图表）是浅浅压下去的槽；
+     ④ 卡能浮起来靠底色更深一档——底色从近白压到中浅灰。 */
+  --por-bg: radial-gradient(1500px 1000px at 22% -14%, #eeeef2 0%, rgba(238, 238, 242, 0) 64%), linear-gradient(180deg, #e3e3e9 0%, #d8d8df 100%);
+  /* （紫色看板录屏）：卡片左上角一抹极淡的紫光（录屏卡片那团柔光·白色版只给 4%） */
+  --por-card: radial-gradient(560px 220px at 0% 0%, rgba(139, 92, 246, .04) 0%, rgba(139, 92, 246, 0) 70%), linear-gradient(152deg, #fdfdfe 0%, #f5f5f7 46%, #ebebef 100%);
+  --por-edge: rgba(255, 255, 255, .92);
+  --por-ring: rgba(22, 20, 44, .07);
+  --por-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(22, 20, 44, .035),
+    0 0 0 1px var(--por-ring), 0 2px 4px rgba(22, 20, 44, .05), 0 18px 38px -18px rgba(22, 20, 44, .32);
+  --por-shadow-hi: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(22, 20, 44, .035),
+    0 0 0 1px rgba(22, 20, 44, .08), 0 4px 8px rgba(22, 20, 44, .06), 0 26px 48px -20px rgba(22, 20, 44, .38);
+  /* 卡里的凹槽：比卡面暗一点、边缘柔（表盘面/图表区） */
+  --por-well: linear-gradient(180deg, #e9e9ee 0%, #f1f1f4 100%);
+  --por-well-shadow: inset 0 1px 3px rgba(22, 20, 44, .09), inset 0 0 0 1px rgba(22, 20, 44, .035), 0 1px 0 rgba(255, 255, 255, .8);
+  --por-r: 20px;
+  --por-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ── 系统页设计系统（.qs）的卡片换瓷面 ── */
+.qk-calm .qs { --qs-line: rgba(22, 20, 44, .07); }
+.qk-calm .qs-card { background: var(--por-card); border: 1px solid var(--por-edge); border-radius: var(--por-r); box-shadow: var(--por-shadow); padding: 18px 22px 10px; }
+.qk-calm .qs-card:hover { transform: translateY(-1px); box-shadow: var(--por-shadow-hi); }
+.qk-calm .qs-card.flat:hover { transform: none; box-shadow: var(--por-shadow); }
+.qk-calm .qs-row.click:hover { background: rgba(22, 20, 44, .028); }
+.qk-calm .qs-day { background: rgba(250, 250, 251, .96); }
+
+/* 大数字：细体、字大、单位轻（概念稿 4.2 GWh / 157.2 k/W 的读法） */
+.qk-calm .qs-stat-v { font-size: 30px; font-weight: 300; letter-spacing: -.03em; }
+.qk-calm .qs-stat-l { font-size: 12.5px; color: var(--qs-ink3, #8d8a99); }
+/* 老面板拷贝里的 Stat（衬线 25/600）：内联样式按属性匹配改细体（不改拷贝逻辑） */
+.qk-calm [style*="font-size: 25px"][style*="font-weight: 600"] { font-size: 30px !important; font-weight: 300 !important; letter-spacing: -.03em; }
+.qk-calm [style*="font-size: 28px"][style*="font-weight: 600"] { font-weight: 300 !important; letter-spacing: -.03em; }
+
+/* ── 指标格：数字前缀/单位分开排 ── */
+.qk-num { display: inline-flex; align-items: baseline; gap: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qk-num .pre { font-size: .5em; font-weight: 400; color: #55535f; margin-right: 1px; }
+.qk-num .n { font-weight: 300; letter-spacing: -.035em; }
+.qk-num .u { font-size: .42em; font-weight: 450; color: #8d8a99; letter-spacing: 0; }
+
+.qk-kpi-tile { background: var(--por-card); border: 1px solid var(--por-edge); border-radius: var(--por-r); box-shadow: var(--por-shadow);
+  padding: 18px 22px 16px; cursor: pointer; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+  transition: transform 240ms var(--por-ease), box-shadow 240ms var(--por-ease); }
+.qk-kpi-tile:hover { transform: translateY(-1px); box-shadow: var(--por-shadow-hi); }
+.qk-kpi-tile .lb { font-size: 13px; color: #8d8a99; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qk-kpi-tile .val { font-size: 38px; line-height: 1.12; margin-top: 6px; color: #18171d; }
+.qk-kpi-tile .ft { display: flex; align-items: flex-end; gap: 10px; margin-top: 4px; min-width: 0; }
+.qk-kpi-tile .sub { flex: 1; min-width: 0; font-size: 12.5px; color: #8d8a99; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qk-kpi-tile .sub.up { color: #15803d; }
+
+/* ── 刻度进度条（概念稿底部那排小格子）：填充=紫，其余=浅灰；p 由 --p 给（0~1） ── */
+.qk-ticks { --p: 0; position: relative; height: 10px; width: 100%;
+  background: repeating-linear-gradient(90deg, #dcdbe3 0 2px, transparent 2px 5px); border-radius: 1px; }
+.qk-ticks::before { content: ""; position: absolute; inset: 0; width: calc(var(--p) * 100%);
+  background: repeating-linear-gradient(90deg, #7c3aed 0 2px, transparent 2px 5px); transition: width 900ms var(--por-ease); }
+
+/* ── 营收柱：圆头柱 + 竖向渐变（最新一根实心紫），柱底一条细基线 ── */
+.qk-calm .qk-bars { border-bottom: 1px solid rgba(22, 20, 44, .06); }
+.qk-calm .qk-bar .col b { border-radius: 999px !important; background: linear-gradient(180deg, #ddd2f7 0%, #ece6fb 100%) !important; }
+.qk-calm .qk-bar.hi .col b { background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%) !important; box-shadow: 0 6px 16px -6px rgba(109, 40, 217, .45); }
+
+/* ── 仪表（Gauge.tsx）── */
+.qk-gauge { position: relative; display: inline-block; flex: 0 0 auto; }
+.qk-gauge svg { display: block; overflow: visible; }
+.qk-gauge .trk { stroke: rgba(22, 20, 44, .1); }
+.qk-gauge .tick { stroke: #c4c2cd; }
+.qk-gauge .needle { stroke: #3b3946; stroke-width: 1.4; }
+.qk-gauge .tip { fill: #fff; filter: drop-shadow(0 0 4px rgba(167, 139, 250, 1)) drop-shadow(0 0 9px rgba(139, 92, 246, .8)); transition: opacity .5s ease .2s; }
+.qk-gauge.done .tip { opacity: 0; }
+.qk-gauge .ctr { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; line-height: 1; }
+.qk-gauge .ctr .qk-num .n, .qk-gauge .ctr > .n { font-size: 26px; font-weight: 300; letter-spacing: -.03em; color: #18171d; }
+.qk-gauge .ctr .u { display: block; font-size: 12px; color: #8d8a99; margin-top: 5px; }
+
+/* ── 客户主角卡里的客户分布条：细线 → 刻度条（仪器感·概念稿底部那排格子）·卡是浅色，空格 = 浅灰 ── */
+.qk-calm .qk-tier .bar { height: 9px; border-radius: 0; background: repeating-linear-gradient(90deg, #dcdbe3 0 2px, transparent 2px 5px); }
+.qk-calm .qk-tier .bar b { border-radius: 0; background: repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 5px); animation-name: heroTick; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+@keyframes heroTick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ── 提醒条：瓷面卡 + 一颗橙色状态点（原浅橙整块底色太「警报」） ── */
+.qk-alert { background: var(--por-card); border: 1px solid var(--por-edge); box-shadow: var(--por-shadow); border-radius: 16px;
+  display: flex; gap: 10px; align-items: center; padding: 12px 22px; font-size: 13.5px; cursor: pointer; color: #18171d; }
+.qk-alert .dot { width: 7px; height: 7px; border-radius: 50%; background: #ea580c; flex: 0 0 auto; box-shadow: 0 0 0 4px rgba(234, 88, 12, .12); }
+.qk-alert .k { color: #c2410c; font-weight: 550; flex: 0 0 auto; }
+.qk-alert .tx { flex: 1; min-width: 0; color: #55535f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── 侧栏贴在雾灰底上（不另起一块白）；当前项=一颗瓷面小胶囊 + 紫字 ── */
+.qk-calm .qk-nav:hover:not(.on) { background: rgba(255, 255, 255, .55) !important; }
+/* 当前项=录屏「Home」那颗紫色渐变胶囊 + 白字白图标（紫只给当前位置；阴影紧贴不扩散=不做紫色发光圈） */
+.qk-calm .qk-nav.on { background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%) !important; color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 0 1px rgba(91, 33, 182, .45), 0 1px 2px rgba(24, 23, 29, .18), 0 4px 10px -5px rgba(24, 23, 29, .25); }
+.qk-calm .qk-nav.on svg { color: #fff; stroke: #fff; }
+
+/* ── 顶栏：搜索框 / 圆形工具钮也换瓷面 ── */
+.qk-calm .qk-obtn { background: var(--por-card) !important; border-color: var(--por-edge) !important; box-shadow: 0 0 0 1px var(--por-ring), 0 4px 10px -6px rgba(22, 20, 44, .2) !important; }
+
+/* 概念稿发送键按下的光晕不借：按下手感仍由 jelly.ts 弹簧负责 */
+
+/* ── 入场：显影（从微糊到清楚 + 轻微上浮），替换原 4px 淡入；错峰到 .24s 封顶 ── */
+@keyframes qkPorIn { from { opacity: 0; filter: blur(8px); transform: translateY(8px) scale(.992); } to { opacity: 1; filter: none; transform: none; } }
+.qk-calm [style*="qkUp"] { animation-name: qkPorIn !important; animation-duration: .5s !important; animation-timing-function: cubic-bezier(.2, .8, .2, 1) !important; }
+.qk-calm [style*="qkUp"]:nth-child(2) { animation-delay: .04s !important; }
+.qk-calm [style*="qkUp"]:nth-child(3) { animation-delay: .08s !important; }
+.qk-calm [style*="qkUp"]:nth-child(4) { animation-delay: .12s !important; }
+.qk-calm [style*="qkUp"]:nth-child(5) { animation-delay: .16s !important; }
+.qk-calm [style*="qkUp"]:nth-child(6) { animation-delay: .2s !important; }
+.qk-calm [style*="qkUp"]:nth-child(n+7) { animation-delay: .24s !important; }
+.qk-calm .qk-kpi-tile { animation: qkPorIn .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.qk-calm .qk-kpi-tile:nth-child(2) { animation-delay: .05s; }
+.qk-calm .qk-kpi-tile:nth-child(3) { animation-delay: .1s; }
+.qk-calm .qk-kpi-tile:nth-child(4) { animation-delay: .15s; }
+.qk-calm .qs-card { animation: qkPorIn .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.qk-calm .qs-stack > .qs-card:nth-child(2), .qk-calm .qs-cols > *:nth-child(2) { animation-delay: .06s; }
+.qk-calm .qs-stack > .qs-card:nth-child(3) { animation-delay: .12s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qk-calm [style*="qkUp"], .qk-calm .qk-kpi-tile, .qk-calm .qs-card { animation: none !important; }
+  .qk-ticks::before, .qk-gauge .arc, .qk-gauge .needle { transition: none; }
+}
+
+/* ── 侧栏底部订阅卡也换瓷面 ── */
+.qk-calm .qk-wallet { background: var(--por-card); border-color: var(--por-edge); border-radius: 16px; box-shadow: var(--por-shadow); }
+.qk-calm .qk-wallet.open { box-shadow: var(--por-shadow-hi); }
+
+/* ── 卡里的凹槽（概念稿表盘面那种浅浅压下去的面）── */
+.qk-calm .qk-bars { background: var(--por-well); box-shadow: var(--por-well-shadow); border-radius: 14px; border-bottom: none; padding: 14px 12px 8px; }
+.qk-gauge .face { fill: url(#qkGaugeFace); }
+
+/* ── 客户主角卡：改成浅色瓷面卡——与旁边的卡同一个卡面、同一圈亮边、同一种投影（原深紫夜色 + 紫雾作废：
+   「工作台只用白色瓷面，不做深色」）。卡里不再叠任何光斑；左上那一抹 4% 的淡紫是所有瓷面卡共有的（--por-card 自带）。 ── */
+.qk-calm .qk-hero { background: var(--por-card); border: 1px solid var(--por-edge); box-shadow: var(--por-shadow) !important; }
+
+/* 侧栏分组小字在更深的底色上再深一点（保证读得清） */
+.qk-calm .qk-nav { color: #45434f; }
+
+/* 卡里的小区域 / 输入框 = 浅凹槽（概念稿：大面是瓷面卡，里面的表盘面、输入区是压下去的浅槽） */
+.qk-calm .qk-well { background: var(--por-well) !important; border: 1px solid transparent !important; box-shadow: var(--por-well-shadow) !important; }
+
+/* 系统页顶部「服务中」条：同一种瓷面 */
+.qk-calm .qs-hero { background: var(--por-card); border: 1px solid var(--por-edge); border-radius: var(--por-r); box-shadow: var(--por-shadow); }
+
+
+/* ── 视觉对齐（「页面元素排整齐」）：全站卡片一套几何 ──
+   ① 圆角：卡片 20（--por-r）、一行提示条 16；② 左右内边距 22——每张卡标题/内容左缘落在同一条竖线；
+   ③ 标题行定高 32，有没有角上按钮标题都在同一高度；④ 卡片之间、两栏之间统一 18；
+   ⑤ 两栏同一比例（1.6 : 1）→ 各页分栏线在同一位置；⑥ 两栏等高、每栏最后一张卡撑到底 → 左右底边齐平。 */
+.qk-calm .qk-col > * { flex-shrink: 0; }
+.qk-calm .qk-col > :last-child { flex: 1 0 auto; }
+.qk-calm .qs-page, .qk-calm .qs-stack { gap: 18px; }
+.qk-calm .qs-cols { grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: 18px; align-items: stretch; }
+.qk-calm .qs-cols3, .qk-calm .qs-cols2 { gap: 18px; align-items: stretch; }
+.qk-calm .qs-cols2 { grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); }   /* 底部两卡也按同一条分栏线 */
+.qk-calm .qs-one .qs-cols2 { grid-template-columns: minmax(0, 1fr); }
+.qk-calm .qs-one .qs-cols { grid-template-columns: minmax(0, 1fr); }
+.qk-calm .qs-cols > .qs-stack > * { flex-shrink: 0; }
+.qk-calm .qs-cols > .qs-stack > :last-child { flex: 1 0 auto; }
+.qk-calm .qs-card { padding: 18px 22px 12px; }
+.qk-calm .qs-card-hd { min-height: 32px; }
+.qk-calm .qs-card-tt { font-size: 16px; font-weight: 650; }

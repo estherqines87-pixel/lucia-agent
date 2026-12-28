@@ -1,0 +1,3 @@
+# HARDEN=nuitka（出厂默认）时 builder 阶段用的加固编译器。PyPI 上只发源码包：用已按哈希装好的
+# setuptools / wheel 在本地构建（--no-build-isolation·不另外联网取构建依赖）。改了 → pin_requirements.py lock。
+Nuitka==4.3.1

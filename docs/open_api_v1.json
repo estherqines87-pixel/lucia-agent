@@ -1,0 +1,1293 @@
+{
+ "components": {
+  "schemas": {
+   "Body_v1_doc_extract_v1_doc_extract_post": {
+    "properties": {
+     "callback_url": {
+      "default": "",
+      "title": "Callback Url",
+      "type": "string"
+     },
+     "doc_type": {
+      "title": "Doc Type",
+      "type": "string"
+     },
+     "file": {
+      "contentMediaType": "application/octet-stream",
+      "title": "File",
+      "type": "string"
+     },
+     "handwriting": {
+      "default": false,
+      "title": "Handwriting",
+      "type": "boolean"
+     },
+     "mode": {
+      "default": "sync",
+      "title": "Mode",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file",
+     "doc_type"
+    ],
+    "title": "Body_v1_doc_extract_v1_doc_extract_post",
+    "type": "object"
+   },
+   "Body_v1_transcribe_v1_transcribe_post": {
+    "properties": {
+     "callback_url": {
+      "default": "",
+      "title": "Callback Url",
+      "type": "string"
+     },
+     "file": {
+      "contentMediaType": "application/octet-stream",
+      "title": "File",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ],
+    "title": "Body_v1_transcribe_v1_transcribe_post",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "OpenApiApprovalBody": {
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount"
+     },
+     "callback_url": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Callback Url",
+      "type": "string"
+     },
+     "currency": {
+      "default": "",
+      "maxLength": 8,
+      "title": "Currency",
+      "type": "string"
+     },
+     "detail": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Detail",
+      "type": "string"
+     },
+     "external_ref": {
+      "default": "",
+      "maxLength": 64,
+      "title": "External Ref",
+      "type": "string"
+     },
+     "reason": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Reason",
+      "type": "string"
+     },
+     "title": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "title": "OpenApiApprovalBody",
+    "type": "object"
+   },
+   "OpenApiAskBody": {
+    "properties": {
+     "agent": {
+      "default": "",
+      "title": "Agent",
+      "type": "string"
+     },
+     "callback_url": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Callback Url",
+      "type": "string"
+     },
+     "conversation": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Conversation",
+      "type": "string"
+     },
+     "message": {
+      "default": "",
+      "maxLength": 8000,
+      "title": "Message",
+      "type": "string"
+     },
+     "mode": {
+      "default": "sync",
+      "title": "Mode",
+      "type": "string"
+     }
+    },
+    "title": "OpenApiAskBody",
+    "type": "object"
+   },
+   "OpenApiContentCheckBody": {
+    "properties": {
+     "body": {
+      "default": "",
+      "maxLength": 20000,
+      "title": "Body",
+      "type": "string"
+     },
+     "captions": {
+      "default": "",
+      "maxLength": 20000,
+      "title": "Captions",
+      "type": "string"
+     },
+     "channels": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Channels",
+      "type": "array"
+     },
+     "hashtags": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Hashtags",
+      "type": "string"
+     },
+     "lang": {
+      "default": "zh",
+      "title": "Lang",
+      "type": "string"
+     },
+     "review": {
+      "default": false,
+      "title": "Review",
+      "type": "boolean"
+     },
+     "title": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "title": "OpenApiContentCheckBody",
+    "type": "object"
+   },
+   "OpenApiError": {
+    "properties": {
+     "error": {
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "message"
+      ],
+      "type": "object"
+     },
+     "ok": {
+      "enum": [
+       false
+      ],
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ok",
+     "error"
+    ],
+    "type": "object"
+   },
+   "OpenApiHookBody": {
+    "properties": {
+     "event": {
+      "default": "",
+      "title": "Event",
+      "type": "string"
+     },
+     "url": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "title": "OpenApiHookBody",
+    "type": "object"
+   },
+   "OpenApiKbSearchBody": {
+    "properties": {
+     "query": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Query",
+      "type": "string"
+     }
+    },
+    "title": "OpenApiKbSearchBody",
+    "type": "object"
+   },
+   "OpenApiPriceBody": {
+    "properties": {
+     "customer_id": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Customer Id",
+      "type": "string"
+     },
+     "product_id": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Product Id",
+      "type": "string"
+     }
+    },
+    "title": "OpenApiPriceBody",
+    "type": "object"
+   },
+   "OpenApiTranslateBody": {
+    "properties": {
+     "callback_url": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Callback Url",
+      "type": "string"
+     },
+     "mode": {
+      "default": "sync",
+      "title": "Mode",
+      "type": "string"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "maxLength": 8000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text"
+     },
+     "texts": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Texts"
+     },
+     "to": {
+      "default": "en",
+      "title": "To",
+      "type": "string"
+     }
+    },
+    "title": "OpenApiTranslateBody",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  },
+  "securitySchemes": {
+   "LuciaKey": {
+    "description": "lk_… key from Settings → Open API",
+    "scheme": "bearer",
+    "type": "http"
+   }
+  }
+ },
+ "info": {
+  "description": "企业自己的系统调用自己那套 Lucia 的接口（按积分计费）。完整说明见 docs/开放接口_API文档.md。\nCall your own Lucia instance from your company systems (billed in points).",
+  "title": "Lucia Open API",
+  "version": "v1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/v1/approvals": {
+   "post": {
+    "description": "建一张审批单（审批中心同一个入口）：发起人 = 钥匙代表的账号；只能建、不能批；结果按单号查。",
+    "operationId": "v1_approval_create_v1_approvals_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpenApiApprovalBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Approval Create V1 Approvals Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Approval Create"
+   }
+  },
+  "/v1/approvals/{ticket_id}": {
+   "get": {
+    "description": "查一张这把钥匙建的审批单：pending / approved / rejected（查状态不占每天次数）。",
+    "operationId": "v1_approval_get_v1_approvals__ticket_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ticket_id",
+      "required": true,
+      "schema": {
+       "title": "Ticket Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Approval Get V1 Approvals  Ticket Id  Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Approval Get"
+   }
+  },
+  "/v1/ask": {
+   "post": {
+    "description": "问 AI 同事：和在对话中枢里说一样（按钥匙代表的账号的权限；要确认卡的操作只说明不执行）。mode=async 先回任务号。",
+    "operationId": "v1_ask_v1_ask_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpenApiAskBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Ask V1 Ask Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Ask"
+   }
+  },
+  "/v1/biz/state": {
+   "get": {
+    "description": "业务全景（只读）：一个客户 / 订单 / 项目在各系统里的当前状态与依据（按「底线 > 企业规矩」算出）。\n线索只收编号 / 名称（手机号 / 邮箱线索要按全景模块的指纹函数先做 HMAC——等那边定了再开·不收明文）。",
+    "operationId": "v1_biz_state_v1_biz_state_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Kind",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "entity_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Entity Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "id",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 120,
+       "title": "Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "name",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 120,
+       "title": "Name",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Biz State V1 Biz State Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Biz State"
+   }
+  },
+  "/v1/content/check": {
+   "post": {
+    "description": "发布前内容检查（内容中心同一个检查）：受管制品价格 / 内部用语 / 绝对化用语 / 密钥与系统内部名称。只查不改。",
+    "operationId": "v1_content_check_v1_content_check_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpenApiContentCheckBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Content Check V1 Content Check Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Content Check"
+   }
+  },
+  "/v1/doc/extract": {
+   "post": {
+    "description": "单据识别：照片 / 扫描件 / PDF → 字段（存成待确认单据）。5MB 以内可同步回结果；更大的、或 mode=async → 任务号。",
+    "operationId": "v1_doc_extract_v1_doc_extract_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_v1_doc_extract_v1_doc_extract_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Doc Extract V1 Doc Extract Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Doc Extract"
+   }
+  },
+  "/v1/doc/types": {
+   "get": {
+    "operationId": "v1_doc_types_v1_doc_types_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Doc Types V1 Doc Types Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Doc Types"
+   }
+  },
+  "/v1/hooks": {
+   "get": {
+    "description": "这把钥匙的订阅列表（查列表不占每天次数）。",
+    "operationId": "v1_hook_list_v1_hooks_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Hook List V1 Hooks Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Hook List"
+   },
+   "post": {
+    "description": "订阅一个事件（REST Hook）：事件发生时按签名回调发到 url（与异步任务回调同一套签名与重试）。",
+    "operationId": "v1_hook_subscribe_v1_hooks_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpenApiHookBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Hook Subscribe V1 Hooks Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Hook Subscribe"
+   }
+  },
+  "/v1/hooks/sample": {
+   "get": {
+    "description": "某个事件的回调长什么样（自动化平台配置触发器时取样例用·固定示例数据·不读任何业务数据）。",
+    "operationId": "v1_hook_sample_v1_hooks_sample_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "event",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 40,
+       "title": "Event",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Hook Sample V1 Hooks Sample Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Hook Sample"
+   }
+  },
+  "/v1/hooks/{hook_id}": {
+   "delete": {
+    "description": "取消订阅（只认这把钥匙自己的订阅）。",
+    "operationId": "v1_hook_unsubscribe_v1_hooks__hook_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "hook_id",
+      "required": true,
+      "schema": {
+       "title": "Hook Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Hook Unsubscribe V1 Hooks  Hook Id  Delete"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Hook Unsubscribe"
+   }
+  },
+  "/v1/jobs/{job_id}": {
+   "get": {
+    "description": "查异步任务：queued / running / done（带 result）/ failed（带 error）。只认建它的那把钥匙；查状态不占每天次数。",
+    "operationId": "v1_job_get_v1_jobs__job_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job_id",
+      "required": true,
+      "schema": {
+       "title": "Job Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Job Get V1 Jobs  Job Id  Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Job Get"
+   }
+  },
+  "/v1/kb/search": {
+   "post": {
+    "description": "在公司知识库里找资料（与同事检索同一个函数·标了机密的资料不会出现·最多 5 条）。",
+    "operationId": "v1_kb_search_v1_kb_search_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpenApiKbSearchBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Kb Search V1 Kb Search Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Kb Search"
+   }
+  },
+  "/v1/me": {
+   "get": {
+    "description": "这把钥匙是谁、能用什么、上限多少（接入调试用·不占每天次数）。",
+    "operationId": "v1_me_v1_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Me V1 Me Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Me"
+   }
+  },
+  "/v1/price/lookup": {
+   "post": {
+    "description": "查价（Aria 查价同一个工具）：受管制品类一律不出价；底价只给老板 / 经理的账号。",
+    "operationId": "v1_price_lookup_v1_price_lookup_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpenApiPriceBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Price Lookup V1 Price Lookup Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Price Lookup"
+   }
+  },
+  "/v1/transcribe": {
+   "post": {
+    "description": "音视频转写（异步·先回任务号）：本机转写（资料不出这台机器）。单个文件最大 90MB。",
+    "operationId": "v1_transcribe_v1_transcribe_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_v1_transcribe_v1_transcribe_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Transcribe V1 Transcribe Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Transcribe"
+   }
+  },
+  "/v1/translate": {
+   "post": {
+    "description": "翻译：texts = 短文本批量（中文 → 英文 / 马来语·界面翻译同一个函数）；text = 一段长文本（中文与目标语言互译·对话中枢「互译」同一条链路·可 async）。",
+    "operationId": "v1_translate_v1_translate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpenApiTranslateBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response V1 Translate V1 Translate Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "default": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenApiError"
+        }
+       }
+      },
+      "description": "Error / 错误"
+     }
+    },
+    "security": [
+     {
+      "LuciaKey": []
+     }
+    ],
+    "summary": "V1 Translate"
+   }
+  }
+ },
+ "servers": [
+  {
+   "url": "https://YOUR-LUCIA-HOST"
+  }
+ ]
+}

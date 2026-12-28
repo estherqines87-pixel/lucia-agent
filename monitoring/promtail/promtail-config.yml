@@ -1,0 +1,34 @@
+# Promtail：经 Docker API 发现并采集容器 stdout 日志 → 推给 Loki。只采本项目容器(poc_pharma_*)；按容器名打 label，
+# Grafana 里按服务筛。
+#
+# 修「at least one label pair is required per stream」（一天 1307 次）：原来用 relabel 的 keep 规则挑容器——promtail 3.1
+# 的 docker 采集是「先把所有容器都接成目标，每行日志再过一遍 relabel」，keep 不命中时它不丢这一行，而是把标签清空照发（
+# 源码 targets/docker/target.go handleOutput：`processed, _ := relabel.Process(...)` 忽略了「该丢弃」的返回值）。于是
+# qk_web(nginx) 和发版/压测时临时起的容器，每一行都变成「零标签」推给 Loki → 整批 400、promtail 报错、Loki 也报错（它自
+# 己的报错日志又被采回来）。改为在 Docker 发现这一步就只列出本项目容器（Docker API 过滤），不再靠 relabel 挑——不在名单
+# 里的容器根本不会成为采集目标。名字过滤是 Docker 的正则匹配（同 `docker ps --filter name=^poc_pharma_`），与原 keep 规
+# 则口径一致。
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: pharma-containers
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 15s
+        filters:
+          - name: name
+            values: ['^poc_pharma_']
+    relabel_configs:
+      # 容器名 /poc_pharma_xxx → label container=poc_pharma_xxx这里不许再加 action: keep / drop：promtail 3.x docker 采集不认
+      # 「丢弃」，会把整行标签清空→ Loki 拒收（见文件头）。要挑容器只改上面的 filters。
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: container

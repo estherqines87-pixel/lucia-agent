@@ -1,0 +1,11 @@
+{
+  "url": "/v1/price/lookup",
+  "method": "POST",
+  "body": {
+    "product_id": "{{parameters.product_id}}",
+    "customer_id": "{{parameters.customer_id}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

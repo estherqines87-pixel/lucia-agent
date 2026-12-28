@@ -1,0 +1,8 @@
+# 识别镜像·硬件类工程文件读取（电路板 / 机械 / 固件）：只有 Altium 电路设计文件（.PcbDoc / .SchDoc·OLE 复合文档）要
+# olefile（BSD-2-Clause·纯 Python）打开容器、取出数据流——记录本身是「长度 + |键=值|」纯文本，自己拆，不执行任何东西；只
+# 在 kbvision 的一次性子进程里 import（poc_pharma/shared/pcb_altium.py·主服务不 import·锁 test_eng_hw_pcb）。其余格式（
+# Gerber / Excellon / KiCad / Eagle / IPC-2581 / ODB++ / STEP / IGES / 固件）全是自写的标准库解析器，网格（STL / OBJ /
+# 3MF）用 requirements.txt 里已有的 numpy——都不另装包。开发机 / CI 跑测试也要它（测试现场造 OLE 文件后用它读回）：同版
+# 本另列在 requirements-dev.txt 与 poc_pharma/requirements.txt。改了 → python scripts/pin_requirements.py lock --only
+# deps/eng.txt。
+olefile==0.47

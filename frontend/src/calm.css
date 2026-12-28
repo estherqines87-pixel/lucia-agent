@@ -1,0 +1,69 @@
+/* 减法标准（样稿 lucia-calm）：只放内联样式做不到的状态（hover/下划线/动效上限）。全部挂在 .qk-calm（light 主题外壳）下；
+   dark 分支不挂这个类=零影响。 */
+
+/* 侧栏菜单 hover */
+.qk-calm .qk-nav:hover:not(.on) { background: #f1eff6; }
+.qk-calm .qk-misc:hover { color: #55535f !important; }
+
+/* 顶部快捷工具：灰字 → hover 紫 */
+.qk-calm .qk-tool:hover { color: #6d28d9 !important; }
+
+/* 按钮：主=实心紫 hover 略深；角上链接 hover 下划线；灰色文字按钮 hover 变深 */
+.qk-calm .qk-pri:hover { background: #5b21b6 !important; }
+.qk-calm .qk-link:hover .fx-btn-lbl, .qk-calm a.qk-link:hover, .qk-calm span.qk-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.qk-calm .qk-tbtn:hover { color: #18171d !important; }
+
+/* 动效只说明状态：入场统一压到 .25s；错峰按兄弟序号，最多 .2s（覆盖各处内联 animation-delay） */
+.qk-calm [style*="qkUp"], .qk-calm [style*="qkDown"], .qk-calm [style*="qkLeft"] {
+  animation-duration: .25s !important; animation-timing-function: ease !important; animation-delay: 0s !important;
+}
+.qk-calm [style*="qkUp"]:nth-child(2) { animation-delay: .025s !important; }
+.qk-calm [style*="qkUp"]:nth-child(3) { animation-delay: .05s !important; }
+.qk-calm [style*="qkUp"]:nth-child(4) { animation-delay: .075s !important; }
+.qk-calm [style*="qkUp"]:nth-child(5) { animation-delay: .1s !important; }
+.qk-calm [style*="qkUp"]:nth-child(6) { animation-delay: .125s !important; }
+.qk-calm [style*="qkUp"]:nth-child(7) { animation-delay: .15s !important; }
+.qk-calm [style*="qkUp"]:nth-child(n+8) { animation-delay: .2s !important; }
+/* 柱图升起保留（图表描出属「说明数据」），但收短 */
+.qk-calm [style*="qkGrow"] { animation-duration: .45s !important; }
+
+/* 老面板（LiquidModules）内的入场：detailIn 大位移缩放 → 纯淡入 */
+.qk-calm [style*="detailIn"] { animation-name: fxFadeIn !important; animation-duration: .2s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qk-calm [style*="qkUp"], .qk-calm [style*="qkDown"], .qk-calm [style*="qkLeft"], .qk-calm [style*="qkGrow"] { animation: none !important; }
+}
+
+/* 状态灯：在线=绿、离线=红（语义色只给状态）；呼吸保留但不发光晕 */
+.qk-calm [style*="qkGlowP"] { background: #16a34a !important; animation: qkCalmBreath 2.6s ease-in-out infinite !important; box-shadow: none !important; }
+.qk-calm [style*="qkGlowR"] { background: #dc2626 !important; animation: none !important; box-shadow: none !important; opacity: .8; }
+@keyframes qkCalmBreath { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* 字号阶梯整体上调（减法改版把字压小了·蚂蚁字根治=整体 +1）。内联 fontSize 无法用普通选择器覆盖 → 按序列化后的 style 属
+   性精确匹配，只在浅色外壳生效；15px 以上标题不动。 */
+.qk-calm [style*="font-size: 10px"], .qk-calm [style*="font-size: 10.5px"] { font-size: 12px !important; }
+.qk-calm [style*="font-size: 11px"] { font-size: 12.5px !important; }
+.qk-calm [style*="font-size: 11.5px"] { font-size: 13px !important; }
+.qk-calm [style*="font-size: 12px"] { font-size: 13.5px !important; }
+.qk-calm [style*="font-size: 12.5px"] { font-size: 14px !important; }
+.qk-calm [style*="font-size: 13px"] { font-size: 14.5px !important; }
+.qk-calm [style*="font-size: 13.5px"] { font-size: 15px !important; }
+.qk-calm [style*="font-size: 13.8px"], .qk-calm [style*="font-size: 14px"] { font-size: 15.5px !important; }
+.qk-calm [style*="font-size: 14.5px"] { font-size: 16px !important; }
+
+/* 浅色外壳：index.html 根上声明了 color-scheme: dark，原生勾选框/单选/下拉会被画成深色方块——浅色分支里改回浅色 */
+.qk-calm { color-scheme: light; }
+
+/* 通知中心（重做）：行 hover 浅灰底；删除钮 hover 才出现（触屏常显）；清空=灰字 hover 变深 */
+.qk-ntf-row:hover { background: #f7f6fa; }
+.qk-ntf-row:focus-visible { outline: 2px solid #6d28d9; outline-offset: -2px; }
+.qk-ntf-del { opacity: 0; transition: opacity .12s ease; }
+.qk-ntf-row:hover .qk-ntf-del, .qk-ntf-del:focus-visible { opacity: 1; }
+.qk-ntf-del:hover { background: #ebe9f1; color: #2a2733 !important; }
+@media (hover: none) { .qk-ntf-del { opacity: 1; } }
+.qk-ntf-txt:hover { color: #2a2733 !important; }
+@keyframes qkNtfIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* 应用外框不可滚动：hidden 只是不出滚动条，聚焦 / scrollIntoView 屏幕外的元素时浏览器仍会把外框滚走；clip 才是真的不可
+   滚动。两句都写 = 不认 clip 的旧内核回落 hidden（LiquidApp 外框另有 onScroll 复位兜底）。 */
+.qk-app-root { overflow: hidden; overflow: clip; }

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "product_version": "1.3.74",
+  "generated": "2026-11-22",
+  "inventory_sha256": "803e14f71f71c6d0beb76156fc1f0397caa7465bca778238fa4012e5afc2e4e7",
+  "docs": [
+    {
+      "key": "notices",
+      "lang": "zh",
+      "file": "notices.zh.md",
+      "sha256": "27a94d2c95027e01e126d273632a8c5149c0e21075e3d4a218ee38b4240ac27f"
+    },
+    {
+      "key": "notices",
+      "lang": "en",
+      "file": "notices.en.md",
+      "sha256": "43a6ff9f2a6d04341dd8bf1098d2d592822fed1bdd7fac523380094caa384078"
+    },
+    {
+      "key": "offer",
+      "lang": "zh",
+      "file": "offer.zh.md",
+      "sha256": "c066bd7051ff1f985e902b1e646f2e5d33158bfa1394773196ddc9797dbf409e"
+    },
+    {
+      "key": "offer",
+      "lang": "en",
+      "file": "offer.en.md",
+      "sha256": "001eb8bc396421a981242323e51c84a5284fbd32e8b06f3a5348cfe873e577a9"
+    },
+    {
+      "key": "trademarks",
+      "lang": "zh",
+      "file": "trademarks.zh.md",
+      "sha256": "bf47019d23e5e3b3860821a9fd1c70b7683749c303d1047f9544394a4312a60f"
+    },
+    {
+      "key": "trademarks",
+      "lang": "en",
+      "file": "trademarks.en.md",
+      "sha256": "9f492658c9e1faa64341e7c841cf61aeb04bbbf10098ea9867828bbe2ed6bf35"
+    }
+  ]
+}

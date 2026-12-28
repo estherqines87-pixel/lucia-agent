@@ -1,0 +1,17 @@
+# 渲染镜像的构建上下文只放这几样（白名单）：业务代码、密钥、.env、文档一律进不了这个镜像的任何一层。
+*
+!deploy/render/Dockerfile
+!deploy/render/sources.lock
+!deploy/render/build_ffmpeg.sh
+!deploy/render/SOURCE.md
+!deploy/render/configure.common
+!deploy/render/configure.gpl
+!deploy/render/configure.lgpl
+!deploy/render/configure.amd64
+!deploy/render/configure.arm64
+!deploy/render/build-deps.common
+!deploy/render/build-deps.gpl
+!deploy/render/build-deps.lgpl
+!deploy/render/build-deps.amd64
+!deploy/render/build-deps.arm64
+!poc_pharma/shared/render_agent.py

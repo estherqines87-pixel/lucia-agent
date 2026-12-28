@@ -1,0 +1,2 @@
+# x86_64 专有：Intel Quick Sync（oneVPL·MIT）——Debian 只给 amd64 出这个库。
+--enable-libvpl

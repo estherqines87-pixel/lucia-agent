@@ -1,0 +1,35 @@
+# Prometheus 抓取配置（第五章 监控大盘）。
+# 同在 poc_pharma_network 上，按容器名+内部端口 8000 抓各服务 /metrics。
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['poc_pharma_alertmanager:9093']
+
+scrape_configs:
+  - job_name: pharma-agents
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - poc_pharma_orchestrator:8000
+          - poc_pharma_sales:8000
+          - poc_pharma_client:8000
+          - poc_pharma_cockpit:8000
+          - poc_pharma_main:8000
+        labels:
+          project: pharma
+    # 注：concierge(对外面)刻意不挂可观测中间件、不暴露 /metrics（最小攻击面）；
+    # 其存活由 watchdog 巡检 8106 兜（不进 Prometheus，避免常驻 down 噪声）。
+
+  # 宿主资源（磁盘/内存）——盘满=PG/Redis 写入全停，必须先于满预警
+  - job_name: node
+    static_configs:
+      - targets: ['poc_pharma_node_exporter:9100']
+        labels:
+          project: pharma

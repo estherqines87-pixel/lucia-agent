@@ -1,0 +1,9 @@
+# 识别镜像·中文语音模型（FireRedASR2-AED）另需的小包（PyPI·Apache-2.0）。Kaldi 矩阵（cmvn.ark）由自写的
+# poc_pharma/shared/kaldi_mat.py 读，不装任何第三方读取包（开源许可清点）。safetensors：FireRed 权重由 pickle 改为不可
+# 执行的 safetensors 后，kbvision 用它读纯张量（零依赖·abi3 轮子）。改了 → python scripts/pin_requirements.py lock。
+kaldi-native-fbank==1.22.3
+sentencepiece==0.2.2
+safetensors==0.8.0
+# 本机语音合成（AI 用语音回答）：sherpa-onnx 运行库（Apache-2.0·自带推理库·只在识别镜像里加载）。
+sherpa-onnx==2.0.1
+sherpa-onnx-core==2.0.1

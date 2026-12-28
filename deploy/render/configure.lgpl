@@ -1,0 +1,3 @@
+# lgpl 档：不带任何 GPL 组件（LGPL v2.1+）。H.264/HEVC 只剩硬件编码（NVENC / VA-API / Quick Sync）；
+# CPU 上没有 H.264/HEVC 编码器——是否切到这一档等法务结论（调研报告第七节 I-1~I-6）。
+# 本档故意没有任何参数：common 已是 LGPL 兼容的全集。

@@ -1,0 +1,24 @@
+[
+  {
+    "name": "text",
+    "type": "text",
+    "label": "Text",
+    "required": true
+  },
+  {
+    "name": "to",
+    "type": "select",
+    "label": "Language",
+    "required": true,
+    "options": [
+      {
+        "label": "English",
+        "value": "en"
+      },
+      {
+        "label": "Malay",
+        "value": "ms"
+      }
+    ]
+  }
+]

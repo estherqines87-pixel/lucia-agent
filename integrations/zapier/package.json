@@ -1,0 +1,17 @@
+{
+  "name": "lucia-zapier",
+  "version": "1.0.0",
+  "description": "Lucia connector for Zapier: call your own Lucia instance through its Open API (/v1).",
+  "main": "index.js",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "zapier-platform-core": "15.19.0"
+  }
+}

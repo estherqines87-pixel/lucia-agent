@@ -1,0 +1,36 @@
+# 业务流程模板：新客户开发（借鉴④·SOP 引擎首发模板）设计：完成判定绝不听 AI 自述，钩本地库真实副作用（check 指到引擎的
+# 判定器）；没有本地凭据可查的步骤 = manual（Nova 带说明人工推进·留痕）。合规红线正交：模板与引擎不含任何价格逻辑；报价
+# /协议仍走既有能力（受管制品类 0 价不变）。
+key: new_customer
+name: 新客户开发
+steps:
+  - key: profile
+    name: 线索与画像
+    role: sales
+    check: customer_profile        # 客户画像表真有这行才算完成
+    sla_days: 3
+    hint: 录入客户线索并建立画像（让 Iris 记录客户画像）
+  - key: visit
+    name: 拜访对接
+    role: sales
+    check: manual                  # 拜访台账在飞书侧·本地无凭据 → 人工确认推进
+    sla_days: 7
+    hint: 安排拜访并同步拜访结果（完成后告诉 Nova 推进流程）
+  - key: proposal
+    name: 报价方案
+    role: sales
+    check: manual                  # 报价单为生成文档·本地无落库凭据 → 人工确认推进
+    sla_days: 5
+    hint: 出报价单/组合方案发给客户（完成后告诉 Nova 推进流程）
+  - key: agreement
+    name: 签约协议
+    role: sales
+    check: customer_agreement      # 协议台账真有该客户协议才算完成
+    sla_days: 10
+    hint: 签订协议并录入协议台账
+  - key: first_order
+    name: 首单落地
+    role: ops
+    check: first_order             # 订单表真有该客户订单才算完成
+    sla_days: 14
+    hint: 跟进首单下达与交付

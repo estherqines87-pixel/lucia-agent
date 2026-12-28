@@ -1,0 +1,28 @@
+# 依赖更新策略（加 → 收敛）。
+#
+# 上线前冻结依赖：open-pull-requests-limit: 0 关掉**常规版本升级** PR（不为追新引入不
+# 稳定），但 dependabot **安全更新**(security advisories)不受此限、仍会自动开 PR——
+# 配合 CI 的 pip-audit/gitleaks，安全补丁照样盯，只是不再刷一堆「小版本升级」噪声。
+# 上线稳定后想恢复常规升级，把 limit 调回 >0 + interval 设 monthly 即可。
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/poc_pharma"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0   # 冻结常规升级；安全更新不受限仍自动开 PR
+    labels: ["dependencies"]
+
+  - package-ecosystem: npm
+    directory: "/frontend"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    labels: ["dependencies"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    labels: ["dependencies"]

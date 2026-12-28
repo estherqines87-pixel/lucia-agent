@@ -1,0 +1,11 @@
+{
+  "url": "/v1/translate",
+  "method": "POST",
+  "body": {
+    "text": "{{parameters.text}}",
+    "to": "{{parameters.to}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "name": "applicable_price",
+    "type": "number",
+    "label": "Applicable price"
+  },
+  {
+    "name": "applicable_tier",
+    "type": "text",
+    "label": "Tier",
+    "required": false
+  },
+  {
+    "name": "compliance_note",
+    "type": "text",
+    "label": "Note",
+    "required": false
+  }
+]

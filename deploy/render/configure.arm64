@@ -1,0 +1,1 @@
+# arm64（DGX Spark / Apple Silicon 上的 Linux 容器）：没有 Quick Sync；NVENC/NVDEC 与 x86 同一套参数（在 common 里）。

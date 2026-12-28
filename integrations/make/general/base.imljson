@@ -1,0 +1,18 @@
+{
+  "baseUrl": "{{connection.base_url}}",
+  "headers": {
+    "Authorization": "Bearer {{connection.api_key}}",
+    "Accept": "application/json"
+  },
+  "response": {
+    "error": {
+      "type": "{{if(statusCode = 429, 'RateLimitError', if(statusCode = 401, 'InvalidAccessTokenError', 'RuntimeError'))}}",
+      "message": "[{{statusCode}}] {{body.error.message}}"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

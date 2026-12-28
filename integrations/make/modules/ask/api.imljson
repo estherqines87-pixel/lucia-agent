@@ -1,0 +1,12 @@
+{
+  "url": "/v1/ask",
+  "method": "POST",
+  "body": {
+    "message": "{{parameters.message}}",
+    "conversation": "{{parameters.conversation}}",
+    "agent": "{{parameters.agent}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "name": "reply",
+    "type": "text",
+    "label": "Reply",
+    "required": false
+  },
+  {
+    "name": "conversation",
+    "type": "text",
+    "label": "Conversation ID",
+    "required": false
+  },
+  {
+    "name": "attachments",
+    "type": "array",
+    "label": "Attachments"
+  }
+]

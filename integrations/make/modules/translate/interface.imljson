@@ -1,0 +1,14 @@
+[
+  {
+    "name": "translation",
+    "type": "text",
+    "label": "Translation",
+    "required": false
+  },
+  {
+    "name": "to",
+    "type": "text",
+    "label": "Language",
+    "required": false
+  }
+]

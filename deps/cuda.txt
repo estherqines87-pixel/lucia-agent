@@ -1,0 +1,5 @@
+# 只在 BAKE_FIRERED=0（识别镜像不装 torch）时单装的显卡计算库：whisper 显卡档与 llama.cpp 显卡版要用。
+# 与 deps/torch.txt 里同名包同版（CUDA 12.8）。只有 x86_64。改了 → python scripts/pin_requirements.py lock。
+nvidia-cublas-cu12==12.8.4.1 ; platform_machine == "x86_64"
+nvidia-cudnn-cu12==9.10.2.21 ; platform_machine == "x86_64"
+nvidia-cuda-runtime-cu12==12.8.90 ; platform_machine == "x86_64"

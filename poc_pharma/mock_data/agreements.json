@@ -1,0 +1,1122 @@
+[
+  {
+    "customer_id": "C00082",
+    "product_id": "P00082",
+    "agreed_price": 83.56,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00082",
+    "product_id": "P00056",
+    "agreed_price": 60.17,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00082",
+    "product_id": "P00196",
+    "agreed_price": 150.5,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00082",
+    "product_id": "P00020",
+    "agreed_price": 209.02,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00082",
+    "product_id": "P00241",
+    "agreed_price": 272.48,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00082",
+    "product_id": "P00114",
+    "agreed_price": 32.3,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00082",
+    "product_id": "P00103",
+    "agreed_price": 41.07,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00082",
+    "product_id": "P00236",
+    "agreed_price": 131.48,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00082",
+    "product_id": "P00180",
+    "agreed_price": 155.7,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00020",
+    "agreed_price": 43.12,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00056",
+    "agreed_price": 53.0,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00306",
+    "agreed_price": 157.11,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00223",
+    "agreed_price": 476.12,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00177",
+    "agreed_price": 549.08,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00161",
+    "agreed_price": 17.66,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00224",
+    "agreed_price": 566.72,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00311",
+    "agreed_price": 221.4,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00157",
+    "product_id": "P00262",
+    "agreed_price": 138.89,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00159",
+    "agreed_price": 24.4,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00210",
+    "agreed_price": 54.85,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00168",
+    "agreed_price": 276.8,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00207",
+    "agreed_price": 385.89,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00152",
+    "agreed_price": 31.73,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00284",
+    "agreed_price": 177.61,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00066",
+    "agreed_price": 174.5,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00099",
+    "agreed_price": 10.89,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00216",
+    "agreed_price": 368.4,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00195",
+    "agreed_price": 486.33,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00090",
+    "agreed_price": 151.14,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00316",
+    "agreed_price": 75.6,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00179",
+    "product_id": "P00292",
+    "agreed_price": 95.06,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00166",
+    "product_id": "P00234",
+    "agreed_price": 440.73,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00166",
+    "product_id": "P00213",
+    "agreed_price": 362.78,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00166",
+    "product_id": "P00323",
+    "agreed_price": 266.92,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00166",
+    "product_id": "P00295",
+    "agreed_price": 50.54,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00166",
+    "product_id": "P00100",
+    "agreed_price": 17.51,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00166",
+    "product_id": "P00197",
+    "agreed_price": 299.37,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00085",
+    "product_id": "P00063",
+    "agreed_price": 225.81,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00085",
+    "product_id": "P00234",
+    "agreed_price": 576.48,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00085",
+    "product_id": "P00069",
+    "agreed_price": 127.3,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00085",
+    "product_id": "P00238",
+    "agreed_price": 529.91,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00085",
+    "product_id": "P00272",
+    "agreed_price": 254.45,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00085",
+    "product_id": "P00287",
+    "agreed_price": 96.61,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00085",
+    "product_id": "P00305",
+    "agreed_price": 229.17,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00085",
+    "product_id": "P00163",
+    "agreed_price": 38.52,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00226",
+    "agreed_price": 138.76,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00040",
+    "agreed_price": 165.74,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00147",
+    "agreed_price": 9.48,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00121",
+    "agreed_price": 38.75,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00140",
+    "agreed_price": 18.23,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00172",
+    "agreed_price": 520.09,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00164",
+    "agreed_price": 50.97,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00277",
+    "agreed_price": 258.15,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00043",
+    "product_id": "P00042",
+    "agreed_price": 17.74,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00215",
+    "agreed_price": 231.83,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00276",
+    "agreed_price": 139.97,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00280",
+    "agreed_price": 158.46,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00309",
+    "agreed_price": 202.74,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00113",
+    "agreed_price": 30.26,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00250",
+    "agreed_price": 47.16,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00140",
+    "agreed_price": 13.95,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00224",
+    "agreed_price": 80.39,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00249",
+    "agreed_price": 203.43,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00015",
+    "agreed_price": 172.48,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00172",
+    "product_id": "P00200",
+    "agreed_price": 456.29,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00042",
+    "agreed_price": 184.27,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00241",
+    "agreed_price": 184.81,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00010",
+    "agreed_price": 46.17,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00277",
+    "agreed_price": 233.5,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00027",
+    "agreed_price": 63.89,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00180",
+    "agreed_price": 424.8,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00115",
+    "agreed_price": 44.63,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00036",
+    "agreed_price": 42.45,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00122",
+    "product_id": "P00021",
+    "agreed_price": 206.28,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00100",
+    "product_id": "P00160",
+    "agreed_price": 10.59,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00100",
+    "product_id": "P00295",
+    "agreed_price": 206.41,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00100",
+    "product_id": "P00193",
+    "agreed_price": 468.22,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00100",
+    "product_id": "P00204",
+    "agreed_price": 342.01,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00100",
+    "product_id": "P00102",
+    "agreed_price": 69.0,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00273",
+    "agreed_price": 153.0,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00220",
+    "agreed_price": 504.89,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00190",
+    "agreed_price": 127.93,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00036",
+    "agreed_price": 127.98,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00260",
+    "agreed_price": 594.46,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00175",
+    "agreed_price": 446.31,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00007",
+    "agreed_price": 191.06,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00216",
+    "agreed_price": 211.97,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00251",
+    "agreed_price": 817.8,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00014",
+    "product_id": "P00055",
+    "agreed_price": 114.4,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00313",
+    "agreed_price": 234.49,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00195",
+    "agreed_price": 65.06,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00173",
+    "agreed_price": 102.52,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00015",
+    "agreed_price": 122.64,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00254",
+    "agreed_price": 640.74,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00167",
+    "agreed_price": 316.63,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00094",
+    "agreed_price": 34.89,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00250",
+    "agreed_price": 613.27,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00109",
+    "agreed_price": 41.47,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00182",
+    "agreed_price": 321.8,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00133",
+    "agreed_price": 50.62,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00175",
+    "agreed_price": 399.48,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00144",
+    "agreed_price": 20.11,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00058",
+    "product_id": "P00306",
+    "agreed_price": 74.64,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00095",
+    "agreed_price": 89.56,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00099",
+    "agreed_price": 46.97,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00111",
+    "agreed_price": 7.94,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00248",
+    "agreed_price": 295.37,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00142",
+    "agreed_price": 46.61,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00302",
+    "agreed_price": 46.53,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00269",
+    "agreed_price": 271.23,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00306",
+    "agreed_price": 133.94,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00145",
+    "agreed_price": 22.28,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00052",
+    "agreed_price": 38.27,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00100",
+    "agreed_price": 36.43,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00152",
+    "agreed_price": 45.86,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00190",
+    "product_id": "P00117",
+    "agreed_price": 59.15,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00114",
+    "product_id": "P00128",
+    "agreed_price": 52.56,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00114",
+    "product_id": "P00061",
+    "agreed_price": 124.81,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00114",
+    "product_id": "P00286",
+    "agreed_price": 166.45,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00114",
+    "product_id": "P00214",
+    "agreed_price": 542.98,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00114",
+    "product_id": "P00311",
+    "agreed_price": 219.15,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00114",
+    "product_id": "P00306",
+    "agreed_price": 269.34,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00113",
+    "product_id": "P00321",
+    "agreed_price": 38.22,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00113",
+    "product_id": "P00109",
+    "agreed_price": 33.92,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00113",
+    "product_id": "P00136",
+    "agreed_price": 22.8,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00113",
+    "product_id": "P00042",
+    "agreed_price": 168.45,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00113",
+    "product_id": "P00081",
+    "agreed_price": 114.16,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00113",
+    "product_id": "P00123",
+    "agreed_price": 65.21,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00113",
+    "product_id": "P00089",
+    "agreed_price": 150.13,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00113",
+    "product_id": "P00283",
+    "agreed_price": 313.08,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00116",
+    "agreed_price": 33.72,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00077",
+    "agreed_price": 97.59,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00137",
+    "agreed_price": 38.71,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00073",
+    "agreed_price": 148.68,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00037",
+    "agreed_price": 172.1,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00031",
+    "agreed_price": 21.46,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00085",
+    "agreed_price": 164.78,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00158",
+    "agreed_price": 39.27,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00305",
+    "agreed_price": 273.31,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00292",
+    "agreed_price": 208.71,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00148",
+    "agreed_price": 16.51,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00225",
+    "agreed_price": 271.84,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00063",
+    "product_id": "P00064",
+    "agreed_price": 222.44,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00047",
+    "agreed_price": 152.72,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00241",
+    "agreed_price": 647.22,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00179",
+    "agreed_price": 97.5,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00210",
+    "agreed_price": 119.11,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00171",
+    "agreed_price": 515.52,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00165",
+    "agreed_price": 5.97,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00054",
+    "agreed_price": 106.31,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00083",
+    "agreed_price": 126.81,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00169",
+    "agreed_price": 306.23,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00211",
+    "agreed_price": 79.82,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00254",
+    "agreed_price": 133.58,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00177",
+    "product_id": "P00148",
+    "agreed_price": 60.01,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00030",
+    "product_id": "P00323",
+    "agreed_price": 194.84,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00030",
+    "product_id": "P00312",
+    "agreed_price": 49.82,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00030",
+    "product_id": "P00123",
+    "agreed_price": 61.79,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00030",
+    "product_id": "P00082",
+    "agreed_price": 43.15,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "customer_id": "C00030",
+    "product_id": "P00160",
+    "agreed_price": 37.51,
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31"
+  }
+]

@@ -1,0 +1,14 @@
+# 渲染容器自编 FFmpeg 的全部源码包：固定版本 + sha256（构建时逐个 sha256sum -c，对不上=构建失败）。
+# 列：名称  版本  sha256  落地文件名  下载地址
+# 查证 2026-10-21：
+#   ffmpeg 9.0.2「Lei」= ffmpeg.org/download.html 当前最新稳定版（2026-09-18 发布）；tar.xz 另用 FFmpeg 发布签名公钥
+#     FCF9 86EA 15E6 E293 A564 4F10 B432 2F04 D676 58D8 验过 .asc（Good signature）后取的 sha256。
+#   nv-codec-headers n13.0.19.1 = sdk/13.0 分支最新 tag（对应 Video Codec SDK 13.0.19·README：驱动 ≥570）。
+#     不用 13.1（要求驱动 ≥610；DGX Spark 现行驱动 580/595）。发布包与 git tag 内容逐文件一致（已比对）。
+#   OpenColorIO 2.6.0 = 官方 GitHub 最新稳定版（2026-10-01）：内置 studio 配置 v5 含 Apple Log/Log 2、ARRI LogC3/4、
+#     Canon Log2/3、D-Log、V-Log、RED Log3G10、S-Log3 → Log 还原不用分发任何 LUT 文件。Debian trixie 自带的只有 2.1.3（没有内置配置）。
+#   minizip-ng 4.2.2 = OpenColorIO 2.6.0 推荐版本（Debian trixie 没有这个包）；只静态链进 OpenColorIO。
+ffmpeg            9.0.2      8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e  ffmpeg-9.0.2.tar.xz                https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+nv-codec-headers  13.0.19.1  eab9d02d461035a4baded23d4f2e2834e5b17934820b79cea45baaf0c85383eb  nv-codec-headers-13.0.19.1.tar.gz  https://github.com/FFmpeg/nv-codec-headers/releases/download/n13.0.19.1/nv-codec-headers-13.0.19.1.tar.gz
+opencolorio       2.6.0      9271f4cb7751b465daf0e178323aef3f3fdf7595908ee4bb6442cceb73a24296  OpenColorIO-2.6.0.tar.gz           https://github.com/AcademySoftwareFoundation/OpenColorIO/releases/download/v2.6.0/OpenColorIO-2.6.0.tar.gz
+minizip-ng        4.2.2      71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac  minizip-ng-4.2.2.tar.gz            https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.2.2.tar.gz

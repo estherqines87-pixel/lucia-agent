@@ -1,0 +1,12 @@
+[
+  {
+    "name": "publishable",
+    "type": "boolean",
+    "label": "Publishable"
+  },
+  {
+    "name": "blocked",
+    "type": "array",
+    "label": "Blocked"
+  }
+]

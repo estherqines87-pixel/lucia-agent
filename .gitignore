@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.venv/
+venv/
+
+# 本机配置与钥匙：绝不提交
+.env
+.env.*
+!.env.example
+!frontend/.env.customer
+!frontend/.env.demo
+*.pem
+*.key
+
+# 前端
+node_modules/
+dist/
+dist-demo/
+frontend/release/
+
+# 数据与产物
+data/
+backups/
+updates/
+logs/
+*.log
+*.db
+*.sqlite
+poc_pharma/generated_outputs/
+poc_pharma/mock_data/demo_outputs/
+monitoring/alertmanager/alertmanager.yml
+
+# 模型权重
+*.gguf
+*.safetensors
+*.pth
+*.ckpt
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store

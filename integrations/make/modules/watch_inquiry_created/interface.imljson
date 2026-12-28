@@ -1,0 +1,20 @@
+[
+  {
+    "name": "event",
+    "type": "text",
+    "label": "Event",
+    "required": false
+  },
+  {
+    "name": "inquiry_id",
+    "type": "text",
+    "label": "New Inquiry ID",
+    "required": false
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status",
+    "required": false
+  }
+]

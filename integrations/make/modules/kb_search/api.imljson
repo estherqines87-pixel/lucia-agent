@@ -1,0 +1,11 @@
+{
+  "url": "/v1/kb/search",
+  "method": "POST",
+  "body": {
+    "query": "{{parameters.query}}"
+  },
+  "response": {
+    "iterate": "{{body.hits}}",
+    "output": "{{item}}"
+  }
+}

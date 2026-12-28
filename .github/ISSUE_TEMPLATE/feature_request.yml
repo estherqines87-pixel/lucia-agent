@@ -1,0 +1,18 @@
+name: 功能建议 · Feature request
+description: 想要什么新能力 / Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现在哪里不方便 / What is the problem today
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: 希望怎样 / What you would like
+    validations: {required: true}
+  - type: textarea
+    id: more
+    attributes:
+      label: 其它办法、参考 / Alternatives and references

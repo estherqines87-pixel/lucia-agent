@@ -1,0 +1,38 @@
+/* 内容中心「成片」卡的输出规格（RenderSpec.tsx）——沿用 contentcenter.css 的胶囊 / 小字 / 输入框，只补布局 */
+.qk-rs-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.qk-rs-chips .qk-cc-chip svg { width: 14px; height: 14px; }
+.qk-rs-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--qs-ink2); }
+.qk-rs-row select.qk-cc-in { max-width: 200px; }
+.qk-rs-hints { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 6px; }
+.qk-rs-plan { display: flex; flex-direction: column; gap: 4px; }
+.qk-rs-enc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 13.5px; line-height: 1.55; color: var(--qs-ink2);
+  padding: 7px 10px; border-radius: 10px; background: #f6f5f9; }
+.qk-calm .qk-rs-enc { background: var(--por-well); box-shadow: var(--por-well-shadow); }
+.qk-rs-enc b { font-weight: 600; color: var(--qs-ink); }
+/* 帧率：每一版下面跟这一版自己的提示（降帧 / 封顶 …）；自定义帧率输入与校验 */
+.qk-rs-encwrap { display: flex; flex-direction: column; gap: 3px; }
+.qk-rs-encnote { padding: 0 10px 2px; }
+.qk-rs .qk-cc-note.qk-rs-err { color: var(--qs-warn, #c2410c); }
+.qk-rs-nums input.qk-cc-in.qk-rs-fpsin { width: 110px; }
+.qk-rs-enc span { font-variant-numeric: tabular-nums; }
+.qk-rs-adv { appearance: none; border: none; background: none; font: inherit; font-size: 13px; font-weight: 500; color: var(--qs-acc);
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 4px 2px; cursor: pointer;
+  border-radius: 8px; text-align: left; }
+.qk-rs-adv .lb { white-space: nowrap; }
+.qk-rs-adv small { font-weight: 400; color: var(--qs-ink3); font-size: 12px; }
+.qk-rs-adv svg { width: 13px; height: 13px; transition: transform var(--qs-fast, .18s) var(--qs-ease, ease); }
+.qk-rs-adv.open svg { transform: rotate(90deg); }
+.qk-rs-adv:focus-visible { outline: 2px solid var(--qs-acc); outline-offset: 1px; }
+.qk-rs-advbody { border-top: 1px solid var(--qs-line); margin-top: 4px; padding-top: 4px; }
+.qk-rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 22px; }
+.qk-rs-item { display: flex; flex-direction: column; gap: 6px; padding: 10px 0 4px; min-width: 0; }
+.qk-rs-item select.qk-cc-in { max-width: none; }
+.qk-rs-nums { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.qk-rs-nums label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--qs-ink2); }
+.qk-rs-nums input.qk-cc-in { width: 84px; padding: 6px 8px; }
+.qk-rs-nums em { font-style: normal; color: var(--qs-ink3); font-size: 12px; }
+.qk-rs-lut { display: flex; flex-wrap: wrap; gap: 8px; }
+.qk-rs-enc-line { padding: 8px 0 2px; }
+.qk-rs-vars { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.qk-rs-varline { font-size: 12.5px; color: var(--qs-ink3); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .qk-rs-adv svg { transition: none; } }

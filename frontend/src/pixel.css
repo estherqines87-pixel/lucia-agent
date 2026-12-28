@@ -1,0 +1,173 @@
+/* 像素化承接营收点阵与像素星图（DotMatrix / OverviewHero）：实心的条、柱、刻度改成同一种像素格——4px 方块 + 2px 缝。只换
+   外形，不改数据；用遮罩（mask）把原来的实心填充切成方块，所以填充的动画/宽度/高度照旧。第二轮（同日）：
+   ① 一套色：空格统一 --px-off、点亮统一由浅到深的紫（以前三种灰、两种紫各写各的）；
+   ② 整格：填充宽度取整到格子（不再切出半格），条尾放不下一整格的那一截不画（不再露半个灰格）；
+   ③ 积分卡/占比方格/小进度环/加载转圈的组件在 PixelKit.tsx。氛围闪烁（同日）：亮格里一小部分各自慢慢暗下再亮回（3~7
+   秒一次、起点错开、只变明暗不变色、不发光、不快闪）；像素条/柱用两层稀疏「星点」叠在亮格上轮换位置；系统设了「减少动
+   态效果」= 不闪。
+   只挂浅色外壳 .qk-calm；系统设了「减少动态效果」时随各自原规则静止。 */
+
+.qk-calm { --px-off: #dfdde6; --px-on: #7c3aed; --px-deep: #6d28d9; --px-lite: #c4b5fd; }
+
+/* ── 格子遮罩（全站一处定义）：横条两行、竖柱自下而上；整格对齐 ── */
+.qk-calm :is(.qk-pxbar, .qk-px, .qk-rk-nm .trk, .qk-ticks, .qk-tier .bar) {
+  border-radius: 0 !important;
+  -webkit-mask-image: linear-gradient(90deg, #000 4px, transparent 4px), linear-gradient(0deg, #000 4px, transparent 4px);
+  -webkit-mask-size: 6px 6px; -webkit-mask-position: 0 100%; -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 4px, transparent 4px), linear-gradient(0deg, #000 4px, transparent 4px);
+  mask-size: 6px 6px; mask-position: 0 100%; mask-composite: intersect;
+}
+.qk-calm :is(.qk-pxbar, .qk-rk-nm .trk, .qk-ticks, .qk-tier .bar) { height: 10px !important; overflow: hidden; }
+.qk-calm :is(.qk-pxbar, .qk-rk-nm .trk, .qk-tier .bar) > * { border-radius: 0 !important; }
+@supports (width: round(up, 10%, 6px)) {
+  /* 条尾放不下一整格的那一截不画（原来会露出 1~3px 的半个灰格） */
+  .qk-calm :is(.qk-pxbar, .qk-px, .qk-rk-nm .trk, .qk-ticks, .qk-tier .bar) {
+    -webkit-mask-image: linear-gradient(90deg, #000 4px, transparent 4px), linear-gradient(0deg, #000 4px, transparent 4px), linear-gradient(#000 0 0);
+    -webkit-mask-size: 6px 6px, 6px 6px, calc(round(down, 100% + 2px, 6px) - 2px) 100%;
+    -webkit-mask-repeat: repeat, repeat, no-repeat; -webkit-mask-position: 0 100%, 0 100%, 0 0;
+    -webkit-mask-composite: source-in, source-in, source-over;
+    mask-image: linear-gradient(90deg, #000 4px, transparent 4px), linear-gradient(0deg, #000 4px, transparent 4px), linear-gradient(#000 0 0);
+    mask-size: 6px 6px, 6px 6px, calc(round(down, 100% + 2px, 6px) - 2px) 100%;
+    mask-repeat: repeat, repeat, no-repeat; mask-position: 0 100%, 0 100%, 0 0;
+    mask-composite: intersect, intersect, add;
+  }
+  /* 填充取整到格子：碰到的格子整格点亮（有值至少亮一格），不切半格 */
+  .qk-calm :is(.qk-rk-nm .trk, .qk-tier .bar) b { width: round(up, var(--p), 6px); }
+  .qk-calm .qk-ticks::before { width: round(up, calc(var(--p) * 100%), 6px); }
+  .qk-calm .qk-pxbar > [style*="--pw"] { width: round(up, var(--pw), 6px) !important; }
+}
+
+/* 竖柱别太宽：宽柱切成格子像一块网纹，限宽后才读得出「一根根像素柱」（月度营收趋势 6 根柱原来每根 16 格宽） */
+.qk-calm .qk-px { max-width: 46px; }
+.qk-calm :has(> .qk-px) { justify-content: space-around; }
+
+/* 各处颜色：底轨 = 空格色，填充 = 紫（由浅到深） */
+.qk-calm .qk-pxbar { background: var(--px-off) !important; }
+.qk-calm .qk-pxbar > * { background: linear-gradient(90deg, var(--px-lite), var(--px-deep)) !important; }
+.qk-calm .qk-pxbar.ok > * { background: #16a34a !important; }   /* 全部完成 = 绿（开箱引导） */
+.qk-calm .qk-rk-nm .trk { background: var(--px-off); }
+.qk-calm .qk-rk-nm .trk b { background: var(--px-lite); }
+.qk-calm .qk-rk-nm.top .trk b { background: linear-gradient(90deg, var(--px-lite), var(--px-deep)); }
+.qk-calm .qk-ticks { background: var(--px-off); }
+.qk-calm .qk-ticks::before { background: linear-gradient(90deg, var(--px-lite), var(--px-deep)); }
+.qk-calm .qk-tier .bar { background: var(--px-off); }   /* 主角卡改浅色：空格与全站像素条同一色（原深紫卡上是白 13%） */
+.qk-calm .qk-tier .bar b { background: var(--c); }
+
+/* ── 像素小图（PixelSpark / PxMeter / PxWaffle / PxRing 共用）：空格一色；点亮的格子进视野依次长出 ── */
+.qk-pxs { display: block; flex: 0 0 auto; overflow: visible; }
+.qk-pxs rect { transform-box: fill-box; transform-origin: 50% 100%; transition: opacity .2s ease; }
+.qk-pxs rect.off, .qk-calm .qk-pxr rect.off { fill: var(--px-off, #dfdde6); }
+.qk-pxs rect.wait { opacity: 0; }
+.qk-pxs .on { animation: qkPxIn .32s cubic-bezier(.34, 1.45, .64, 1) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.qk-pxs rect.dim { opacity: .22; animation: none !important; }
+@keyframes qkPxIn { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+/* 氛围闪烁（SVG 格子）：先按入场节奏长出来，再各自慢呼吸；量表最末一格像光标一样轻轻呼吸 */
+.qk-pxs .on.tw { animation: qkPxIn .32s cubic-bezier(.34, 1.45, .64, 1) both, qkPxTw var(--twd, 4.6s) ease-in-out infinite;
+  animation-delay: calc(var(--d, 0) * 1ms), calc(var(--d, 0) * 1ms + 700ms + var(--twl, 0) * 1ms); }
+.qk-pxs .on.edge { animation: qkPxIn .32s cubic-bezier(.34, 1.45, .64, 1) both, qkPxTw 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--d, 0) * 1ms), calc(var(--d, 0) * 1ms + 500ms); }
+.qk-gauge .seg.on.tw { animation: qkPxTw var(--twd, 4.6s) ease-in-out calc(1400ms + var(--twl, 0) * 1ms) infinite; }
+@keyframes qkPxTw { 0%, 100% { opacity: 1; } 50% { opacity: var(--twa, .36); } }
+.qk-calm .qk-pxw .qk-pxs { --twa: .58; }
+.qk-pxs-sm { --twa: .66; }   /* 指标格小图只有 4 行：暗得更浅、闪得更少，不让柱子看起来缺一块 */   /* 占比方格：暗得浅一点，别让一格看起来像换了分类色 */
+
+/* 氛围闪烁（遮罩切出来的像素条/柱）：两层稀疏星点叠在亮格上（白色半透明=该格变浅），
+   每层一轮亮四次、每次换一个位置（换位置时是全暗的，看不到跳），两层周期不同 → 哪格在闪没有规律；
+   起点按行（--i）/按柱序错开，几条并排的条不会同时闪同一列。 */
+.qk-calm :is(.qk-pxbar > *, .qk-px, .qk-rk-nm .trk b, .qk-tier .bar b) { position: relative; }
+.qk-calm :is(.qk-pxbar > *, .qk-px, .qk-rk-nm .trk b, .qk-tier .bar b)::before,
+.qk-calm :is(.qk-pxbar > *, .qk-px, .qk-rk-nm .trk b, .qk-tier .bar b)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background-repeat: repeat; }
+.qk-calm :is(.qk-pxbar > *, .qk-px, .qk-rk-nm .trk b, .qk-tier .bar b)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='12'%3E%3Cg fill='%23fff' fill-opacity='.62'%3E%3Crect x='12' y='0' width='6' height='6'/%3E%3Crect x='42' y='6' width='6' height='6'/%3E%3Crect x='72' y='0' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 90px 12px; animation: qkPxTwA 19s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -3.7s - 1.2s); }
+.qk-calm :is(.qk-pxbar > *, .qk-px, .qk-rk-nm .trk b, .qk-tier .bar b)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='138' height='12'%3E%3Cg fill='%23fff' fill-opacity='.55'%3E%3Crect x='24' y='6' width='6' height='6'/%3E%3Crect x='66' y='0' width='6' height='6'/%3E%3Crect x='108' y='6' width='6' height='6'/%3E%3Crect x='126' y='0' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 138px 12px; animation: qkPxTwB 27s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -5.9s - 8.5s); }
+.qk-calm .qk-px:nth-child(3n + 2)::before { animation-delay: -6.3s; }
+.qk-calm .qk-px:nth-child(3n)::before { animation-delay: -12.8s; }
+.qk-calm .qk-px:nth-child(2n)::after { animation-delay: -15.1s; }
+@keyframes qkPxTwA {
+  0% { opacity: 0; background-position: 0 100%; } 12% { opacity: 1; } 24%, 25% { opacity: 0; background-position: 0 100%; }
+  25.1% { background-position: 30px 100%; } 37% { opacity: 1; } 49%, 50% { opacity: 0; background-position: 30px 100%; }
+  50.1% { background-position: 54px 100%; } 62% { opacity: 1; } 74%, 75% { opacity: 0; background-position: 54px 100%; }
+  75.1% { background-position: 18px 100%; } 87% { opacity: 1; } 99%, 100% { opacity: 0; background-position: 18px 100%; } }
+@keyframes qkPxTwB {
+  0% { opacity: 0; background-position: 0 100%; } 12% { opacity: 1; } 24%, 25% { opacity: 0; background-position: 0 100%; }
+  25.1% { background-position: 48px 100%; } 37% { opacity: 1; } 49%, 50% { opacity: 0; background-position: 48px 100%; }
+  50.1% { background-position: 18px 100%; } 62% { opacity: 1; } 74%, 75% { opacity: 0; background-position: 18px 100%; }
+  75.1% { background-position: 84px 100%; } 87% { opacity: 1; } 99%, 100% { opacity: 0; background-position: 84px 100%; } }
+
+/* 积分量表：两行方块撑满宽度 */
+.qk-calm .qk-pxm { width: 100%; min-height: 10px; }
+
+/* 占比方格 + 图例（Claude 上下文用量那种格子图） */
+.qk-calm .qk-pxw { display: flex; align-items: center; gap: 26px; }
+.qk-calm .qk-pxw-lg { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.qk-calm .qk-pxw-it { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 13.5px; color: #2a2833; cursor: default; transition: opacity .2s ease; }
+.qk-calm .qk-pxw-it + .qk-pxw-it { border-top: 1px solid rgba(22, 20, 44, .06); }
+.qk-calm .qk-pxw-it.dim { opacity: .4; }
+.qk-calm .qk-pxw-it i { width: 8px; height: 8px; border-radius: 1px; flex: 0 0 auto; }
+.qk-calm .qk-pxw-it .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qk-calm .qk-pxw-it .nm em { font-style: normal; color: #8b8996; font-size: 12.5px; margin-left: 8px; }
+.qk-calm .qk-pxw-it .rt { color: #55535f; font-size: 13px; font-variant-numeric: tabular-nums; }
+.qk-calm .qk-pxw-it b { width: 44px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: #18171d; }
+.qk-calm .qk-pxw-ft { font-size: 12.5px; color: #8b8996; padding-top: 6px; line-height: 1.55; }
+@media (max-width: 560px) { .qk-calm .qk-pxw { flex-direction: column; align-items: stretch; } }
+
+/* 小进度环（12 个方块）：中间是「2/7」 */
+.qk-calm .qk-pxr { position: relative; flex: 0 0 auto; display: inline-grid; place-items: center; font-size: 9.5px; font-weight: 650; color: #55535f; font-variant-numeric: tabular-nums; }
+.qk-calm .qk-pxr svg { position: absolute; inset: 0; }
+
+/* 积分卡（侧栏 / 我的积分 / 成本与用量）：量表下一行「约可用 N 天」 */
+.qk-calm .qk-fuel { display: grid; gap: 6px; margin-top: 9px; }
+.qk-calm .qk-fuel .cap { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: #8b8996; font-variant-numeric: tabular-nums; }
+.qk-calm .qk-fuel .cap b { font-weight: 600; color: #55535f; }
+.qk-calm .qk-fuel.low .cap b { color: #b45309; }
+
+/* ── 加载转圈 → 3×3 像素绕圈（8 个外圈方块，一道亮光一格一格转；颜色跟随文字色） ── */
+.qk-pxspin, .qk-calm .qk-spin-px {
+  position: relative; display: inline-block; flex: 0 0 auto; vertical-align: -1px; box-sizing: border-box;
+  width: 11px !important; height: 11px !important; border: 0 !important; border-radius: 0 !important; background: none !important;
+  animation: none !important; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(90deg, #000 3px, transparent 3px), linear-gradient(180deg, #000 3px, transparent 3px);
+  -webkit-mask-size: 3px 3px, 4px 4px, 4px 4px; -webkit-mask-position: 4px 4px, 0 0, 0 0; -webkit-mask-repeat: no-repeat, repeat, repeat;
+  -webkit-mask-composite: xor, source-in, source-over;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(90deg, #000 3px, transparent 3px), linear-gradient(180deg, #000 3px, transparent 3px);
+  mask-size: 3px 3px, 4px 4px, 4px 4px; mask-position: 4px 4px, 0 0, 0 0; mask-repeat: no-repeat, repeat, repeat;
+  mask-composite: exclude, intersect, add;
+}
+.qk-pxspin.lg { width: 16px !important; height: 16px !important;
+  -webkit-mask-size: 4px 4px, 6px 6px, 6px 6px; -webkit-mask-position: 6px 6px, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(90deg, #000 4px, transparent 4px), linear-gradient(180deg, #000 4px, transparent 4px);
+  mask-size: 4px 4px, 6px 6px, 6px 6px; mask-position: 6px 6px, 0 0, 0 0;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(90deg, #000 4px, transparent 4px), linear-gradient(180deg, #000 4px, transparent 4px); }
+.qk-calm .qk-spin-px { color: var(--px-on); }
+.qk-pxspin::before, .qk-calm .qk-spin-px::before { content: ""; position: absolute; inset: -6px;
+  background: conic-gradient(from 0deg, transparent 0 22%, color-mix(in srgb, currentColor 30%, transparent) 40%, currentColor 100%);
+  animation: qkPxSpin .9s steps(8) infinite; }
+@keyframes qkPxSpin { to { transform: rotate(360deg); } }
+
+/* 顶部请求进度线：细发光线 → 一行 4px 紫方块（去掉光晕与亮斑） */
+.qk-calm .fx-progress { height: 4px; box-shadow: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 4px, transparent 4px); -webkit-mask-size: 6px 4px;
+  mask-image: linear-gradient(90deg, #000 4px, transparent 4px); mask-size: 6px 4px; }
+.qk-calm .fx-progress::after { display: none; }
+
+/* 「正在想」三个跳点：圆点 → 方块像素（与对话中枢思考胶囊的 3×3 像素同一种语言） */
+.qk-calm .fx-think i { border-radius: 1px; width: 5px; height: 5px; }
+
+/* 主角卡里的小圆点（分布条图例 / 「实时」呼吸点）→ 同一种小方块 */
+.qk-calm .qk-tier .lb i { border-radius: 1px; width: 6px; height: 6px; }
+.qk-calm .qk-hero-tag .mk i { border-radius: 1px; }
+
+/* 仪表（Gauge）像素段：已完成=紫方块（由浅到深），其余=空格色 */
+.qk-gauge .seg { fill: var(--px-off, #dfdde6); }
+.qk-gauge .seg.on { fill: var(--sc, #7c3aed); }
+
+@media (prefers-reduced-motion: reduce) {
+  .qk-pxs .on, .qk-pxs .on.tw, .qk-pxs .on.edge, .qk-gauge .seg.on.tw { animation: none; }
+  .qk-calm :is(.qk-pxbar > *, .qk-px, .qk-rk-nm .trk b, .qk-tier .bar b)::before,
+  .qk-calm :is(.qk-pxbar > *, .qk-px, .qk-rk-nm .trk b, .qk-tier .bar b)::after { animation: none; display: none; }
+  .qk-pxspin::before, .qk-calm .qk-spin-px::before { animation-duration: 2.4s; }
+}

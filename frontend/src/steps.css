@@ -1,0 +1,49 @@
+/* 对话中枢「一步步显示进度」（StepTrail.tsx）。浅色瓷面口径：灰字细字重、完成打勾（淡绿）、失败标灰写「没成功」；紫只给
+   主按钮——这里一处紫都不用；不做发光圈 / 颗粒；进行中=一个 6px 方块慢呼吸（与全站像素格同语言）；减少动态效果时一律静
+   止。 */
+.qk-steps { display: flex; flex-direction: column; gap: 3px; margin-top: 7px; padding-left: 2px; font-size: 12.5px; line-height: 1.5; min-width: 0; max-width: 100%; }
+.qk-step { display: flex; align-items: center; gap: 7px; min-width: 0; animation: qkStepIn .32s cubic-bezier(.2, .8, .2, 1) both; }
+.qk-step-ic { flex: 0 0 12px; width: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1; }
+.qk-step.run .qk-step-ic i { display: block; width: 6px; height: 6px; border-radius: 1.5px; background: currentColor; animation: qkStepBreath 1.6s ease-in-out infinite; }
+.qk-step-who { flex: 0 0 auto; font-weight: 500; }
+.qk-step-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qk-step-note { flex: 0 0 auto; font-size: 11.5px; }
+@keyframes qkStepIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes qkStepBreath { 0%, 100% { opacity: .3; } 50% { opacity: .9; } }
+
+.qk-steps-sum { margin: 0 0 8px; }
+.qk-steps-sum .qk-steps { margin-top: 4px; }
+.qk-steps-toggle { background: none; border: 0; padding: 0; margin: 0; font: inherit; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.qk-steps-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+.qk-steps-caret { display: inline-block; transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.qk-steps-caret.on { transform: rotate(90deg); }
+
+/* 浅色瓷面（2.0 默认） */
+.qk-steps-light { color: #8b8996; }
+.qk-steps-light .qk-step-who { color: #5f5c6b; }
+.qk-steps-light .qk-step.ok .qk-step-ic { color: #3f9d6a; }
+.qk-steps-light .qk-step.run .qk-step-ic { color: #8b8996; }
+.qk-steps-light .qk-step.fail, .qk-steps-light .qk-step.fail .qk-step-who { color: #b3b0bd; }
+.qk-steps-light .qk-steps-toggle { color: #8b8996; }
+.qk-steps-light .qk-steps-toggle:hover { color: #5f5c6b; }
+
+/* 2.0 深色 */
+.qk-steps-dark { color: rgba(255, 255, 255, .55); }
+.qk-steps-dark .qk-step-who { color: rgba(255, 255, 255, .78); }
+.qk-steps-dark .qk-step.ok .qk-step-ic { color: #6fcf97; }
+.qk-steps-dark .qk-step.fail, .qk-steps-dark .qk-step.fail .qk-step-who { color: rgba(255, 255, 255, .32); }
+.qk-steps-dark .qk-steps-toggle { color: rgba(255, 255, 255, .55); }
+.qk-steps-dark .qk-steps-toggle:hover { color: rgba(255, 255, 255, .8); }
+
+/* 旧版暖金（ChatHub） */
+.qk-steps-warm { color: #b29a82; }
+.qk-steps-warm .qk-step-who { color: #e8d5bc; }
+.qk-steps-warm .qk-step.ok .qk-step-ic { color: #7fcf7a; }
+.qk-steps-warm .qk-step.fail, .qk-steps-warm .qk-step.fail .qk-step-who { color: rgba(178, 154, 130, .55); }
+.qk-steps-warm .qk-steps-toggle { color: #b29a82; }
+.qk-steps-warm .qk-steps-toggle:hover { color: #e8d5bc; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qk-step, .qk-step.run .qk-step-ic i, .qk-steps-caret { animation: none; transition: none; }
+  .qk-step.run .qk-step-ic i { opacity: .7; }
+}

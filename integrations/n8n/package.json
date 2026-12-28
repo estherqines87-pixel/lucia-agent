@@ -1,0 +1,27 @@
+{
+  "name": "n8n-nodes-lucia",
+  "version": "1.0.0",
+  "description": "n8n community nodes for Lucia: call your own Lucia instance through its Open API (/v1) and react to its events.",
+  "keywords": ["n8n-community-node-package"],
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && cp nodes/Lucia/lucia.svg dist/nodes/Lucia/ && cp nodes/Lucia/lucia.svg dist/nodes/LuciaTrigger/",
+    "test": "node --test test/*.test.ts"
+  },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["dist/credentials/LuciaApi.credentials.js"],
+    "nodes": ["dist/nodes/Lucia/Lucia.node.js", "dist/nodes/LuciaTrigger/LuciaTrigger.node.js"]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.6.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

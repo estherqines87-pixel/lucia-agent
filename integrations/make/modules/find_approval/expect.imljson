@@ -1,0 +1,8 @@
+[
+  {
+    "name": "ticket_id",
+    "type": "number",
+    "label": "Ticket ID",
+    "required": true
+  }
+]

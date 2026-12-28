@@ -1,0 +1,41 @@
+# 两档（gpl / lgpl）都有的 FFmpeg configure 参数——一行一个，# 后是注释。
+# 关掉自动探测：构建环境里碰巧装了什么库都不会被悄悄编进去（能力清单完全由这几份文件决定，测试逐行锁）。
+--disable-autodetect
+--enable-shared
+--disable-static
+--enable-pic
+--disable-doc
+--disable-ffplay
+--disable-debug
+# 渲染容器不出网：网络协议整个不编（http/tcp/rtmp 等全没有），只认文件与管道
+--disable-network
+--extra-ldflags=-Wl,-rpath,/opt/lucia-ffmpeg/lib
+# 基础压缩 / 字符集（PNG/TIFF/MKV 头压缩、字幕编码）
+--enable-zlib
+--enable-bzlib
+--enable-lzma
+--enable-iconv
+# 现镜像已在用的编解码库
+--enable-libdav1d
+--enable-libvpx
+--enable-libopus
+--enable-libzimg
+--enable-libsvtav1
+--enable-libmp3lame
+--enable-libsoxr
+# Log 还原：ocio 滤镜（OpenColorIO 2.6·BSD-3）
+--enable-libopencolorio
+# JPEG XL 图片解码（libjxl·BSD-3）：主服务镜像 11-02 起也用这份 FFmpeg（取代 Debian 的 ffmpeg 包），
+# 照片读取层把 .jxl 交给 ffmpeg 解成 PNG——Debian 那份带 libjxl，这里不带就是倒退
+--enable-libjxl
+# Intel / AMD 核显：VA-API
+--enable-libdrm
+--enable-vaapi
+# NVIDIA：NVENC/NVDEC/CUVID（nv-codec-headers 13.0.x·运行时动态加载驱动库）+ CUDA 滤镜（clang 编 PTX，不用 nvcc）
+--enable-ffnvcodec
+--enable-cuda
+--enable-cuda-llvm
+--enable-cuvid
+--enable-nvdec
+--enable-nvenc
+# 绝不加：--enable-nonfree / --enable-libnpp / --enable-cuda-nvcc / --enable-cuda-sdk（那样的构建「nonfree and unredistributable」）

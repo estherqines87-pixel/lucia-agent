@@ -1,0 +1,25 @@
+# 两档都要的 Debian 构建依赖（apt 包名·一行一个）。运行时依赖不在这里写：构建完用 ldd + dpkg -S 现算（runtime-packages.txt）。
+build-essential
+pkgconf
+cmake
+clang
+xz-utils
+zlib1g-dev
+libbz2-dev
+liblzma-dev
+libdav1d-dev
+libvpx-dev
+libopus-dev
+libzimg-dev
+libsvtav1enc-dev
+libmp3lame-dev
+libsoxr-dev
+libva-dev
+libdrm-dev
+# JPEG XL 解码（libjxl·BSD-3·主服务镜像也用这份 FFmpeg 读 .jxl）
+libjxl-dev
+# OpenColorIO 2.6 的依赖（minizip-ng 另从源码编·Debian 没有）
+libexpat1-dev
+libyaml-cpp-dev
+libpystring-dev
+libimath-dev

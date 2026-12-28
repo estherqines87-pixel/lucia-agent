@@ -1,0 +1,5 @@
+# 由 scripts/pin_requirements.py 按 deps/nuitka.txt 生成——勿手改（改版本请改 deps/nuitka.txt 再运行 lock）。
+# 安装：pip install --require-hashes --no-deps -r <本文件>
+Nuitka==4.3.1 \
+    --hash=sha256:b9c87a694acc424cfffa06abf149fddbdfa85f6daac998df67411b5f4269df0f
+    # ↑ 架构：x86_64 aarch64

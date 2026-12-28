@@ -1,0 +1,21 @@
+[
+  {
+    "name": "fileName",
+    "type": "text",
+    "label": "File name",
+    "required": true
+  },
+  {
+    "name": "data",
+    "type": "buffer",
+    "label": "Data",
+    "required": true
+  },
+  {
+    "name": "doc_type",
+    "type": "text",
+    "label": "Document type",
+    "required": true,
+    "help": "One of the types listed by GET /v1/doc/types."
+  }
+]

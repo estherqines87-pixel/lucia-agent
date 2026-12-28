@@ -1,0 +1,15 @@
+Lucia — third-party notices
+===========================
+
+Noto Animated Emoji
+-------------------
+Built-in animated avatar emoji (frontend/src/assets/avatar-presets/) are from
+Noto Animated Emoji, Copyright Google LLC.
+Source:  https://googlefonts.github.io/noto-emoji-animation/
+         (assets: https://fonts.gstatic.com/s/e/notoemoji/latest/<codepoint>/512.webp)
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+         https://creativecommons.org/licenses/by/4.0/legalcode
+Changes: resized to 160 x 160 px and re-encoded as WebP (animated + static first
+         frame); metadata removed. No other modifications.
+Code points used: 1f60a 1f60e 1f929 1f973 1f680 1f31f 1f431 1f415 1f43c 1f98a
+                  1f427 2615 1f308 2764_fe0f 1f389 1f4da 1f30f 1f331

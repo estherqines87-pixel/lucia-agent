@@ -1,0 +1,14 @@
+[
+  {
+    "name": "product_id",
+    "type": "text",
+    "label": "Product ID",
+    "required": true
+  },
+  {
+    "name": "customer_id",
+    "type": "text",
+    "label": "Customer ID",
+    "required": false
+  }
+]

@@ -1,0 +1,3 @@
+# x86_64：汇编器（FFmpeg/dav1d 的 x86 汇编）+ oneVPL（Quick Sync）
+nasm
+libvpl-dev

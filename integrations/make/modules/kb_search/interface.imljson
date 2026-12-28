@@ -1,0 +1,19 @@
+[
+  {
+    "name": "source",
+    "type": "text",
+    "label": "Source",
+    "required": false
+  },
+  {
+    "name": "text",
+    "type": "text",
+    "label": "Text",
+    "required": false
+  },
+  {
+    "name": "score",
+    "type": "number",
+    "label": "Score"
+  }
+]

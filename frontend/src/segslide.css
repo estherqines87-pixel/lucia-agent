@@ -1,0 +1,17 @@
+/* 分段滑块（SegSlide.tsx）：紫色滑块弹性滑动 + 到位果冻回弹。
+   原来这几条在 buttons.css 里，而 buttons.css 只有 2.0 外壳（LiquidApp）引入——手机版 ?m=1 与旧版界面用到分段滑块时没
+   有样式（一排灰方块、看不出选中哪个）。挪到这里由 SegSlide.tsx 自己引入：谁用组件谁就带上样式。全仓没有别的样式文件
+   覆盖 .qk-seg，所以与 calm / buttons / porcelain / pixel 的先后顺序无关。 */
+.qk-seg { position: relative; display: inline-flex; padding: 3px; border-radius: 999px; background: #f1eff5; border: 1px solid rgba(24, 23, 29, .06); flex: 0 0 auto; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.qk-seg::-webkit-scrollbar { display: none; }
+.qk-seg button { position: relative; z-index: 1; appearance: none; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 500; color: #55535f;
+  height: 28px; padding: 0 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: color .25s; flex: 0 0 auto; }
+.qk-seg.sm button { height: 24px; padding: 0 10px; font-size: 12px; }
+.qk-seg button.on { color: #fff; }
+.qk-seg button:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(109, 40, 217, .45); }
+.qk-seg-ind { position: absolute; top: 3px; bottom: 3px; left: 0; border-radius: 999px; transition: transform .5s cubic-bezier(.34, 1.45, .64, 1), width .35s cubic-bezier(.2, .8, .2, 1); }
+.qk-seg-ind i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, #7b3fe0 0%, #6d28d9 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 2px rgba(24, 23, 29, .18); }
+.qk-seg-ind i.go { animation: segJelly .55s cubic-bezier(.34, 1.4, .5, 1); }
+@keyframes segJelly { 0% { transform: none; } 30% { transform: scale(1.12, .84); } 62% { transform: scale(.96, 1.05); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .qk-seg-ind { transition: none; } .qk-seg-ind i.go { animation: none; } }

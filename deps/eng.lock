@@ -1,0 +1,5 @@
+# 由 scripts/pin_requirements.py 按 deps/eng.txt 生成——勿手改（改版本请改 deps/eng.txt 再运行 lock）。
+# 安装：pip install --require-hashes --no-deps --only-binary=:all: -r <本文件>
+olefile==0.47 \
+    --hash=sha256:543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f
+    # ↑ 架构：x86_64 aarch64

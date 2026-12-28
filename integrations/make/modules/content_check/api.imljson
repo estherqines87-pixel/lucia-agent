@@ -1,0 +1,12 @@
+{
+  "url": "/v1/content/check",
+  "method": "POST",
+  "body": {
+    "title": "{{parameters.title}}",
+    "body": "{{parameters.body}}",
+    "lang": "{{parameters.lang}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

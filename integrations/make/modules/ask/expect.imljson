@@ -1,0 +1,46 @@
+[
+  {
+    "name": "message",
+    "type": "text",
+    "label": "Message",
+    "required": true
+  },
+  {
+    "name": "conversation",
+    "type": "text",
+    "label": "Conversation ID",
+    "required": false
+  },
+  {
+    "name": "agent",
+    "type": "select",
+    "label": "Colleague",
+    "required": false,
+    "options": [
+      {
+        "label": "Nova",
+        "value": "nova"
+      },
+      {
+        "label": "Aria",
+        "value": "aria"
+      },
+      {
+        "label": "Iris",
+        "value": "iris"
+      },
+      {
+        "label": "Atlas",
+        "value": "atlas"
+      },
+      {
+        "label": "Esther",
+        "value": "esther"
+      },
+      {
+        "label": "Ann",
+        "value": "ann"
+      }
+    ]
+  }
+]

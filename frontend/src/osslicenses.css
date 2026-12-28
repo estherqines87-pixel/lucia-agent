@@ -1,0 +1,36 @@
+/* 开源许可弹窗（OssLicenses.tsx）：沿用 sysui 的 qs- 变量；文档排版=一层、细线、灰说明，不加装饰 */
+.oss-tabs { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.oss-tabs button { white-space: nowrap; flex: 0 0 auto; }
+/* 三个页签长短悬殊：正文区给一个最小高度，切页签时弹窗不忽大忽小 */
+.oss-bd { min-height: min(56vh, 560px); }
+.oss-note { font-size: 12.5px; color: var(--qs-ink3); background: #f6f5f9; border-radius: 8px; padding: 8px 12px; margin: 12px 0 0; }
+.oss-local { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 13px; color: var(--qs-ink2); }
+.oss-local > span:first-child { margin-right: 4px; }
+.oss-filter { position: sticky; top: 0; z-index: 1; background: #fff; padding: 12px 0 8px; }
+.oss-filter .qs-input { width: 100%; box-sizing: border-box; }
+.oss-state { font-size: 13.5px; color: var(--qs-ink3); padding: 24px 0; }
+.oss-warn { color: var(--qs-warn); font-size: 12.5px; }
+
+.oss-doc { font-size: 13.5px; line-height: 1.7; color: var(--qs-ink2); padding-bottom: 8px; overflow-wrap: anywhere; }
+.oss-doc > * { content-visibility: auto; contain-intrinsic-size: auto 40px; }
+.oss-doc h2.oss-h1 { font-size: 17px; font-weight: 600; color: var(--qs-ink); margin: 18px 0 6px; }
+.oss-doc h2.oss-h2 { font-size: 15px; font-weight: 600; color: var(--qs-ink); margin: 20px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--qs-line); }
+.oss-doc h3 { font-size: 14px; font-weight: 600; color: var(--qs-ink); margin: 16px 0 4px; }
+.oss-doc h4 { font-size: 13.5px; font-weight: 600; color: var(--qs-ink); margin: 12px 0 4px; }
+.oss-doc p { margin: 6px 0; }
+.oss-doc ul, .oss-doc ol { margin: 4px 0 8px; padding-left: 20px; }
+.oss-doc li { margin: 2px 0; }
+.oss-doc blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--qs-line2); color: var(--qs-ink3); }
+.oss-doc pre { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; background: #f6f5f9;
+  border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; }
+.oss-doc code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: #f3f2f6; border-radius: 4px; padding: 1px 4px; }
+.oss-doc a { color: var(--qs-acc); text-decoration: none; }
+.oss-doc a:hover { text-decoration: underline; }
+.oss-doc hr { border: none; border-top: 1px solid var(--qs-line); margin: 16px 0; }
+
+.oss-tbl-wrap { overflow-x: auto; margin: 8px 0 12px; }
+.oss-tbl { border-collapse: collapse; width: 100%; font-size: 12.5px; line-height: 1.5; }
+.oss-tbl th { text-align: left; font-weight: 600; color: var(--qs-ink); background: #f6f5f9; padding: 6px 8px; white-space: nowrap; }
+.oss-tbl td { padding: 5px 8px; border-top: 1px solid var(--qs-line); vertical-align: top; }
+.oss-more { font: inherit; font-size: 12.5px; margin-top: 6px; border: none; background: none; color: var(--qs-acc); cursor: pointer; padding: 4px 0; }
+.oss-more:hover { text-decoration: underline; }

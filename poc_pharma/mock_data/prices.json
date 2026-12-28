@@ -1,0 +1,2650 @@
+[
+  {
+    "product_id": "P00001",
+    "factory_price": 133.29,
+    "wholesale_price": 173.28,
+    "retail_price": 239.92,
+    "vip_price": 153.28,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00002",
+    "factory_price": 19.63,
+    "wholesale_price": 25.52,
+    "retail_price": 35.33,
+    "vip_price": 22.57,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00003",
+    "factory_price": 65.88,
+    "wholesale_price": 85.64,
+    "retail_price": 118.58,
+    "vip_price": 75.76,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00004",
+    "factory_price": 56.29,
+    "wholesale_price": 73.18,
+    "retail_price": 101.32,
+    "vip_price": 64.73,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00005",
+    "factory_price": 151.25,
+    "wholesale_price": 196.62,
+    "retail_price": 272.25,
+    "vip_price": 173.94,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00006",
+    "factory_price": 140.19,
+    "wholesale_price": 182.25,
+    "retail_price": 252.34,
+    "vip_price": 161.22,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00007",
+    "factory_price": 180.05,
+    "wholesale_price": 234.07,
+    "retail_price": 324.09,
+    "vip_price": 207.06,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00008",
+    "factory_price": 31.08,
+    "wholesale_price": 40.4,
+    "retail_price": 55.94,
+    "vip_price": 35.74,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00009",
+    "factory_price": 93.06,
+    "wholesale_price": 120.98,
+    "retail_price": 167.51,
+    "vip_price": 107.02,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00010",
+    "factory_price": 20.51,
+    "wholesale_price": 26.66,
+    "retail_price": 36.92,
+    "vip_price": 23.59,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00011",
+    "factory_price": 55.45,
+    "wholesale_price": 72.09,
+    "retail_price": 99.81,
+    "vip_price": 63.77,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00012",
+    "factory_price": 108.49,
+    "wholesale_price": 141.04,
+    "retail_price": 195.28,
+    "vip_price": 124.76,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00013",
+    "factory_price": 19.91,
+    "wholesale_price": 25.88,
+    "retail_price": 35.84,
+    "vip_price": 22.9,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00014",
+    "factory_price": 51.78,
+    "wholesale_price": 67.31,
+    "retail_price": 93.2,
+    "vip_price": 59.55,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00015",
+    "factory_price": 135.23,
+    "wholesale_price": 175.8,
+    "retail_price": 243.41,
+    "vip_price": 155.51,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00016",
+    "factory_price": 115.81,
+    "wholesale_price": 150.55,
+    "retail_price": 208.46,
+    "vip_price": 133.18,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00017",
+    "factory_price": 55.78,
+    "wholesale_price": 72.51,
+    "retail_price": 100.4,
+    "vip_price": 64.15,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00018",
+    "factory_price": 124.01,
+    "wholesale_price": 161.21,
+    "retail_price": 223.22,
+    "vip_price": 142.61,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00019",
+    "factory_price": 164.74,
+    "wholesale_price": 214.16,
+    "retail_price": 296.53,
+    "vip_price": 189.45,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00020",
+    "factory_price": 16.2,
+    "wholesale_price": 21.06,
+    "retail_price": 29.16,
+    "vip_price": 18.63,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00021",
+    "factory_price": 164.08,
+    "wholesale_price": 213.3,
+    "retail_price": 295.34,
+    "vip_price": 188.69,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00022",
+    "factory_price": 144.16,
+    "wholesale_price": 187.41,
+    "retail_price": 259.49,
+    "vip_price": 165.78,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00023",
+    "factory_price": 77.95,
+    "wholesale_price": 101.34,
+    "retail_price": 140.31,
+    "vip_price": 89.64,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00024",
+    "factory_price": 43.76,
+    "wholesale_price": 56.89,
+    "retail_price": 78.77,
+    "vip_price": 50.32,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00025",
+    "factory_price": 192.08,
+    "wholesale_price": 249.7,
+    "retail_price": 345.74,
+    "vip_price": 220.89,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00026",
+    "factory_price": 77.27,
+    "wholesale_price": 100.45,
+    "retail_price": 139.09,
+    "vip_price": 88.86,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00027",
+    "factory_price": 32.16,
+    "wholesale_price": 41.81,
+    "retail_price": 57.89,
+    "vip_price": 36.98,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00028",
+    "factory_price": 32.89,
+    "wholesale_price": 42.76,
+    "retail_price": 59.2,
+    "vip_price": 37.82,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00029",
+    "factory_price": 171.79,
+    "wholesale_price": 223.33,
+    "retail_price": 309.22,
+    "vip_price": 197.56,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00030",
+    "factory_price": 126.69,
+    "wholesale_price": 164.7,
+    "retail_price": 228.04,
+    "vip_price": 145.69,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00031",
+    "factory_price": 164.32,
+    "wholesale_price": 213.62,
+    "retail_price": 295.78,
+    "vip_price": 188.97,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00032",
+    "factory_price": 150.0,
+    "wholesale_price": 195.0,
+    "retail_price": 270.0,
+    "vip_price": 172.5,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00033",
+    "factory_price": 114.2,
+    "wholesale_price": 148.46,
+    "retail_price": 205.56,
+    "vip_price": 131.33,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00034",
+    "factory_price": 195.03,
+    "wholesale_price": 253.54,
+    "retail_price": 351.05,
+    "vip_price": 224.28,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00035",
+    "factory_price": 85.03,
+    "wholesale_price": 110.54,
+    "retail_price": 153.05,
+    "vip_price": 97.78,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00036",
+    "factory_price": 117.13,
+    "wholesale_price": 152.27,
+    "retail_price": 210.83,
+    "vip_price": 134.7,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00037",
+    "factory_price": 168.44,
+    "wholesale_price": 218.97,
+    "retail_price": 303.19,
+    "vip_price": 193.71,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00038",
+    "factory_price": 129.43,
+    "wholesale_price": 168.26,
+    "retail_price": 232.97,
+    "vip_price": 148.84,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00039",
+    "factory_price": 174.42,
+    "wholesale_price": 226.75,
+    "retail_price": 313.96,
+    "vip_price": 200.58,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00040",
+    "factory_price": 121.81,
+    "wholesale_price": 158.35,
+    "retail_price": 219.26,
+    "vip_price": 140.08,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00041",
+    "factory_price": 145.35,
+    "wholesale_price": 188.96,
+    "retail_price": 261.63,
+    "vip_price": 167.15,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00042",
+    "factory_price": 23.48,
+    "wholesale_price": 30.52,
+    "retail_price": 42.26,
+    "vip_price": 27.0,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00043",
+    "factory_price": 57.16,
+    "wholesale_price": 74.31,
+    "retail_price": 102.89,
+    "vip_price": 65.73,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00044",
+    "factory_price": 68.54,
+    "wholesale_price": 89.1,
+    "retail_price": 123.37,
+    "vip_price": 78.82,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00045",
+    "factory_price": 29.76,
+    "wholesale_price": 38.69,
+    "retail_price": 53.57,
+    "vip_price": 34.22,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00046",
+    "factory_price": 58.07,
+    "wholesale_price": 75.49,
+    "retail_price": 104.53,
+    "vip_price": 66.78,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00047",
+    "factory_price": 33.69,
+    "wholesale_price": 43.8,
+    "retail_price": 60.64,
+    "vip_price": 38.74,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00048",
+    "factory_price": 66.43,
+    "wholesale_price": 86.36,
+    "retail_price": 119.57,
+    "vip_price": 76.39,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00049",
+    "factory_price": 132.6,
+    "wholesale_price": 172.38,
+    "retail_price": 238.68,
+    "vip_price": 152.49,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00050",
+    "factory_price": 82.49,
+    "wholesale_price": 107.24,
+    "retail_price": 148.48,
+    "vip_price": 94.86,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00051",
+    "factory_price": 83.48,
+    "wholesale_price": 108.52,
+    "retail_price": 150.26,
+    "vip_price": 96.0,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00052",
+    "factory_price": 53.76,
+    "wholesale_price": 69.89,
+    "retail_price": 96.77,
+    "vip_price": 61.82,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00053",
+    "factory_price": 64.39,
+    "wholesale_price": 83.71,
+    "retail_price": 115.9,
+    "vip_price": 74.05,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00054",
+    "factory_price": 188.28,
+    "wholesale_price": 244.76,
+    "retail_price": 338.9,
+    "vip_price": 216.52,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00055",
+    "factory_price": 134.89,
+    "wholesale_price": 175.36,
+    "retail_price": 242.8,
+    "vip_price": 155.12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00056",
+    "factory_price": 127.69,
+    "wholesale_price": 166.0,
+    "retail_price": 229.84,
+    "vip_price": 146.84,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00057",
+    "factory_price": 46.66,
+    "wholesale_price": 60.66,
+    "retail_price": 83.99,
+    "vip_price": 53.66,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00058",
+    "factory_price": 149.89,
+    "wholesale_price": 194.86,
+    "retail_price": 269.8,
+    "vip_price": 172.37,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00059",
+    "factory_price": 45.23,
+    "wholesale_price": 58.8,
+    "retail_price": 81.41,
+    "vip_price": 52.01,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00060",
+    "factory_price": 85.2,
+    "wholesale_price": 110.76,
+    "retail_price": 153.36,
+    "vip_price": 97.98,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00061",
+    "factory_price": 198.06,
+    "wholesale_price": 257.48,
+    "retail_price": 356.51,
+    "vip_price": 227.77,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00062",
+    "factory_price": 133.4,
+    "wholesale_price": 173.42,
+    "retail_price": 240.12,
+    "vip_price": 153.41,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00063",
+    "factory_price": 118.04,
+    "wholesale_price": 153.45,
+    "retail_price": 212.47,
+    "vip_price": 135.75,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00064",
+    "factory_price": 141.65,
+    "wholesale_price": 184.15,
+    "retail_price": 254.97,
+    "vip_price": 162.9,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00065",
+    "factory_price": 170.93,
+    "wholesale_price": 222.21,
+    "retail_price": 307.67,
+    "vip_price": 196.57,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00066",
+    "factory_price": 158.56,
+    "wholesale_price": 206.13,
+    "retail_price": 285.41,
+    "vip_price": 182.34,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00067",
+    "factory_price": 57.37,
+    "wholesale_price": 74.58,
+    "retail_price": 103.27,
+    "vip_price": 65.98,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00068",
+    "factory_price": 20.94,
+    "wholesale_price": 27.22,
+    "retail_price": 37.69,
+    "vip_price": 24.08,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00069",
+    "factory_price": 73.36,
+    "wholesale_price": 95.37,
+    "retail_price": 132.05,
+    "vip_price": 84.36,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00070",
+    "factory_price": 64.53,
+    "wholesale_price": 83.89,
+    "retail_price": 116.15,
+    "vip_price": 74.21,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00071",
+    "factory_price": 54.03,
+    "wholesale_price": 70.24,
+    "retail_price": 97.25,
+    "vip_price": 62.13,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00072",
+    "factory_price": 189.44,
+    "wholesale_price": 246.27,
+    "retail_price": 340.99,
+    "vip_price": 217.86,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00073",
+    "factory_price": 177.13,
+    "wholesale_price": 230.27,
+    "retail_price": 318.83,
+    "vip_price": 203.7,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00074",
+    "factory_price": 73.22,
+    "wholesale_price": 95.19,
+    "retail_price": 131.8,
+    "vip_price": 84.2,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00075",
+    "factory_price": 136.26,
+    "wholesale_price": 177.14,
+    "retail_price": 245.27,
+    "vip_price": 156.7,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00076",
+    "factory_price": 88.19,
+    "wholesale_price": 114.65,
+    "retail_price": 158.74,
+    "vip_price": 101.42,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00077",
+    "factory_price": 184.19,
+    "wholesale_price": 239.45,
+    "retail_price": 331.54,
+    "vip_price": 211.82,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00078",
+    "factory_price": 99.89,
+    "wholesale_price": 129.86,
+    "retail_price": 179.8,
+    "vip_price": 114.87,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00079",
+    "factory_price": 64.0,
+    "wholesale_price": 83.2,
+    "retail_price": 115.2,
+    "vip_price": 73.6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00080",
+    "factory_price": 60.63,
+    "wholesale_price": 78.82,
+    "retail_price": 109.13,
+    "vip_price": 69.72,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00081",
+    "factory_price": 118.85,
+    "wholesale_price": 154.5,
+    "retail_price": 213.93,
+    "vip_price": 136.68,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00082",
+    "factory_price": 63.61,
+    "wholesale_price": 82.69,
+    "retail_price": 114.5,
+    "vip_price": 73.15,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00083",
+    "factory_price": 123.15,
+    "wholesale_price": 160.09,
+    "retail_price": 221.67,
+    "vip_price": 141.62,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00084",
+    "factory_price": 181.1,
+    "wholesale_price": 235.43,
+    "retail_price": 325.98,
+    "vip_price": 208.26,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00085",
+    "factory_price": 88.89,
+    "wholesale_price": 115.56,
+    "retail_price": 160.0,
+    "vip_price": 102.22,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00086",
+    "factory_price": 55.57,
+    "wholesale_price": 72.24,
+    "retail_price": 100.03,
+    "vip_price": 63.91,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00087",
+    "factory_price": 199.54,
+    "wholesale_price": 259.4,
+    "retail_price": 359.17,
+    "vip_price": 229.47,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00088",
+    "factory_price": 109.26,
+    "wholesale_price": 142.04,
+    "retail_price": 196.67,
+    "vip_price": 125.65,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00089",
+    "factory_price": 31.82,
+    "wholesale_price": 41.37,
+    "retail_price": 57.28,
+    "vip_price": 36.59,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00090",
+    "factory_price": 23.72,
+    "wholesale_price": 30.84,
+    "retail_price": 42.7,
+    "vip_price": 27.28,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00091",
+    "factory_price": 35.29,
+    "wholesale_price": 45.88,
+    "retail_price": 63.52,
+    "vip_price": 40.58,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00092",
+    "factory_price": 131.08,
+    "wholesale_price": 170.4,
+    "retail_price": 235.94,
+    "vip_price": 150.74,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00093",
+    "factory_price": 161.53,
+    "wholesale_price": 209.99,
+    "retail_price": 290.75,
+    "vip_price": 185.76,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00094",
+    "factory_price": 93.1,
+    "wholesale_price": 121.03,
+    "retail_price": 167.58,
+    "vip_price": 107.06,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00095",
+    "factory_price": 26.75,
+    "wholesale_price": 34.77,
+    "retail_price": 48.15,
+    "vip_price": 30.76,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00096",
+    "factory_price": 85.6,
+    "wholesale_price": 111.28,
+    "retail_price": 154.08,
+    "vip_price": 98.44,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00097",
+    "factory_price": 199.28,
+    "wholesale_price": 259.06,
+    "retail_price": 358.7,
+    "vip_price": 229.17,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00098",
+    "factory_price": 34.1,
+    "wholesale_price": 44.33,
+    "retail_price": 61.38,
+    "vip_price": 39.21,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00099",
+    "factory_price": 58.41,
+    "wholesale_price": 75.93,
+    "retail_price": 105.14,
+    "vip_price": 67.17,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00100",
+    "factory_price": 52.34,
+    "wholesale_price": 68.04,
+    "retail_price": 94.21,
+    "vip_price": 60.19,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00101",
+    "factory_price": 5.63,
+    "wholesale_price": 7.32,
+    "retail_price": 10.13,
+    "vip_price": 6.47,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00102",
+    "factory_price": 44.64,
+    "wholesale_price": 58.03,
+    "retail_price": 80.35,
+    "vip_price": 51.34,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00103",
+    "factory_price": 42.49,
+    "wholesale_price": 55.24,
+    "retail_price": 76.48,
+    "vip_price": 48.86,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00104",
+    "factory_price": 34.53,
+    "wholesale_price": 44.89,
+    "retail_price": 62.15,
+    "vip_price": 39.71,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00105",
+    "factory_price": 19.68,
+    "wholesale_price": 25.58,
+    "retail_price": 35.42,
+    "vip_price": 22.63,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00106",
+    "factory_price": 40.25,
+    "wholesale_price": 52.33,
+    "retail_price": 72.45,
+    "vip_price": 46.29,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00107",
+    "factory_price": 11.14,
+    "wholesale_price": 14.48,
+    "retail_price": 20.05,
+    "vip_price": 12.81,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00108",
+    "factory_price": 28.91,
+    "wholesale_price": 37.58,
+    "retail_price": 52.04,
+    "vip_price": 33.25,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00109",
+    "factory_price": 29.95,
+    "wholesale_price": 38.94,
+    "retail_price": 53.91,
+    "vip_price": 34.44,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00110",
+    "factory_price": 57.46,
+    "wholesale_price": 74.7,
+    "retail_price": 103.43,
+    "vip_price": 66.08,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00111",
+    "factory_price": 53.17,
+    "wholesale_price": 69.12,
+    "retail_price": 95.71,
+    "vip_price": 61.15,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00112",
+    "factory_price": 19.49,
+    "wholesale_price": 25.34,
+    "retail_price": 35.08,
+    "vip_price": 22.41,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00113",
+    "factory_price": 32.53,
+    "wholesale_price": 42.29,
+    "retail_price": 58.55,
+    "vip_price": 37.41,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00114",
+    "factory_price": 14.83,
+    "wholesale_price": 19.28,
+    "retail_price": 26.69,
+    "vip_price": 17.05,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00115",
+    "factory_price": 55.19,
+    "wholesale_price": 71.75,
+    "retail_price": 99.34,
+    "vip_price": 63.47,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00116",
+    "factory_price": 52.88,
+    "wholesale_price": 68.74,
+    "retail_price": 95.18,
+    "vip_price": 60.81,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00117",
+    "factory_price": 21.41,
+    "wholesale_price": 27.83,
+    "retail_price": 38.54,
+    "vip_price": 24.62,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00118",
+    "factory_price": 40.14,
+    "wholesale_price": 52.18,
+    "retail_price": 72.25,
+    "vip_price": 46.16,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00119",
+    "factory_price": 38.49,
+    "wholesale_price": 50.04,
+    "retail_price": 69.28,
+    "vip_price": 44.26,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00120",
+    "factory_price": 13.41,
+    "wholesale_price": 17.43,
+    "retail_price": 24.14,
+    "vip_price": 15.42,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00121",
+    "factory_price": 46.94,
+    "wholesale_price": 61.02,
+    "retail_price": 84.49,
+    "vip_price": 53.98,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00122",
+    "factory_price": 34.67,
+    "wholesale_price": 45.07,
+    "retail_price": 62.41,
+    "vip_price": 39.87,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00123",
+    "factory_price": 47.82,
+    "wholesale_price": 62.17,
+    "retail_price": 86.08,
+    "vip_price": 54.99,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00124",
+    "factory_price": 34.17,
+    "wholesale_price": 44.42,
+    "retail_price": 61.51,
+    "vip_price": 39.3,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00125",
+    "factory_price": 5.03,
+    "wholesale_price": 6.54,
+    "retail_price": 9.05,
+    "vip_price": 5.78,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00126",
+    "factory_price": 22.83,
+    "wholesale_price": 29.68,
+    "retail_price": 41.09,
+    "vip_price": 26.25,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00127",
+    "factory_price": 6.07,
+    "wholesale_price": 7.89,
+    "retail_price": 10.93,
+    "vip_price": 6.98,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00128",
+    "factory_price": 56.1,
+    "wholesale_price": 72.93,
+    "retail_price": 100.98,
+    "vip_price": 64.52,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00129",
+    "factory_price": 53.33,
+    "wholesale_price": 69.33,
+    "retail_price": 95.99,
+    "vip_price": 61.33,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00130",
+    "factory_price": 50.74,
+    "wholesale_price": 65.96,
+    "retail_price": 91.33,
+    "vip_price": 58.35,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00131",
+    "factory_price": 21.91,
+    "wholesale_price": 28.48,
+    "retail_price": 39.44,
+    "vip_price": 25.2,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00132",
+    "factory_price": 8.19,
+    "wholesale_price": 10.65,
+    "retail_price": 14.74,
+    "vip_price": 9.42,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00133",
+    "factory_price": 53.29,
+    "wholesale_price": 69.28,
+    "retail_price": 95.92,
+    "vip_price": 61.28,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00134",
+    "factory_price": 57.08,
+    "wholesale_price": 74.2,
+    "retail_price": 102.74,
+    "vip_price": 65.64,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00135",
+    "factory_price": 9.71,
+    "wholesale_price": 12.62,
+    "retail_price": 17.48,
+    "vip_price": 11.17,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00136",
+    "factory_price": 31.73,
+    "wholesale_price": 41.25,
+    "retail_price": 57.11,
+    "vip_price": 36.49,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00137",
+    "factory_price": 8.81,
+    "wholesale_price": 11.45,
+    "retail_price": 15.86,
+    "vip_price": 10.13,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00138",
+    "factory_price": 46.83,
+    "wholesale_price": 60.88,
+    "retail_price": 84.29,
+    "vip_price": 53.85,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00139",
+    "factory_price": 47.12,
+    "wholesale_price": 61.26,
+    "retail_price": 84.82,
+    "vip_price": 54.19,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00140",
+    "factory_price": 12.06,
+    "wholesale_price": 15.68,
+    "retail_price": 21.71,
+    "vip_price": 13.87,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00141",
+    "factory_price": 31.14,
+    "wholesale_price": 40.48,
+    "retail_price": 56.05,
+    "vip_price": 35.81,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00142",
+    "factory_price": 35.24,
+    "wholesale_price": 45.81,
+    "retail_price": 63.43,
+    "vip_price": 40.53,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00143",
+    "factory_price": 19.58,
+    "wholesale_price": 25.45,
+    "retail_price": 35.24,
+    "vip_price": 22.52,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00144",
+    "factory_price": 52.98,
+    "wholesale_price": 68.87,
+    "retail_price": 95.36,
+    "vip_price": 60.93,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00145",
+    "factory_price": 28.27,
+    "wholesale_price": 36.75,
+    "retail_price": 50.89,
+    "vip_price": 32.51,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00146",
+    "factory_price": 16.65,
+    "wholesale_price": 21.64,
+    "retail_price": 29.97,
+    "vip_price": 19.15,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00147",
+    "factory_price": 34.66,
+    "wholesale_price": 45.06,
+    "retail_price": 62.39,
+    "vip_price": 39.86,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00148",
+    "factory_price": 45.15,
+    "wholesale_price": 58.7,
+    "retail_price": 81.27,
+    "vip_price": 51.92,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00149",
+    "factory_price": 16.06,
+    "wholesale_price": 20.88,
+    "retail_price": 28.91,
+    "vip_price": 18.47,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00150",
+    "factory_price": 22.14,
+    "wholesale_price": 28.78,
+    "retail_price": 39.85,
+    "vip_price": 25.46,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00151",
+    "factory_price": 59.73,
+    "wholesale_price": 77.65,
+    "retail_price": 107.51,
+    "vip_price": 68.69,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00152",
+    "factory_price": 40.74,
+    "wholesale_price": 52.96,
+    "retail_price": 73.33,
+    "vip_price": 46.85,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00153",
+    "factory_price": 29.1,
+    "wholesale_price": 37.83,
+    "retail_price": 52.38,
+    "vip_price": 33.46,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00154",
+    "factory_price": 33.47,
+    "wholesale_price": 43.51,
+    "retail_price": 60.25,
+    "vip_price": 38.49,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00155",
+    "factory_price": 11.66,
+    "wholesale_price": 15.16,
+    "retail_price": 20.99,
+    "vip_price": 13.41,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00156",
+    "factory_price": 17.36,
+    "wholesale_price": 22.57,
+    "retail_price": 31.25,
+    "vip_price": 19.96,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00157",
+    "factory_price": 23.59,
+    "wholesale_price": 30.67,
+    "retail_price": 42.46,
+    "vip_price": 27.13,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00158",
+    "factory_price": 37.36,
+    "wholesale_price": 48.57,
+    "retail_price": 67.25,
+    "vip_price": 42.96,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00159",
+    "factory_price": 17.66,
+    "wholesale_price": 22.96,
+    "retail_price": 31.79,
+    "vip_price": 20.31,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00160",
+    "factory_price": 17.11,
+    "wholesale_price": 22.24,
+    "retail_price": 30.8,
+    "vip_price": 19.68,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00161",
+    "factory_price": 8.9,
+    "wholesale_price": 11.57,
+    "retail_price": 16.02,
+    "vip_price": 10.23,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00162",
+    "factory_price": 39.71,
+    "wholesale_price": 51.62,
+    "retail_price": 71.48,
+    "vip_price": 45.67,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00163",
+    "factory_price": 17.59,
+    "wholesale_price": 22.87,
+    "retail_price": 31.66,
+    "vip_price": 20.23,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00164",
+    "factory_price": 54.8,
+    "wholesale_price": 71.24,
+    "retail_price": 98.64,
+    "vip_price": 63.02,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00165",
+    "factory_price": 52.28,
+    "wholesale_price": 67.96,
+    "retail_price": 94.1,
+    "vip_price": 60.12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00166",
+    "factory_price": 8.9,
+    "wholesale_price": 11.57,
+    "retail_price": 16.02,
+    "vip_price": 10.23,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00167",
+    "factory_price": 157.1,
+    "wholesale_price": 204.23,
+    "retail_price": 282.78,
+    "vip_price": 180.66,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00168",
+    "factory_price": 351.04,
+    "wholesale_price": 456.35,
+    "retail_price": 631.87,
+    "vip_price": 403.7,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00169",
+    "factory_price": 146.41,
+    "wholesale_price": 190.33,
+    "retail_price": 263.54,
+    "vip_price": 168.37,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00170",
+    "factory_price": 109.54,
+    "wholesale_price": 142.4,
+    "retail_price": 197.17,
+    "vip_price": 125.97,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00171",
+    "factory_price": 470.98,
+    "wholesale_price": 612.27,
+    "retail_price": 847.76,
+    "vip_price": 541.63,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00172",
+    "factory_price": 306.97,
+    "wholesale_price": 399.06,
+    "retail_price": 552.55,
+    "vip_price": 353.02,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00173",
+    "factory_price": 262.7,
+    "wholesale_price": 341.51,
+    "retail_price": 472.86,
+    "vip_price": 302.1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00174",
+    "factory_price": 403.08,
+    "wholesale_price": 524.0,
+    "retail_price": 725.54,
+    "vip_price": 463.54,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00175",
+    "factory_price": 413.37,
+    "wholesale_price": 537.38,
+    "retail_price": 744.07,
+    "vip_price": 475.38,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00176",
+    "factory_price": 135.68,
+    "wholesale_price": 176.38,
+    "retail_price": 244.22,
+    "vip_price": 156.03,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00177",
+    "factory_price": 93.62,
+    "wholesale_price": 121.71,
+    "retail_price": 168.52,
+    "vip_price": 107.66,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00178",
+    "factory_price": 243.97,
+    "wholesale_price": 317.16,
+    "retail_price": 439.15,
+    "vip_price": 280.57,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00179",
+    "factory_price": 240.61,
+    "wholesale_price": 312.79,
+    "retail_price": 433.1,
+    "vip_price": 276.7,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00180",
+    "factory_price": 260.16,
+    "wholesale_price": 338.21,
+    "retail_price": 468.29,
+    "vip_price": 299.18,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00181",
+    "factory_price": 378.08,
+    "wholesale_price": 491.5,
+    "retail_price": 680.54,
+    "vip_price": 434.79,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00182",
+    "factory_price": 353.01,
+    "wholesale_price": 458.91,
+    "retail_price": 635.42,
+    "vip_price": 405.96,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00183",
+    "factory_price": 492.87,
+    "wholesale_price": 640.73,
+    "retail_price": 887.17,
+    "vip_price": 566.8,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00184",
+    "factory_price": 94.29,
+    "wholesale_price": 122.58,
+    "retail_price": 169.72,
+    "vip_price": 108.43,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00185",
+    "factory_price": 231.18,
+    "wholesale_price": 300.53,
+    "retail_price": 416.12,
+    "vip_price": 265.86,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00186",
+    "factory_price": 202.69,
+    "wholesale_price": 263.5,
+    "retail_price": 364.84,
+    "vip_price": 233.09,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00187",
+    "factory_price": 437.75,
+    "wholesale_price": 569.08,
+    "retail_price": 787.95,
+    "vip_price": 503.41,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00188",
+    "factory_price": 161.9,
+    "wholesale_price": 210.47,
+    "retail_price": 291.42,
+    "vip_price": 186.19,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00189",
+    "factory_price": 135.59,
+    "wholesale_price": 176.27,
+    "retail_price": 244.06,
+    "vip_price": 155.93,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00190",
+    "factory_price": 251.88,
+    "wholesale_price": 327.44,
+    "retail_price": 453.38,
+    "vip_price": 289.66,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00191",
+    "factory_price": 239.85,
+    "wholesale_price": 311.81,
+    "retail_price": 431.73,
+    "vip_price": 275.83,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00192",
+    "factory_price": 175.35,
+    "wholesale_price": 227.96,
+    "retail_price": 315.63,
+    "vip_price": 201.65,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00193",
+    "factory_price": 162.41,
+    "wholesale_price": 211.13,
+    "retail_price": 292.34,
+    "vip_price": 186.77,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00194",
+    "factory_price": 465.47,
+    "wholesale_price": 605.11,
+    "retail_price": 837.85,
+    "vip_price": 535.29,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00195",
+    "factory_price": 249.41,
+    "wholesale_price": 324.23,
+    "retail_price": 448.94,
+    "vip_price": 286.82,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00196",
+    "factory_price": 437.61,
+    "wholesale_price": 568.89,
+    "retail_price": 787.7,
+    "vip_price": 503.25,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00197",
+    "factory_price": 297.65,
+    "wholesale_price": 386.94,
+    "retail_price": 535.77,
+    "vip_price": 342.3,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00198",
+    "factory_price": 72.76,
+    "wholesale_price": 94.59,
+    "retail_price": 130.97,
+    "vip_price": 83.67,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00199",
+    "factory_price": 499.68,
+    "wholesale_price": 649.58,
+    "retail_price": 899.42,
+    "vip_price": 574.63,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00200",
+    "factory_price": 426.21,
+    "wholesale_price": 554.07,
+    "retail_price": 767.18,
+    "vip_price": 490.14,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00201",
+    "factory_price": 486.05,
+    "wholesale_price": 631.87,
+    "retail_price": 874.89,
+    "vip_price": 558.96,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00202",
+    "factory_price": 466.87,
+    "wholesale_price": 606.93,
+    "retail_price": 840.37,
+    "vip_price": 536.9,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00203",
+    "factory_price": 431.91,
+    "wholesale_price": 561.48,
+    "retail_price": 777.44,
+    "vip_price": 496.7,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00204",
+    "factory_price": 124.84,
+    "wholesale_price": 162.29,
+    "retail_price": 224.71,
+    "vip_price": 143.57,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00205",
+    "factory_price": 268.54,
+    "wholesale_price": 349.1,
+    "retail_price": 483.37,
+    "vip_price": 308.82,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00206",
+    "factory_price": 146.19,
+    "wholesale_price": 190.05,
+    "retail_price": 263.14,
+    "vip_price": 168.12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00207",
+    "factory_price": 230.47,
+    "wholesale_price": 299.61,
+    "retail_price": 414.85,
+    "vip_price": 265.04,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00208",
+    "factory_price": 76.39,
+    "wholesale_price": 99.31,
+    "retail_price": 137.5,
+    "vip_price": 87.85,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00209",
+    "factory_price": 220.54,
+    "wholesale_price": 286.7,
+    "retail_price": 396.97,
+    "vip_price": 253.62,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00210",
+    "factory_price": 493.39,
+    "wholesale_price": 641.41,
+    "retail_price": 888.1,
+    "vip_price": 567.4,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00211",
+    "factory_price": 169.34,
+    "wholesale_price": 220.14,
+    "retail_price": 304.81,
+    "vip_price": 194.74,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00212",
+    "factory_price": 402.83,
+    "wholesale_price": 523.68,
+    "retail_price": 725.09,
+    "vip_price": 463.25,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00213",
+    "factory_price": 254.75,
+    "wholesale_price": 331.18,
+    "retail_price": 458.55,
+    "vip_price": 292.96,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00214",
+    "factory_price": 240.35,
+    "wholesale_price": 312.45,
+    "retail_price": 432.63,
+    "vip_price": 276.4,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00215",
+    "factory_price": 480.79,
+    "wholesale_price": 625.03,
+    "retail_price": 865.42,
+    "vip_price": 552.91,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00216",
+    "factory_price": 497.94,
+    "wholesale_price": 647.32,
+    "retail_price": 896.29,
+    "vip_price": 572.63,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00217",
+    "factory_price": 300.1,
+    "wholesale_price": 390.13,
+    "retail_price": 540.18,
+    "vip_price": 345.12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00218",
+    "factory_price": 373.28,
+    "wholesale_price": 485.26,
+    "retail_price": 671.9,
+    "vip_price": 429.27,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00219",
+    "factory_price": 119.66,
+    "wholesale_price": 155.56,
+    "retail_price": 215.39,
+    "vip_price": 137.61,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00220",
+    "factory_price": 183.52,
+    "wholesale_price": 238.58,
+    "retail_price": 330.34,
+    "vip_price": 211.05,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00221",
+    "factory_price": 485.92,
+    "wholesale_price": 631.7,
+    "retail_price": 874.66,
+    "vip_price": 558.81,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00222",
+    "factory_price": 310.63,
+    "wholesale_price": 403.82,
+    "retail_price": 559.13,
+    "vip_price": 357.22,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00223",
+    "factory_price": 293.99,
+    "wholesale_price": 382.19,
+    "retail_price": 529.18,
+    "vip_price": 338.09,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00224",
+    "factory_price": 386.59,
+    "wholesale_price": 502.57,
+    "retail_price": 695.86,
+    "vip_price": 444.58,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00225",
+    "factory_price": 75.72,
+    "wholesale_price": 98.44,
+    "retail_price": 136.3,
+    "vip_price": 87.08,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00226",
+    "factory_price": 475.66,
+    "wholesale_price": 618.36,
+    "retail_price": 856.19,
+    "vip_price": 547.01,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00227",
+    "factory_price": 412.22,
+    "wholesale_price": 535.89,
+    "retail_price": 742.0,
+    "vip_price": 474.05,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00228",
+    "factory_price": 685.12,
+    "wholesale_price": 890.66,
+    "retail_price": 1233.22,
+    "vip_price": 787.89,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00229",
+    "factory_price": 142.8,
+    "wholesale_price": 185.64,
+    "retail_price": 257.04,
+    "vip_price": 164.22,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00230",
+    "factory_price": 769.41,
+    "wholesale_price": 1000.23,
+    "retail_price": 1384.94,
+    "vip_price": 884.82,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00231",
+    "factory_price": 82.49,
+    "wholesale_price": 107.24,
+    "retail_price": 148.48,
+    "vip_price": 94.86,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00232",
+    "factory_price": 164.94,
+    "wholesale_price": 214.42,
+    "retail_price": 296.89,
+    "vip_price": 189.68,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00233",
+    "factory_price": 484.13,
+    "wholesale_price": 629.37,
+    "retail_price": 871.43,
+    "vip_price": 556.75,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00234",
+    "factory_price": 546.67,
+    "wholesale_price": 710.67,
+    "retail_price": 984.01,
+    "vip_price": 628.67,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00235",
+    "factory_price": 203.46,
+    "wholesale_price": 264.5,
+    "retail_price": 366.23,
+    "vip_price": 233.98,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00236",
+    "factory_price": 113.51,
+    "wholesale_price": 147.56,
+    "retail_price": 204.32,
+    "vip_price": 130.54,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00237",
+    "factory_price": 714.42,
+    "wholesale_price": 928.75,
+    "retail_price": 1285.96,
+    "vip_price": 821.58,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00238",
+    "factory_price": 212.05,
+    "wholesale_price": 275.67,
+    "retail_price": 381.69,
+    "vip_price": 243.86,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00239",
+    "factory_price": 483.72,
+    "wholesale_price": 628.84,
+    "retail_price": 870.7,
+    "vip_price": 556.28,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00240",
+    "factory_price": 503.12,
+    "wholesale_price": 654.06,
+    "retail_price": 905.62,
+    "vip_price": 578.59,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00241",
+    "factory_price": 347.0,
+    "wholesale_price": 451.1,
+    "retail_price": 624.6,
+    "vip_price": 399.05,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00242",
+    "factory_price": 475.26,
+    "wholesale_price": 617.84,
+    "retail_price": 855.47,
+    "vip_price": 546.55,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00243",
+    "factory_price": 427.77,
+    "wholesale_price": 556.1,
+    "retail_price": 769.99,
+    "vip_price": 491.94,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00244",
+    "factory_price": 749.07,
+    "wholesale_price": 973.79,
+    "retail_price": 1348.33,
+    "vip_price": 861.43,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00245",
+    "factory_price": 179.32,
+    "wholesale_price": 233.12,
+    "retail_price": 322.78,
+    "vip_price": 206.22,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00246",
+    "factory_price": 578.63,
+    "wholesale_price": 752.22,
+    "retail_price": 1041.53,
+    "vip_price": 665.42,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00247",
+    "factory_price": 206.18,
+    "wholesale_price": 268.03,
+    "retail_price": 371.12,
+    "vip_price": 237.11,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00248",
+    "factory_price": 328.71,
+    "wholesale_price": 427.32,
+    "retail_price": 591.68,
+    "vip_price": 378.02,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00249",
+    "factory_price": 543.92,
+    "wholesale_price": 707.1,
+    "retail_price": 979.06,
+    "vip_price": 625.51,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00250",
+    "factory_price": 254.0,
+    "wholesale_price": 330.2,
+    "retail_price": 457.2,
+    "vip_price": 292.1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00251",
+    "factory_price": 266.62,
+    "wholesale_price": 346.61,
+    "retail_price": 479.92,
+    "vip_price": 306.61,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00252",
+    "factory_price": 606.45,
+    "wholesale_price": 788.39,
+    "retail_price": 1091.61,
+    "vip_price": 697.42,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00253",
+    "factory_price": 76.58,
+    "wholesale_price": 99.55,
+    "retail_price": 137.84,
+    "vip_price": 88.07,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00254",
+    "factory_price": 377.46,
+    "wholesale_price": 490.7,
+    "retail_price": 679.43,
+    "vip_price": 434.08,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00255",
+    "factory_price": 798.79,
+    "wholesale_price": 1038.43,
+    "retail_price": 1437.82,
+    "vip_price": 918.61,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00256",
+    "factory_price": 796.96,
+    "wholesale_price": 1036.05,
+    "retail_price": 1434.53,
+    "vip_price": 916.5,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00257",
+    "factory_price": 77.14,
+    "wholesale_price": 100.28,
+    "retail_price": 138.85,
+    "vip_price": 88.71,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00258",
+    "factory_price": 186.26,
+    "wholesale_price": 242.14,
+    "retail_price": 335.27,
+    "vip_price": 214.2,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00259",
+    "factory_price": 226.86,
+    "wholesale_price": 294.92,
+    "retail_price": 408.35,
+    "vip_price": 260.89,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00260",
+    "factory_price": 747.94,
+    "wholesale_price": 972.32,
+    "retail_price": 1346.29,
+    "vip_price": 860.13,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00261",
+    "factory_price": 707.07,
+    "wholesale_price": 919.19,
+    "retail_price": 1272.73,
+    "vip_price": 813.13,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00262",
+    "factory_price": 705.83,
+    "wholesale_price": 917.58,
+    "retail_price": 1270.49,
+    "vip_price": 811.7,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00263",
+    "factory_price": 308.23,
+    "wholesale_price": 400.7,
+    "retail_price": 554.81,
+    "vip_price": 354.46,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00264",
+    "factory_price": 143.04,
+    "wholesale_price": 185.95,
+    "retail_price": 257.47,
+    "vip_price": 164.5,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00265",
+    "factory_price": 670.32,
+    "wholesale_price": 871.42,
+    "retail_price": 1206.58,
+    "vip_price": 770.87,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00266",
+    "factory_price": 568.76,
+    "wholesale_price": 739.39,
+    "retail_price": 1023.77,
+    "vip_price": 654.07,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00267",
+    "factory_price": 497.11,
+    "wholesale_price": 646.24,
+    "retail_price": 894.8,
+    "vip_price": 571.68,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00268",
+    "factory_price": 790.04,
+    "wholesale_price": 1027.05,
+    "retail_price": 1422.07,
+    "vip_price": 908.55,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00269",
+    "factory_price": 530.1,
+    "wholesale_price": 689.13,
+    "retail_price": 954.18,
+    "vip_price": 609.62,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00270",
+    "factory_price": 26.1,
+    "wholesale_price": 33.93,
+    "retail_price": 46.98,
+    "vip_price": 30.02,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00271",
+    "factory_price": 247.87,
+    "wholesale_price": 322.23,
+    "retail_price": 446.17,
+    "vip_price": 285.05,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00272",
+    "factory_price": 100.32,
+    "wholesale_price": 130.42,
+    "retail_price": 180.58,
+    "vip_price": 115.37,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00273",
+    "factory_price": 204.07,
+    "wholesale_price": 265.29,
+    "retail_price": 367.33,
+    "vip_price": 234.68,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00274",
+    "factory_price": 282.6,
+    "wholesale_price": 367.38,
+    "retail_price": 508.68,
+    "vip_price": 324.99,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00275",
+    "factory_price": 53.27,
+    "wholesale_price": 69.25,
+    "retail_price": 95.89,
+    "vip_price": 61.26,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00276",
+    "factory_price": 47.9,
+    "wholesale_price": 62.27,
+    "retail_price": 86.22,
+    "vip_price": 55.08,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00277",
+    "factory_price": 45.51,
+    "wholesale_price": 59.16,
+    "retail_price": 81.92,
+    "vip_price": 52.34,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00278",
+    "factory_price": 172.67,
+    "wholesale_price": 224.47,
+    "retail_price": 310.81,
+    "vip_price": 198.57,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00279",
+    "factory_price": 92.62,
+    "wholesale_price": 120.41,
+    "retail_price": 166.72,
+    "vip_price": 106.51,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00280",
+    "factory_price": 187.38,
+    "wholesale_price": 243.59,
+    "retail_price": 337.28,
+    "vip_price": 215.49,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00281",
+    "factory_price": 219.52,
+    "wholesale_price": 285.38,
+    "retail_price": 395.14,
+    "vip_price": 252.45,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00282",
+    "factory_price": 73.03,
+    "wholesale_price": 94.94,
+    "retail_price": 131.45,
+    "vip_price": 83.98,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00283",
+    "factory_price": 195.76,
+    "wholesale_price": 254.49,
+    "retail_price": 352.37,
+    "vip_price": 225.12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00284",
+    "factory_price": 90.24,
+    "wholesale_price": 117.31,
+    "retail_price": 162.43,
+    "vip_price": 103.78,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00285",
+    "factory_price": 154.23,
+    "wholesale_price": 200.5,
+    "retail_price": 277.61,
+    "vip_price": 177.36,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00286",
+    "factory_price": 273.02,
+    "wholesale_price": 354.93,
+    "retail_price": 491.44,
+    "vip_price": 313.97,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00287",
+    "factory_price": 256.14,
+    "wholesale_price": 332.98,
+    "retail_price": 461.05,
+    "vip_price": 294.56,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00288",
+    "factory_price": 41.31,
+    "wholesale_price": 53.7,
+    "retail_price": 74.36,
+    "vip_price": 47.51,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00289",
+    "factory_price": 135.72,
+    "wholesale_price": 176.44,
+    "retail_price": 244.3,
+    "vip_price": 156.08,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00290",
+    "factory_price": 93.85,
+    "wholesale_price": 122.0,
+    "retail_price": 168.93,
+    "vip_price": 107.93,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00291",
+    "factory_price": 16.01,
+    "wholesale_price": 20.81,
+    "retail_price": 28.82,
+    "vip_price": 18.41,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00292",
+    "factory_price": 234.77,
+    "wholesale_price": 305.2,
+    "retail_price": 422.59,
+    "vip_price": 269.99,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00293",
+    "factory_price": 196.58,
+    "wholesale_price": 255.55,
+    "retail_price": 353.84,
+    "vip_price": 226.07,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00294",
+    "factory_price": 89.66,
+    "wholesale_price": 116.56,
+    "retail_price": 161.39,
+    "vip_price": 103.11,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00295",
+    "factory_price": 226.25,
+    "wholesale_price": 294.12,
+    "retail_price": 407.25,
+    "vip_price": 260.19,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00296",
+    "factory_price": 172.23,
+    "wholesale_price": 223.9,
+    "retail_price": 310.01,
+    "vip_price": 198.06,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00297",
+    "factory_price": 136.89,
+    "wholesale_price": 177.96,
+    "retail_price": 246.4,
+    "vip_price": 157.42,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00298",
+    "factory_price": 17.76,
+    "wholesale_price": 23.09,
+    "retail_price": 31.97,
+    "vip_price": 20.42,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00299",
+    "factory_price": 36.44,
+    "wholesale_price": 47.37,
+    "retail_price": 65.59,
+    "vip_price": 41.91,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00300",
+    "factory_price": 266.69,
+    "wholesale_price": 346.7,
+    "retail_price": 480.04,
+    "vip_price": 306.69,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00301",
+    "factory_price": 272.62,
+    "wholesale_price": 354.41,
+    "retail_price": 490.72,
+    "vip_price": 313.51,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00302",
+    "factory_price": 170.49,
+    "wholesale_price": 221.64,
+    "retail_price": 306.88,
+    "vip_price": 196.06,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00303",
+    "factory_price": 252.86,
+    "wholesale_price": 328.72,
+    "retail_price": 455.15,
+    "vip_price": 290.79,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00304",
+    "factory_price": 181.02,
+    "wholesale_price": 235.33,
+    "retail_price": 325.84,
+    "vip_price": 208.17,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00305",
+    "factory_price": 57.21,
+    "wholesale_price": 74.37,
+    "retail_price": 102.98,
+    "vip_price": 65.79,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00306",
+    "factory_price": 51.32,
+    "wholesale_price": 66.72,
+    "retail_price": 92.38,
+    "vip_price": 59.02,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00307",
+    "factory_price": 102.85,
+    "wholesale_price": 133.7,
+    "retail_price": 185.13,
+    "vip_price": 118.28,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00308",
+    "factory_price": 271.21,
+    "wholesale_price": 352.57,
+    "retail_price": 488.18,
+    "vip_price": 311.89,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00309",
+    "factory_price": 241.89,
+    "wholesale_price": 314.46,
+    "retail_price": 435.4,
+    "vip_price": 278.17,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00310",
+    "factory_price": 260.3,
+    "wholesale_price": 338.39,
+    "retail_price": 468.54,
+    "vip_price": 299.34,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00311",
+    "factory_price": 271.19,
+    "wholesale_price": 352.55,
+    "retail_price": 488.14,
+    "vip_price": 311.87,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00312",
+    "factory_price": 74.87,
+    "wholesale_price": 97.33,
+    "retail_price": 134.77,
+    "vip_price": 86.1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00313",
+    "factory_price": 86.12,
+    "wholesale_price": 111.96,
+    "retail_price": 155.02,
+    "vip_price": 99.04,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00314",
+    "factory_price": 44.3,
+    "wholesale_price": 57.59,
+    "retail_price": 79.74,
+    "vip_price": 50.94,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00315",
+    "factory_price": 237.33,
+    "wholesale_price": 308.53,
+    "retail_price": 427.19,
+    "vip_price": 272.93,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00316",
+    "factory_price": 266.98,
+    "wholesale_price": 347.07,
+    "retail_price": 480.56,
+    "vip_price": 307.03,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00317",
+    "factory_price": 130.82,
+    "wholesale_price": 170.07,
+    "retail_price": 235.48,
+    "vip_price": 150.44,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00318",
+    "factory_price": 191.89,
+    "wholesale_price": 249.46,
+    "retail_price": 345.4,
+    "vip_price": 220.67,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00319",
+    "factory_price": 59.05,
+    "wholesale_price": 76.77,
+    "retail_price": 106.29,
+    "vip_price": 67.91,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00320",
+    "factory_price": 280.02,
+    "wholesale_price": 364.03,
+    "retail_price": 504.04,
+    "vip_price": 322.02,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00321",
+    "factory_price": 261.41,
+    "wholesale_price": 339.83,
+    "retail_price": 470.54,
+    "vip_price": 300.62,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00322",
+    "factory_price": 293.22,
+    "wholesale_price": 381.19,
+    "retail_price": 527.8,
+    "vip_price": 337.2,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00323",
+    "factory_price": 246.07,
+    "wholesale_price": 319.89,
+    "retail_price": 442.93,
+    "vip_price": 282.98,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00324",
+    "factory_price": 266.2,
+    "wholesale_price": 346.06,
+    "retail_price": 479.16,
+    "vip_price": 306.13,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00325",
+    "factory_price": 22.06,
+    "wholesale_price": 28.68,
+    "retail_price": 39.71,
+    "vip_price": 25.37,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00326",
+    "factory_price": 224.92,
+    "wholesale_price": 292.4,
+    "retail_price": 404.86,
+    "vip_price": 258.66,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00327",
+    "factory_price": 109.67,
+    "wholesale_price": 142.57,
+    "retail_price": 197.41,
+    "vip_price": 126.12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00328",
+    "factory_price": 280.28,
+    "wholesale_price": 364.36,
+    "retail_price": 504.5,
+    "vip_price": 322.32,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00329",
+    "factory_price": 243.64,
+    "wholesale_price": 316.73,
+    "retail_price": 438.55,
+    "vip_price": 280.19,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00330",
+    "factory_price": 261.26,
+    "wholesale_price": 339.64,
+    "retail_price": 470.27,
+    "vip_price": 300.45,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "P00331",
+    "factory_price": 246.06,
+    "wholesale_price": 319.88,
+    "retail_price": 442.91,
+    "vip_price": 282.97,
+    "effective_from": "2026-01-01"
+  }
+]

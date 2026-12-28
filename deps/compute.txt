@@ -1,0 +1,64 @@
+# 计算镜像（deploy/compute/Dockerfile）：AI 同事写的数据分析程序在里面跑——不联网、只读根、零密钥。与主镜像共用的包一律
+# 同版本（requirements.txt / deps/cad.lock / deps/torch.txt）：numpy / pillow / openpyxl / et_xmlfile / ezdxf
+# /pyparsing / fonttools / typing_extensions / python-dateutil / six / packaging / pypdf / pypdfium2 /
+# charset-normalizer /cryptography / cffi / pycparser / python-docx / lxml / networkx。新增 pandas（BSD-3）、matplotlib
+# （matplotlib License·PSF 系）与它们的依赖 contourpy / cycler / kiwisolver（BSD）、tzdata（Apache-2.0）。不装
+# xlsxwriter（成品表格由 main 重建）。工具包：只收宽松许可证、运行时不联网、不写家目录（自带数据的包可以）：预测统计
+# statsmodels（BSD-3）+ scipy（BSD-3）+ patsy（BSD-2）+ formulaic / interface-meta / narwhals（MIT）+ wrapt（BSD-2）；
+# 分群 / 异常 / 流失 scikit-learn（BSD-3）+ joblib / cloudpickle / threadpoolctl（BSD-3）；大表 duckdb（MIT·用 1.5 系：
+# 2.0 才发三周、接口有不兼容改动）；老版 Excel xlrd（BSD-3）+ python-calamine（MIT·读 .xls / .xlsb·替代 LGPL 的 pyxlsb）；
+# PDF 抽表格 pdfplumber + pdfminer.six（MIT）；Word 表格 python-docx（MIT）+ lxml（BSD-3）；节假日 chinesecalendar /
+# holidays（MIT·数据随包）；分词 rjieba（MIT·词典编进二进制·替代只有源码包的 jieba）；关系网络 / 路线 networkx（BSD-3）；
+# 名称模糊匹配 rapidfuzz（MIT）；地址拆省市区 cpca 的行政区划数据（MIT）+pyahocorasick（BSD-3）；拼音 pypinyin（MIT·字
+# 典随包）。没加：pyxlsb（LGPL-3）、ortools（主体 Apache-2.0 但打包了EPL-2.0 的 COIN-OR 求解器）、cn2an /
+# numpy-financial（金额大写、回本周期等由辅助库 lucia 内置）。改了 → python scripts/pin_requirements.py lock --only
+# deps/compute.txt
+pandas==3.1.1
+numpy==2.5.4
+python-dateutil==2.9.0.post0
+six==1.17.0
+tzdata==2026.6
+matplotlib==3.11.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.63.0
+kiwisolver==1.5.1
+packaging==26.2
+pyparsing==3.3.2
+pillow==13.0.0
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+ezdxf==1.4.5
+typing_extensions==4.15.0
+pypdf==7.4.2
+scipy==1.18.1
+statsmodels==0.15.0
+patsy==1.0.3
+formulaic==1.2.2
+interface-meta==2.0.1
+narwhals==2.28.0
+wrapt==2.5.2
+scikit-learn==1.9.1
+joblib==1.6.0
+cloudpickle==3.1.2
+threadpoolctl==3.8.0
+duckdb==1.5.6
+xlrd==2.0.2
+python-calamine==0.9.1
+pdfplumber==0.11.10
+pdfminer.six==20260107
+pypdfium2==5.14.0
+charset-normalizer==3.4.7
+cryptography==50.0.0
+cffi==2.0.0
+pycparser==3.0
+python-docx==1.2.0
+lxml==6.1.1
+chinesecalendar==1.12.1
+holidays==0.108
+rjieba==0.2.2
+networkx==3.6.1
+rapidfuzz==3.14.6
+cpca==0.5.5
+pyahocorasick==2.3.1
+pypinyin==0.55.0

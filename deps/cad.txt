@@ -1,0 +1,8 @@
+# 识别镜像·CAD 图纸读取（方案 A）：ezdxf 读 DXF（MIT），只在 kbvision 的一次性子进程里 import（
+# poc_pharma/shared/cad_reader.py·主服务不 import·锁 test_cad_reader）。它另需的 numpy / fonttools / typing_extensions
+# 已在 requirements.txt（两个镜像都装·同版本），这里只补 pyparsing。DWG → DXF 的转换程序 LibreDWG 不是 Python 包，在
+# Dockerfile 的 libredwg 阶段按 GNU 官方源码包（版本 + sha256 钉死）编译。开发机 / CI 跑测试也要它（测试用它现场生成图
+# 纸）：同版本另列在 requirements-dev.txt 与 poc_pharma/requirements.txt。改了 → python scripts/pin_requirements.py
+# lock --only deps/cad.txt。
+ezdxf==1.4.5
+pyparsing==3.3.2

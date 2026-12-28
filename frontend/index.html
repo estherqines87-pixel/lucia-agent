@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 适配所有屏幕：device-width + viewport-fit=cover(iOS 刘海/灵动岛 safe-area) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- 深色主题 + 浏览器 UI 配色，安卓/iOS 地址栏一致 -->
+    <meta name="theme-color" content="#060403" />
+    <meta name="color-scheme" content="dark" />
+    <!-- iOS 添加到主屏：全屏 + 状态栏融入 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lucia" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- 手机版（?m=1）添加到主屏幕：清单 + 图标 -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <title>Lucia · AI 中控</title>
+    <style>
+      :root { color-scheme: dark; }
+      /* 自适应缩放过渡：窗口 resize 时整页 zoom 平滑变化，不生硬跳变 */
+      /* zoom 不加 transition：拖动时 rAF 每帧精确到位才跟手；transition 会产生追赶拖尾、反而不丝滑 */
+      * { box-sizing: border-box; }
+      html, body, #root { height: 100%; }
+      /* 背景粒子 Canvas 永远填满视口：r3f 把 canvas 测成固定像素盒，整页 zoom<1（字体设“小”=zoom .9）
+         会把它等比缩小、底部/右侧露出 #060403 黑缝（“放大就没、正常视角有、第一次没用 zoom 也没有”的根因）。
+         强制 100%（百分比跟随被缩放的容器，而非写死像素）→ 任何 zoom/任何一次性测量偏差都铺满，彻底根治黑边。 */
+      #qk-bg canvas { width: 100% !important; height: 100% !important; display: block !important; }
+      body {
+        margin: 0;
+        background: #ffffff;   /* 开场改白底——加载瞬间不再先黑闪 */
+        color: #f3e6d4;
+        /* 横屏/缩放时字号不被系统强行放大 */
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        /* 去移动端点击灰色高亮 */
+        -webkit-tap-highlight-color: transparent;
+        /* 禁页面级橡皮筋/下拉刷新 */
+        overscroll-behavior: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      button, input, textarea, select { font-family: inherit; color: inherit; }
+      /* 触摸优化：去 300ms 点击延迟、禁双击缩放(保留双指捏合) */
+      a, button, [role="button"], input, textarea, select, label { touch-action: manipulation; }
+      /* iOS Safari：输入框字号 <16px 聚焦会强行放大页面，移动端统一 ≥16px 杜绝抖动 */
+      @media (max-width: 640px) {
+        input, textarea, select { font-size: 16px !important; }
+      }
+      /* 取消可见滚动条（内容仍可滚轮/触摸滚动）——更简约，全站统一 */
+      * { scrollbar-width: none; -ms-overflow-style: none; }
+      *::-webkit-scrollbar { width: 0; height: 0; display: none; }
+      /* AI 主动通知 toast 入场（NotifyWatcher） */
+      @keyframes qkToastIn { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

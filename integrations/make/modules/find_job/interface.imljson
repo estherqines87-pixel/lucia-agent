@@ -1,0 +1,19 @@
+[
+  {
+    "name": "job_id",
+    "type": "text",
+    "label": "Job ID",
+    "required": false
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status",
+    "required": false
+  },
+  {
+    "name": "result",
+    "type": "any",
+    "label": "Result"
+  }
+]

@@ -1,0 +1,10 @@
+# 由 scripts/pin_requirements.py 按 deps/cad.txt 生成——勿手改（改版本请改 deps/cad.txt 再运行 lock）。
+# 安装：pip install --require-hashes --no-deps --only-binary=:all: -r <本文件>
+ezdxf==1.4.5 \
+    --hash=sha256:0b2b1bd330a4919433434585a363dc981e0d62833f3bde3582b40bedc0b31425 \
+    --hash=sha256:70a79ec7d40990f60453e3c87ffe9f668907ee061cf6f4c0a3794d032ec2b40e \
+    --hash=sha256:b5517487951a2df1bcb2f9ee2eb3b03c78dc15ea20bb91bb6f6a1aeba56870ca
+    # ↑ 架构：x86_64 aarch64
+pyparsing==3.3.2 \
+    --hash=sha256:850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d
+    # ↑ 架构：x86_64 aarch64

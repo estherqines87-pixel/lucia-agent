@@ -1,0 +1,21 @@
+{
+  "url": "{{parameters.base_url}}/v1/me",
+  "method": "GET",
+  "headers": {
+    "Authorization": "Bearer {{parameters.api_key}}"
+  },
+  "response": {
+    "metadata": {
+      "type": "text",
+      "value": "{{body.key.name}}"
+    },
+    "error": {
+      "message": "[{{statusCode}}] {{body.error.message}}"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

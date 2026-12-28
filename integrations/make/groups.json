@@ -1,0 +1,29 @@
+[
+  {
+    "label": "AI colleagues",
+    "modules": [
+      "ask",
+      "translate",
+      "kb_search",
+      "doc_extract"
+    ]
+  },
+  {
+    "label": "Approvals & prices",
+    "modules": [
+      "approval_create",
+      "find_approval",
+      "price_lookup",
+      "content_check"
+    ]
+  },
+  {
+    "label": "Jobs & events",
+    "modules": [
+      "find_job",
+      "watch_job_finished",
+      "watch_approval_decided",
+      "watch_inquiry_created"
+    ]
+  }
+]

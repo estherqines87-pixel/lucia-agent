@@ -1,0 +1,22 @@
+# 由 scripts/pin_requirements.py 按 deps/kbvision.txt 生成——勿手改（改版本请改 deps/kbvision.txt 再运行 lock）。
+# 安装：pip install --require-hashes --no-deps --only-binary=:all: -r <本文件>
+kaldi-native-fbank==1.22.3 \
+    --hash=sha256:f16e74372fe9e20abb4183f98a8e2288d5ee4c48d04d94b6160311170e007661 \
+    --hash=sha256:f5a44b4a83cf9bf13d3f77858928068b06d3ec2238c27ff2e39393fbf7749c9f
+    # ↑ 架构：x86_64 aarch64
+sentencepiece==0.2.2 \
+    --hash=sha256:c8a168b040bc61681293f79a949b5d911c8e25086f4260285b8d97ab5f1195da \
+    --hash=sha256:cbce24284f51f71d10a42b7b9c964dcb9048b28f1c8e5db40bcbcb6f428cba6a
+    # ↑ 架构：x86_64 aarch64
+safetensors==0.8.0 \
+    --hash=sha256:7a46e5ff292c356d6991e60942ba7f79817682d3a2cef0702136448cb9c4d235 \
+    --hash=sha256:fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774
+    # ↑ 架构：x86_64 aarch64
+sherpa-onnx==2.0.1 \
+    --hash=sha256:929f926f9ae1b44263392b4bcfee3fa1e4c7643ee460d93c860e2113260722e9 \
+    --hash=sha256:c7780d8af6921c18e8e920376b32d7707294e5cd3838f4762cf746ab919bcc40
+    # ↑ 架构：x86_64 aarch64
+sherpa-onnx-core==2.0.1 \
+    --hash=sha256:4a855a5c89c89885111e4e9c570e5da1aed63373c031b757d8046792d95fe8fe \
+    --hash=sha256:f4ee0ab91c4ae596e0e49d7de32522a946295e038a652f1c1884d89014ee4ec2
+    # ↑ 架构：x86_64 aarch64

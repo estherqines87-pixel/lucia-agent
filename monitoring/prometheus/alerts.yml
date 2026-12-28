@@ -1,0 +1,70 @@
+# ⚠️ 未启用：中央从没起过 Prometheus，下面的规则一条都没生效；同类检查现由自研巡检负责。「以后加这个 Prometheus」——搬上
+#   云 / 规模变大时启用。告警规则（第五章）。对应「上线门槛5必答是」之「挂了我比客户先知道」。
+groups:
+  - name: pharma-availability
+    rules:
+      - alert: ServiceDown
+        expr: up{job="pharma-agents"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.instance }} 挂了（scrape 失败 >1 分钟）"
+
+      - alert: HighErrorRate
+        expr: sum(rate(pharma_requests_total{status=~"5.."}[5m])) by (service) > 0.2
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }} 5xx 错误率偏高（>0.2/s 持续 5 分钟）"
+
+      - alert: HighLatencyP95
+        # 桶补到 300 秒后 p95 才量得出 10 秒以上（原来最大有限桶就是 10，这条从来触发不了）；对话常态 6~40 秒，线与回复耗时 SLO
+        # 同取 60 秒（gateway/sre_checks.slo_defs）。
+        expr: histogram_quantile(0.95, sum(rate(pharma_request_seconds_bucket[5m])) by (le, service)) > 60
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }} p95 延迟 >60s"
+
+      - alert: LLMAllModelsFailing
+        expr: sum(rate(pharma_llm_calls_total{outcome="fail"}[5m])) > 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "LLM 主+备用模型全失败（降级也救不回，价格红线链路靠兜底硬撑）"
+
+      - alert: LLMBudget80Percent
+        expr: max(pharma_llm_cost_usd_month) > 0.8 * max(pharma_llm_budget_cap_usd > 0)
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "本月 LLM 花费已超预算 80%（到 100% 自动熔断走兜底）"
+
+      - alert: LLMBudgetExhausted
+        expr: sum(rate(pharma_llm_budget_blocks_total[10m])) > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "LLM 预算已用尽、调用被熔断中——评估是否提额(LLM_BUDGET_MONTHLY_USD)或等下月"
+
+  # 宿主资源告警（需 node_exporter；盘满/内存耗尽会拖垮 PG/Redis）
+  - name: pharma-host
+    rules:
+      - alert: DiskSpaceLow
+        expr: (1 - node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs"}) > 0.8
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "宿主磁盘使用率 >80%（{{ $labels.mountpoint }}）——清备份/日志/生成文件，盘满=写入全停"
+      - alert: DiskSpaceCritical
+        expr: (1 - node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs"}) > 0.92
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "宿主磁盘使用率 >92%（{{ $labels.mountpoint }}）——逼近写满，PG/Redis 即将停写，立即处理"
+      - alert: MemoryLow
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "宿主可用内存 <10%——whisper/容器可能触发 OOM killer 误杀 postgres"

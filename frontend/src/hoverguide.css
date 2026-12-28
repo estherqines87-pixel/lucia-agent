@@ -1,0 +1,54 @@
+/* 悬停引导浮层 + 上传按钮动效 + 描边次要按钮只用类名挂样式（无全局元素选择器）；动效只说明「放进来→读取→出结果」这一件
+   事，prefers-reduced-motion 下全部静止。 */
+
+/* ── 描边次要按钮（全站规范：白底 1px 灰紫边 深灰字 左小图标 高 32 圆角 8；hover 边变紫+浅紫底） ── */
+.qk-obtn { transition: border-color .15s, background-color .15s, color .15s; }
+.qk-obtn:hover:not(:disabled), .qk-obtn:focus-visible { border-color: #6d28d9 !important; background: #f5f1fe !important; color: #18171d !important; }
+.qk-obtn.qk-obtn-d:hover:not(:disabled), .qk-obtn.qk-obtn-d:focus-visible { border-color: #c2410c !important; background: #fdf3ee !important; color: #c2410c !important; }
+.qk-obtn:focus-visible { outline: 2px solid rgba(109, 40, 217, .35); outline-offset: 2px; }
+.qk-obtn svg { flex: 0 0 auto; }
+
+/* ── 上传按钮/拖放区：悬停时箭头轻跳循环、主按钮略提亮 ── */
+.qk-hg .qk-uparrow { transform-box: fill-box; transform-origin: center; }
+.qk-hg:hover .qk-uparrow, .qk-hg:focus-within .qk-uparrow { animation: qkHgHop 1s ease-in-out infinite; }
+.qk-hg:hover button:not(:disabled) { filter: brightness(1.08); }
+.qk-calm .qk-hg:hover .qk-pri:not(:disabled) { background: #7c3aed !important; filter: none; }
+@keyframes qkHgHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } 60% { transform: translateY(-1px); } }
+
+/* ── 悬停引导卡里的示意动画（6 秒一轮：四种文件依次飞进框 → 框变实 → 进度线 → 出结果） ── */
+.qk-hg-chip { animation: qkHgFly 6s cubic-bezier(.22, .8, .32, 1) infinite both; }
+.qk-hg-chip:nth-child(1) { --fx: -96px; --fy: -26px; animation-delay: 0s; }
+.qk-hg-chip:nth-child(2) { --fx: 96px; --fy: -30px; animation-delay: .35s; }
+.qk-hg-chip:nth-child(3) { --fx: -100px; --fy: 30px; animation-delay: .7s; }
+.qk-hg-chip:nth-child(4) { --fx: 100px; --fy: 28px; animation-delay: 1.05s; }
+@keyframes qkHgFly {
+  0% { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(1); }
+  6% { opacity: 1; transform: translate(var(--fx), var(--fy)) scale(1); }
+  20% { opacity: 1; transform: translate(0, 0) scale(.82); }
+  26% { opacity: 0; transform: translate(0, 4px) scale(.5); }
+  100% { opacity: 0; transform: translate(0, 4px) scale(.5); }
+}
+.qk-hg-box { animation: qkHgBox 6s ease infinite; }
+@keyframes qkHgBox {
+  0%, 24% { border-style: dashed; background: #fff; }
+  30%, 90% { border-style: solid; background: #f5f1fe; }
+  100% { border-style: dashed; background: #fff; }
+}
+.qk-hg-bar { animation: qkHgBar 6s ease infinite; transform-origin: left center; }
+@keyframes qkHgBar {
+  0%, 32% { transform: scaleX(0); opacity: 1; }
+  58% { transform: scaleX(1); opacity: 1; }
+  64%, 100% { transform: scaleX(1); opacity: 0; }
+}
+.qk-hg-res { animation: qkHgRes 6s ease infinite; }
+@keyframes qkHgRes {
+  0%, 60% { opacity: 0; transform: scale(.7); }
+  66% { opacity: 1; transform: scale(1.06); }
+  70%, 90% { opacity: 1; transform: scale(1); }
+  97%, 100% { opacity: 0; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qk-hg:hover .qk-uparrow, .qk-hg:focus-within .qk-uparrow,
+  .qk-hg-chip, .qk-hg-box, .qk-hg-bar, .qk-hg-res { animation: none !important; }
+}

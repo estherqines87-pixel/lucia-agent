@@ -1,0 +1,37 @@
+[
+  {
+    "name": "title",
+    "type": "text",
+    "label": "Title",
+    "required": true
+  },
+  {
+    "name": "detail",
+    "type": "text",
+    "label": "Details",
+    "required": false
+  },
+  {
+    "name": "reason",
+    "type": "text",
+    "label": "Reason",
+    "required": false
+  },
+  {
+    "name": "amount",
+    "type": "number",
+    "label": "Amount"
+  },
+  {
+    "name": "currency",
+    "type": "text",
+    "label": "Currency",
+    "required": false
+  },
+  {
+    "name": "external_ref",
+    "type": "text",
+    "label": "External reference",
+    "required": false
+  }
+]

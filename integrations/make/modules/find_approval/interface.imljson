@@ -1,0 +1,19 @@
+[
+  {
+    "name": "ticket_id",
+    "type": "number",
+    "label": "Ticket ID"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status",
+    "required": false
+  },
+  {
+    "name": "comment",
+    "type": "text",
+    "label": "Comment",
+    "required": false
+  }
+]

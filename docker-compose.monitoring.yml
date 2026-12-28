@@ -1,0 +1,110 @@
+# 监控栈（第五章）：Prometheus 抓指标 + Alertmanager 告警 + Grafana 看图。与 4 Agent+main 同在 poc_pharma_network（外部
+# 网络），按容器名抓 /metrics。启动：docker compose -f docker-compose.monitoring.yml up -d Prometheus
+# http://localhost:9090 Grafana http://localhost:3000（admin / .env 的 GRAFANA_PASSWORD，必配） 审计加固：三个口绑
+# 127.0.0.1（曾 0.0.0.0+默认密码 admin 裸奔）；Grafana 密码 fail-hard。
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: poc_pharma_prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks:
+      - pocnet
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    container_name: poc_pharma_alertmanager
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager:ro
+    ports:
+      - "127.0.0.1:9093:9093"
+    networks:
+      - pocnet
+    restart: unless-stopped
+
+  # 宿主资源指标（磁盘/内存/CPU）。盘满=PG/Redis 写入全停，必须先于满预警。挂宿主根只读：node_exporter 经 /host 采宿主
+  # filesystem/memory（WSL2 下采到的是 WSL 虚拟盘）。
+  node_exporter:
+    image: prom/node-exporter:latest
+    container_name: poc_pharma_node_exporter
+    command:
+      - '--path.rootfs=/host'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host/sys|host/proc)($$|/)'
+    pid: host
+    volumes:
+      # WSL2 不支持 rslave 挂载传播（path / is not shared/slave）→ 普通 ro。
+      # 采的是当前磁盘快照，不需传播运行期新挂载点，磁盘/内存指标够用。
+      - /:/host:ro
+    ports:
+      - "127.0.0.1:9100:9100"
+    networks:
+      - pocnet
+    restart: unless-stopped
+
+  # 统一运维日志中心：Loki 存日志 + Promtail 经 Docker API 采各容器 stdout。只收运维/技术日志；合规审计仍在 Postgres
+  # audit_log。filesystem 存储=单机私有部署够用。
+  loki:
+    image: grafana/loki:3.1.1
+    container_name: poc_pharma_loki
+    command:
+      - '-config.file=/etc/loki/loki-config.yml'
+    volumes:
+      - ./monitoring/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki_data:/loki
+    ports:
+      - "127.0.0.1:3100:3100"
+    networks:
+      - pocnet
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:3.1.1
+    container_name: poc_pharma_promtail
+    command:
+      - '-config.file=/etc/promtail/promtail-config.yml'
+    volumes:
+      - ./monitoring/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - pocnet
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: poc_pharma_grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?GRAFANA_PASSWORD required (.env)}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - pocnet
+    depends_on:
+      - prometheus
+      - loki
+    restart: unless-stopped
+
+networks:
+  pocnet:
+    external: true
+    name: poc_pharma_network
+
+volumes:
+  prometheus_data:
+  grafana_data:
+  loki_data:

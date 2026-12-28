@@ -1,0 +1,8 @@
+[
+  {
+    "name": "query",
+    "type": "text",
+    "label": "Query",
+    "required": true
+  }
+]

@@ -1,0 +1,4 @@
+# 只在 Dockerfile 的 builder 阶段用的编译工具（那一阶段的层不进最终镜像）。全部 `==` 钉死。
+# 改了 → python scripts/pin_requirements.py lock，连同 build.lock 一起提交。
+Cython==3.2.5
+wheel==0.48.0

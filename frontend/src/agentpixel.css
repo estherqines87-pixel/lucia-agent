@@ -1,0 +1,28 @@
+/* AI 同事像素动态头像（AgentPixel.tsx）圆角方块瓷面底 + 9×9 像素图标；亮格约五分之一慢呼吸（4~6 秒·透明度约 0.55~1·错开）
+   ——只变明暗，不变色/不发光/不缩放/不位移。不依赖 .qk-calm：通知面板与轻提示挂在 body 上、老版对话中枢也在用，所以样
+   式自带、颜色走本组件自己的变量。 */
+.qk-agpx {
+  --agpx-on: #6d28d9; --agpx-on2: #8b5cf6; --agpx-off: rgba(221, 216, 234, .62);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box;
+  vertical-align: middle; overflow: hidden; line-height: 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f0eef6 100%);
+  border: 1px solid rgba(22, 20, 44, .06);
+  box-shadow: 0 1px 1.5px rgba(22, 20, 44, .05), 0 5px 12px -5px rgba(22, 20, 44, .14);
+}
+.qk-agpx.sm { box-shadow: none; }   /* ≤28px 的列表头像：去掉投影只留浅底 */
+/* 深色外壳：底与暗格换成白色半透明（深底上也看得清），亮格换浅紫 */
+.qk-agpx.dk {
+  --agpx-on: #a78bfa; --agpx-on2: #c4b5fd; --agpx-off: rgba(255, 255, 255, .09);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, .04) 100%);
+  border-color: rgba(255, 255, 255, .12); box-shadow: none;
+}
+/* 外层行的悬停效果（会话栏 .qk-cv.hov svg 放大 1.16 等）不许作用到头像：不缩放、不位移 */
+.qk-agpx > svg { display: block; flex: 0 0 auto; overflow: visible; transform: none !important; transition: none !important; }
+.qk-agpx rect { fill: var(--agpx-off); }
+.qk-agpx rect.on { fill: var(--agpx-on); }
+.qk-agpx rect.on2 { fill: var(--agpx-on2); }
+.qk-agpx rect.tw { animation: qkAgpxTw var(--twd, 5s) ease-in-out var(--twl, 0s) infinite; }
+@keyframes qkAgpxTw { 0%, 100% { opacity: 1; } 50% { opacity: var(--twa, .55); } }
+@media (prefers-reduced-motion: reduce) {
+  .qk-agpx rect.tw { animation: none !important; opacity: 1; }
+}

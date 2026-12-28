@@ -1,0 +1,18 @@
+# Alertmanager 路由模板（第五章 / 改模板制）。
+# 这是模板：真配置 alertmanager.yml 由 scripts/gen_alertmanager_config.sh 从本文件 + .env 的
+# ALERT_BRIDGE_TOKEN 本地生成（已 gitignore，token 永不入库）。改路由/接收器请改这里再重新生成。
+route:
+  receiver: oncall
+  group_by: ['alertname']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: oncall
+    webhook_configs:
+      # 告警桥：main 网关 /alert_bridge 把 Alertmanager JSON 转成飞书文本发 on-call 群。占位符由生成脚本替换为 .env 的
+      # ALERT_BRIDGE_TOKEN；飞书机器人地址（真密钥）只在 .env。启用/轮换：改 .env → bash scripts/gen_alertmanager_config.sh→
+      # docker compose -f docker-compose.monitoring.yml restart alertmanager
+      - url: 'http://poc_pharma_main:8000/alert_bridge?token=REPLACE_WITH_ALERT_BRIDGE_TOKEN'
+        send_resolved: true

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "event",
+    "type": "text",
+    "label": "Event",
+    "required": false
+  },
+  {
+    "name": "job_id",
+    "type": "text",
+    "label": "Job Finished ID",
+    "required": false
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status",
+    "required": false
+  }
+]

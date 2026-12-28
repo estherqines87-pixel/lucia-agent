@@ -1,0 +1,16 @@
+[
+  {
+    "name": "base_url",
+    "type": "url",
+    "label": "Lucia address",
+    "required": true,
+    "help": "Your own Lucia address, e.g. https://lucia.example.com (https only)."
+  },
+  {
+    "name": "api_key",
+    "type": "password",
+    "label": "API key",
+    "required": true,
+    "help": "Create it in Lucia: Settings → Open API. It is shown only once."
+  }
+]

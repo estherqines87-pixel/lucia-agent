@@ -1,0 +1,7 @@
+# 出厂镜像里 Debian 系统包的安全修复下限（「apt / zlib 高危会原样出厂」）。每行：包名 最低版本（Debian 版本号·按 dpkg
+# --compare-versions 比较）。镜像里没装这个包 = 不涉及（跳过）。谁读它：scripts/apt_floor_check.sh。有新的 Debian 安全
+# 公告（DSA / DLA）涉及镜像里的包：在这里加一行（或抬高版本）→ 下次出厂时旧缓存层自动被拦下重建；构建参数 APT_REFRESH（
+# 发版脚本每次传当天日期）保证 apt-get upgrade 那一层真的重跑、拿到最新的修复版本。
+apt             3.0.4
+libapt-pkg7.0   3.0.4
+zlib1g          1:1.3.dfsg+really1.3.1-1+deb13u1

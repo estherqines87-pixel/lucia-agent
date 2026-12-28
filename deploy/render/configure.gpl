@@ -1,0 +1,4 @@
+# gpl 档（默认）：许可立场与现在镜像里的 Debian ffmpeg 相同（GPL v2+·带 libx264 / libx265 的 CPU 高质量 H.264/HEVC 编码）。
+--enable-gpl
+--enable-libx264
+--enable-libx265
